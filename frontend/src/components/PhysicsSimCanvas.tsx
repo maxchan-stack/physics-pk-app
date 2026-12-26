@@ -127,7 +127,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
   // 1. Chase params
   const [vFront, setVFront] = useState<number>(12);
   const [aRear, setARear] = useState<number>(4);
-  const [gap0, setGap0] = useState<number>(24);
+  const [gap0, setGap0] = useState<number>(25);
 
   // 2. Vertical throw params
   const [vertV0, setVertV0] = useState<number>(25);

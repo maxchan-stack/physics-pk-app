@@ -83,13 +83,18 @@ export function App(): React.ReactElement {
 
   const activeSummary = quizSession.quizSummary;
 
+  // 切換分頁／進入作答／結算時立即回到頂部，避免 smooth 捲動途中標題被切掉
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeTab, quizSession.isPlaying, activeSummary]);
+
   /**
    * 要求輸入暱稱，並暫存後續接續動作
    */
   const handleRequireNickname = (afterConfirm?: (confirmedNickname?: string) => void) => {
     pendingActionRef.current = afterConfirm ?? null;
     setIsNamePanelOpen(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   /**
@@ -136,7 +141,7 @@ export function App(): React.ReactElement {
   const handleSelectTab = (tab: ActiveTab) => {
     quizSession.exitQuiz();
     setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   /**
@@ -157,7 +162,7 @@ export function App(): React.ReactElement {
       }
     }
     setActiveTab('concepts');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   /**
@@ -191,7 +196,7 @@ export function App(): React.ReactElement {
       quizSession.exitQuiz();
       setActiveTab('lobby');
       setLobbyNotice('好友對戰已結束，請重新建立房間或輸入新房號邀請好友開戰！');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
@@ -230,7 +235,7 @@ export function App(): React.ReactElement {
       if (remainingMistakes.length === 0) {
         quizSession.exitQuiz();
         setActiveTab('weakness');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
         return;
       }
 
@@ -327,7 +332,7 @@ export function App(): React.ReactElement {
       </header>
 
       {/* 主內容容器 */}
-      <main className="flex-1 w-full">
+      <main className={`flex-1 w-full ${quizSession.isPlaying ? '' : 'pb-10'}`}>
         {quizSession.isPlaying && quizSession.currentQuestion ? (
           <QuizBattleView
             mode={quizSession.mode}
