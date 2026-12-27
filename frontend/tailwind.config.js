@@ -18,12 +18,12 @@ export default {
           warmBeige: '#F7F5F2',  // 星宇淺色暖米白背景
         },
         pine: {
-          DEFAULT: '#24554F',
-          primary: '#266461',
-          dark: '#1D4742',
-          soft: '#E3F3F0',
-          border: '#D5E2E0',
-          gold: '#C58B59',
+          DEFAULT: '#46594B',
+          primary: '#5B7263',
+          dark: '#37473B',
+          soft: '#E8EAE3',
+          border: '#DDD8CE',
+          gold: '#A87C6B',
         },
         pk: {
           crimson: '#b52459',

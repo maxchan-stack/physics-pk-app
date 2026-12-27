@@ -128,9 +128,9 @@ export function BlackboardDiagram({
   };
 
   return (
-    <div className="rounded-lg border-[6px] border-[#69513b] bg-[#233b30] px-4 py-3.5 shadow-inner">
+    <div className="rounded-lg border-[6px] border-[#69513b] bg-[#3A4A3E] px-4 py-3.5 shadow-inner">
       {renderSvgContent()}
-      <p className="mt-2 border-t border-[#3b5c4d] pt-2.5 text-[15px] leading-relaxed text-[#e6f0ec] tracking-wide">
+      <p className="mt-2 border-t border-[#556B5A] pt-2.5 text-[15px] leading-relaxed text-[#EAECE4] tracking-wide">
         {caption}
       </p>
     </div>

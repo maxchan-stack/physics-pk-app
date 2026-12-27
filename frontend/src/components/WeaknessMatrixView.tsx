@@ -94,7 +94,7 @@ export function WeaknessMatrixView({
   const getCellAppearance = (stat: MatrixCellStat) => {
     if (stat.totalAttempts === 0) {
       return {
-        bgClass: 'bg-[#F4F5F7] border-[#D5E2E0] text-neutral-500',
+        bgClass: 'bg-[#F2EFE9] border-[#DDD8CE] text-neutral-500',
         rateText: '—',
       };
     }
@@ -143,10 +143,10 @@ export function WeaknessMatrixView({
     <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
       {/* 統一頁首設計語言 */}
       <header className="mb-3 animate-pop">
-        <div className="text-[11px] font-bold tracking-[0.15em] text-[#C58B59] uppercase mb-0.5">
+        <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           WEAKNESS & MISTAKES
         </div>
-        <h1 className="font-serif text-[26px] font-bold text-[#232323] leading-tight">
+        <h1 className="font-serif text-[26px] font-bold text-[#2E2E2A] leading-tight">
           弱點分析與錯題本
         </h1>
         <p className="text-[13px] text-neutral-500 mt-0.5">
@@ -161,8 +161,8 @@ export function WeaknessMatrixView({
           onClick={() => setSubMode('matrix')}
           className={`py-2.5 px-3 rounded-xl text-[13.5px] font-bold border transition-all ${
             subMode === 'matrix'
-              ? 'bg-[#24554F] text-white border-[#24554F] shadow-sm'
-              : 'border-[#D5E2E0] bg-white text-neutral-600 hover:bg-[#ECF2F2]'
+              ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
+              : 'border-[#DDD8CE] bg-white text-neutral-600 hover:bg-[#EFEDE6]'
           }`}
         >
           📊 章節 × 難度矩陣
@@ -172,8 +172,8 @@ export function WeaknessMatrixView({
           onClick={() => setSubMode('mistakes')}
           className={`py-2.5 px-3 rounded-xl text-[13.5px] font-bold border transition-all ${
             subMode === 'mistakes'
-              ? 'bg-[#24554F] text-white border-[#24554F] shadow-sm'
-              : 'border-[#D5E2E0] bg-white text-neutral-600 hover:bg-[#ECF2F2]'
+              ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
+              : 'border-[#DDD8CE] bg-white text-neutral-600 hover:bg-[#EFEDE6]'
           }`}
         >
           📓 智慧錯題本 ({mistakes.length})
@@ -181,9 +181,9 @@ export function WeaknessMatrixView({
       </div>
 
       {subMode === 'matrix' ? (
-        <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm">
           {/* 高一 / 高二 / 高三 年段切換膠囊 */}
-          <div className="grid grid-cols-3 gap-1 bg-[#E7F0EF] p-1 rounded-xl border border-[#D5E2E0] mb-4">
+          <div className="grid grid-cols-3 gap-1 bg-[#E9E7DE] p-1 rounded-xl border border-[#DDD8CE] mb-4">
             {(['grade10', 'grade11', 'grade12'] as GradeLevel[]).map((gKey) => {
               const isActive = selectedGrade === gKey;
               return (
@@ -193,7 +193,7 @@ export function WeaknessMatrixView({
                   onClick={() => onSelectGrade(gKey)}
                   className={`py-1.5 px-2 rounded-lg text-[12.5px] font-bold transition-all ${
                     isActive
-                      ? 'bg-[#24554F] text-white shadow-sm'
+                      ? 'bg-[#46594B] text-white shadow-sm'
                       : 'text-neutral-700 hover:bg-white/70'
                   }`}
                 >
@@ -204,7 +204,7 @@ export function WeaknessMatrixView({
           </div>
 
           {!hasAnyAttempt && (
-            <div className="mb-3.5 p-3 rounded-xl bg-[#F3F9F8] border border-[#CBE2DF] text-xs text-[#1D4742] font-medium">
+            <div className="mb-3.5 p-3 rounded-xl bg-[#F7F5EF] border border-[#D8DCD0] text-xs text-[#37473B] font-medium">
               💡 尚未有作答紀錄！點擊下方任一難度方格即可直接特訓，累積專屬紅黃綠熱力圖。
             </div>
           )}
@@ -227,7 +227,7 @@ export function WeaknessMatrixView({
                 className="grid grid-cols-12 items-center gap-1.5"
               >
                 <div className="col-span-4 pr-1">
-                  <div className="text-[15px] font-bold text-[#24554F] leading-tight">
+                  <div className="text-[15px] font-bold text-[#46594B] leading-tight">
                     {ch.code}
                   </div>
                   <div className="text-[12.5px] text-neutral-600 leading-snug mt-0.5">
@@ -292,7 +292,7 @@ export function WeaknessMatrixView({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-[#D5E2E0] text-xs font-bold text-neutral-600"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-[#DDD8CE] text-xs font-bold text-neutral-600"
                   >
                     取消
                   </button>
@@ -313,10 +313,10 @@ export function WeaknessMatrixView({
         </div>
       ) : (
         /* 智慧錯題本模式 */
-        <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#E6EEED]">
             <div>
-              <h2 className="text-[17px] font-bold text-[#232323]">
+              <h2 className="text-[17px] font-bold text-[#2E2E2A]">
                 待攻克錯題清單
               </h2>
               <p className="text-xs text-neutral-500">
@@ -327,7 +327,7 @@ export function WeaknessMatrixView({
               <button
                 type="button"
                 onClick={handleStartMistakeDrill}
-                className="px-3 py-2 rounded-xl bg-[#24554F] hover:bg-[#1D4742] text-white text-xs font-bold shadow-sm flex-shrink-0 transition-colors"
+                className="px-3 py-2 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white text-xs font-bold shadow-sm flex-shrink-0 transition-colors"
               >
                 ⚔️ 錯題重練 ({mistakes.length} 題)
               </button>
@@ -339,14 +339,14 @@ export function WeaknessMatrixView({
               目前沒有待攻克的錯題！繼續挑戰各章節 ★★ 段考或 ★★★ 挑戰題吧 🎯
             </div>
           ) : (
-            <div className="divide-y divide-dashed divide-[#D5E2E0]">
+            <div className="divide-y divide-dashed divide-[#DDD8CE]">
               {mistakes.map((m) => {
                 const q = QUESTION_BANK.find((item) => item.id === m.questionId);
                 if (!q) return null;
                 return (
                   <div key={m.questionId} className="py-3.5 first:pt-1">
                     <div className="flex items-center justify-between text-xs text-neutral-500 mb-1.5">
-                      <span className="font-bold text-[#24554F]">
+                      <span className="font-bold text-[#46594B]">
                         {q.chapterCode} {q.chapterTitle} ・ {'★'.repeat(q.difficulty)}
                       </span>
                       <div className="flex items-center gap-2">
@@ -364,7 +364,7 @@ export function WeaknessMatrixView({
                         </button>
                       </div>
                     </div>
-                    <p className="text-[15px] font-medium text-[#232323] mb-1.5 leading-relaxed">
+                    <p className="text-[15px] font-medium text-[#2E2E2A] mb-1.5 leading-relaxed">
                       <MathText text={q.stem} />
                     </p>
                     <div className="text-xs text-emerald-700 font-bold mb-1.5">
@@ -378,7 +378,7 @@ export function WeaknessMatrixView({
                       <button
                         type="button"
                         onClick={() => onOpenChapterConcept(q.chapterId)}
-                        className="text-xs font-bold text-[#C58B59] hover:text-[#a87242] hover:underline flex items-center gap-1"
+                        className="text-xs font-bold text-[#A87C6B] hover:text-[#a87242] hover:underline flex items-center gap-1"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         對應觀念黑板
@@ -403,7 +403,7 @@ export function WeaknessMatrixView({
           }}
           className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-end justify-center p-3"
         >
-          <div className="w-full max-w-[460px] rounded-2xl bg-white border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] p-5 shadow-2xl animate-slide-up">
+          <div className="w-full max-w-[460px] rounded-2xl bg-white border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] p-5 shadow-2xl animate-slide-up">
             <div className="flex items-start justify-between mb-3">
               <div>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#fef7cd] border border-[#e8d058] text-neutral-800">
@@ -413,7 +413,7 @@ export function WeaknessMatrixView({
                     ? '★★ 段考特訓'
                     : '★★★ 挑戰特訓'}
                 </span>
-                <h3 className="text-xl font-bold text-[#232323] mt-1.5">
+                <h3 className="text-xl font-bold text-[#2E2E2A] mt-1.5">
                   {activeCellModal.chapter.code} {activeCellModal.chapter.title}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5">
@@ -441,7 +441,7 @@ export function WeaknessMatrixView({
                     quizType: 'standard',
                   });
                 }}
-                className="w-full py-3.5 rounded-xl bg-[#24554F] hover:bg-[#1D4742] text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-sm transition-colors"
+                className="w-full py-3.5 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-sm transition-colors"
               >
                 <Swords className="w-4 h-4" />
                 挑戰 {activeCellModal.chapter.botName} (10 題對戰)
@@ -456,7 +456,7 @@ export function WeaknessMatrixView({
                     quizType: 'standard',
                   });
                 }}
-                className="w-full py-3 rounded-xl border border-[#24554F] bg-white hover:bg-[#ECF2F2] text-[#24554F] font-bold text-[15px] flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 rounded-xl border border-[#46594B] bg-white hover:bg-[#EFEDE6] text-[#46594B] font-bold text-[15px] flex items-center justify-center gap-2 transition-colors"
               >
                 <Timer className="w-4 h-4" />
                 開始單人計時特訓 (10 題)
@@ -469,9 +469,9 @@ export function WeaknessMatrixView({
                   setActiveCellModal(null);
                   onOpenChapterConcept(chapter.id);
                 }}
-                className="w-full py-3 rounded-xl border border-[#D5E2E0] bg-[#ECF2F2]/60 hover:bg-[#ECF2F2] text-neutral-800 font-bold text-[14px] flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-[#EFEDE6]/60 hover:bg-[#EFEDE6] text-neutral-800 font-bold text-[14px] flex items-center justify-center gap-2 transition-colors"
               >
-                <BookOpen className="w-4 h-4 text-[#C58B59]" />
+                <BookOpen className="w-4 h-4 text-[#A87C6B]" />
                 先複習本章「觀念黑板」
               </button>
             </div>
