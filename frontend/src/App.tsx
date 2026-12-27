@@ -268,7 +268,7 @@ export function App(): React.ReactElement {
           <button
             type="button"
             onClick={() => handleSelectTab('lobby')}
-            className="text-[18px] font-bold tracking-wide text-white"
+            className="text-[20px] font-bold tracking-wide text-white"
           >
             物理試試看
           </button>
@@ -283,7 +283,7 @@ export function App(): React.ReactElement {
                 setIsNamePanelOpen(true);
               }
             }}
-            className={`px-3 py-1 rounded-full border text-[12.5px] font-bold transition-colors max-w-[165px] truncate ${
+            className={`px-3 py-1 rounded-full border text-[14.5px] font-bold transition-colors max-w-[165px] truncate ${
               quizSession.playerNickname.trim()
                 ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white'
                 : 'bg-amber-300 border-amber-200 text-[#3a2a00]'
@@ -308,13 +308,13 @@ export function App(): React.ReactElement {
                   if (e.key === 'Enter') handleConfirmNickname();
                 }}
                 placeholder="輸入對戰暱稱（如：Kiwi）"
-                className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#DDD8CE] text-[15px] text-[#2E2E2A] focus:outline-none focus:border-[#5B7263]"
+                className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#DDD8CE] text-[17px] text-[#2E2E2A] focus:outline-none focus:border-[#5B7263]"
               />
               <button
                 type="button"
                 onClick={handleConfirmNickname}
                 disabled={!quizSession.playerNickname.trim()}
-                className="px-4 py-2 rounded-lg bg-[#46594B] hover:bg-[#37473B] text-white text-[14px] font-bold disabled:opacity-40 whitespace-nowrap"
+                className="px-4 py-2 rounded-lg bg-[#46594B] hover:bg-[#37473B] text-white text-[16px] font-bold disabled:opacity-40 whitespace-nowrap"
               >
                 確定
               </button>

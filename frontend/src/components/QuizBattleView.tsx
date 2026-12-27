@@ -152,7 +152,7 @@ export function QuizBattleView({
         <div className="grid grid-cols-11 items-end">
           {/* 左側：玩家分數 */}
           <div className="col-span-5">
-            <div className="text-[15px] font-bold text-[#2E2E2A] truncate">
+            <div className="text-[17px] font-bold text-[#2E2E2A] truncate">
               {playerNickname.trim() || '挑戰者'}
             </div>
             <div className="flex items-baseline gap-2">
@@ -160,7 +160,7 @@ export function QuizBattleView({
                 {playerScore}
               </span>
               {lastScoreDelta !== null && lastScoreDelta > 0 && (
-                <span className="text-xs font-bold text-emerald-600 animate-bounce">
+                <span className="text-base font-bold text-emerald-600 animate-bounce">
                   +{lastScoreDelta}
                 </span>
               )}
@@ -175,19 +175,19 @@ export function QuizBattleView({
 
           {/* 中間：VS / 模式圖示 */}
           <div className="col-span-1 text-center pb-3">
-            <span className="text-[16px] font-medium text-[#A87C6B]">
+            <span className="text-[18px] font-medium text-[#A87C6B]">
               {isSoloOrDrill ? '⏱️' : 'VS'}
             </span>
           </div>
 
           {/* 右側：對手分數或單人題數進度 */}
           <div className="col-span-5 text-right">
-            <div className="text-[15px] font-bold text-[#2E2E2A] truncate">
+            <div className="text-[17px] font-bold text-[#2E2E2A] truncate">
               {opponentLabel}
             </div>
             <div className="flex items-baseline justify-end gap-1.5">
               {mode === 'room_pk' && !realOpponentName && (
-                <span className="text-[11px] font-medium text-neutral-400">等待同步</span>
+                <span className="text-[13px] font-medium text-neutral-400">等待同步</span>
               )}
               <span className="font-hand text-[44px] font-bold leading-none text-[#A87C6B] tabular-nums">
                 {isSoloOrDrill ? `${currentIndex + 1}/${totalQuestions}` : botScore}
@@ -220,36 +220,36 @@ export function QuizBattleView({
       {/* 題目主卡片 */}
       <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-5 shadow-sm relative">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div className="text-[15px] text-neutral-600 font-medium flex items-center gap-1.5 flex-wrap">
+          <div className="text-[17px] text-neutral-600 font-medium flex items-center gap-1.5 flex-wrap">
             <span>
               第 {currentIndex + 1} / {totalQuestions} 題
             </span>
-            <span className="text-[#A87C6B] text-[15px]">
+            <span className="text-[#A87C6B] text-[17px]">
               {renderStars(question.difficulty)}
             </span>
             {question.gsatYear && (
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300 whitespace-nowrap">
+              <span className="text-[13px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300 whitespace-nowrap">
                 🏆 仿{question.gsatYear}學測趨勢自編
               </span>
             )}
             {question.isConceptual && (
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#9B8A5E]/15 text-[#7A6C4D] font-bold border border-[#9B8A5E]/30 whitespace-nowrap">
+              <span className="text-[13px] px-2 py-0.5 rounded-full bg-[#9B8A5E]/15 text-[#7A6C4D] font-bold border border-[#9B8A5E]/30 whitespace-nowrap">
                 💡 純觀念
               </span>
             )}
           </div>
 
-          <span className="px-2.5 py-0.5 rounded-full bg-[#E8EAE3] border border-[#D8DCD0] text-[#46594B] text-[12.5px] font-bold">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#E8EAE3] border border-[#D8DCD0] text-[#46594B] text-[14.5px] font-bold">
             {question.chapterCode} {question.chapterTitle}
           </span>
 
-          <div className="text-[15px] font-medium text-neutral-600 tabular-nums">
+          <div className="text-[17px] font-medium text-neutral-600 tabular-nums">
             {Math.floor(remainingSeconds / 60)}:{String(remainingSeconds % 60).padStart(2, '0')}
           </div>
         </div>
 
         {/* 題幹內容 */}
-        <div className="my-4 text-[20px] sm:text-[21px] font-medium text-[#2E2E2A] leading-[1.6] tracking-wide">
+        <div className="my-4 text-[22px] sm:text-[23px] font-medium text-[#2E2E2A] leading-[1.6] tracking-wide">
           <MathText text={question.stem} />
         </div>
 
@@ -258,7 +258,7 @@ export function QuizBattleView({
           <button
             type="button"
             onClick={() => scratchpad.setIsOpen((prev) => !prev)}
-            className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-colors ${
+            className={`px-3 py-1 rounded-full text-base font-bold border flex items-center gap-1.5 transition-colors ${
               scratchpad.isOpen
                 ? 'bg-[#46594B] text-white border-[#46594B]'
                 : 'bg-[#EFEDE6] text-[#46594B] border-[#DDD8CE] hover:border-[#5B7263]'
@@ -288,7 +288,7 @@ export function QuizBattleView({
               <button
                 type="button"
                 onClick={scratchpad.clearCanvas}
-                className="px-2 py-0.5 rounded-lg bg-[#EFEDE6] hover:bg-[#DCE6E4] text-xs text-[#46594B] font-bold flex items-center gap-1"
+                className="px-2 py-0.5 rounded-lg bg-[#EFEDE6] hover:bg-[#DCE6E4] text-base text-[#46594B] font-bold flex items-center gap-1"
               >
                 <Eraser className="w-3 h-3" />
                 清除
@@ -300,7 +300,7 @@ export function QuizBattleView({
         {scratchpad.isOpen && (
           <div className="mb-4 relative h-[175px] w-full rounded-xl border-2 border-dashed border-[#5B7263]/45 bg-grid-paper overflow-hidden touch-none">
             {!scratchpad.hasStrokes && (
-              <span className="absolute top-2 left-3 text-[11px] text-neutral-400 pointer-events-none select-none">
+              <span className="absolute top-2 left-3 text-[13px] text-neutral-400 pointer-events-none select-none">
                 在此直接用手指或滑鼠列算式、畫力圖（換題自動清空）...
               </span>
             )}
@@ -320,7 +320,7 @@ export function QuizBattleView({
 
         {/* 答錯時的單行即時正解提示 */}
         {isWrongFeedback && (
-          <div className="mb-2.5 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold animate-pop">
+          <div className="mb-2.5 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-base font-bold animate-pop">
             本題正解為 {OPTION_LABELS[question.correctIndex]}
           </div>
         )}
@@ -353,11 +353,11 @@ export function QuizBattleView({
                 className={`w-full py-3.5 px-2 text-left flex items-center gap-3.5 transition-colors rounded-lg ${rowStyle}`}
               >
                 <span
-                  className={`w-[36px] h-[36px] rounded-full border-[1.8px] flex items-center justify-center text-[15px] font-bold flex-shrink-0 transition-colors ${circleStyle}`}
+                  className={`w-[36px] h-[36px] rounded-full border-[1.8px] flex items-center justify-center text-[17px] font-bold flex-shrink-0 transition-colors ${circleStyle}`}
                 >
                   {OPTION_LABELS[idx]}
                 </span>
-                <span className="text-[18px] sm:text-[19px] text-[#2E2E2A] font-normal leading-snug">
+                <span className="text-[20px] sm:text-[21px] text-[#2E2E2A] font-normal leading-snug">
                   <MathText text={optText} />
                 </span>
               </button>
@@ -370,21 +370,21 @@ export function QuizBattleView({
       <div className="mt-4 flex justify-end">
         {confirmExit ? (
           <div className="w-full rounded-xl bg-white border border-rose-200 p-3 flex items-center justify-between gap-2 shadow-sm animate-pop">
-            <span className="text-xs font-bold text-rose-700">
+            <span className="text-base font-bold text-rose-700">
               確定要中止本局？作答進度將不保留
             </span>
             <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 type="button"
                 onClick={() => setConfirmExit(false)}
-                className="px-3 py-1.5 rounded-lg border border-[#DDD8CE] text-xs font-bold text-neutral-600 hover:bg-[#EFEDE6]"
+                className="px-3 py-1.5 rounded-lg border border-[#DDD8CE] text-base font-bold text-neutral-600 hover:bg-[#EFEDE6]"
               >
                 繼續作答
               </button>
               <button
                 type="button"
                 onClick={onExitQuiz}
-                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold"
+                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-base font-bold"
               >
                 確認離開
               </button>
@@ -394,7 +394,7 @@ export function QuizBattleView({
           <button
             type="button"
             onClick={() => setConfirmExit(true)}
-            className="text-xs text-neutral-500 hover:text-rose-600 flex items-center gap-1 py-1 px-2"
+            className="text-base text-neutral-500 hover:text-rose-600 flex items-center gap-1 py-1 px-2"
           >
             <X className="w-3.5 h-3.5" />
             結束本局並返回首頁

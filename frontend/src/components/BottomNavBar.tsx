@@ -75,12 +75,12 @@ export function BottomNavBar({
               <div className="relative">
                 {item.icon}
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#5B7263] text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#5B7263] text-white text-[12px] font-bold flex items-center justify-center">
                     {item.badge}
                   </span>
                 )}
               </div>
-              <span className="text-[11px] mt-0.5 tracking-tight">{item.label}</span>
+              <span className="text-[13px] mt-0.5 tracking-tight">{item.label}</span>
             </button>
           );
         })}

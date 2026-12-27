@@ -140,3 +140,9 @@ button:active:not(:disabled) {
 *:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .rounded-2xl{box-shadow:0 1px 2px rgba(46,46,42,.05),0 8px 24px -16px rgba(70,89,75,.25)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 大字模式（比照接機通 UI/UX：大字、少字、一眼看懂） */
+html{font-size:18px}
+body{font-size:17px;line-height:1.65}
+button{min-height:48px}
+input,select,textarea{font-size:17px}

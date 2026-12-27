@@ -136,10 +136,10 @@ export function ConceptLessonView({
     <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
       {/* 統一頁首設計語言 */}
       <header className="mb-3 animate-pop">
-        <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
+        <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           CONCEPT BLACKBOARD
         </div>
-        <h1 className="font-serif text-[26px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
           {currentLesson.code} <MathText text={currentLesson.title} />
         </h1>
       </header>
@@ -162,7 +162,7 @@ export function ConceptLessonView({
                 setSelectedLessonId(firstMatch.id);
               }
             }}
-            className={`px-3 py-1 rounded-full text-xs font-bold border whitespace-nowrap transition-colors inline-flex items-center gap-1 ${
+            className={`px-3 py-1 rounded-full text-base font-bold border whitespace-nowrap transition-colors inline-flex items-center gap-1 ${
               filterGrade === gKey
                 ? 'bg-[#46594B] text-white border-[#46594B]'
                 : 'bg-white text-neutral-600 border-[#DDD8CE] hover:border-[#5B7263]'
@@ -188,7 +188,7 @@ export function ConceptLessonView({
               key={lesson.id}
               type="button"
               onClick={() => setSelectedLessonId(lesson.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold border whitespace-nowrap transition-all inline-flex items-center gap-1 ${
+              className={`px-3 py-1.5 rounded-lg text-base font-bold border whitespace-nowrap transition-all inline-flex items-center gap-1 ${
                 isActive
                   ? 'border-[#46594B] border-2 bg-[#E8EAE3] text-[#37473B] shadow-sm'
                   : 'border-[#DDD8CE] bg-white/80 text-neutral-600 hover:bg-white'
@@ -213,7 +213,7 @@ export function ConceptLessonView({
         <ArrowColorLegend />
 
         {/* 核心觀念段落文字 */}
-        <p className="mt-5 mb-5 text-[18px] leading-[1.75] text-[#2E2E2A] tracking-wide">
+        <p className="mt-5 mb-5 text-[20px] leading-[1.75] text-[#2E2E2A] tracking-wide">
           {currentLesson.summaryHtmlParts.map((part, idx) =>
             part.bold ? (
               <strong key={idx} className="font-bold text-[#37473B]">
@@ -228,7 +228,7 @@ export function ConceptLessonView({
         </p>
 
         {/* 黃色便利貼底色公式區 */}
-        <div className="bg-[#fef7cd] border border-[#e8d058]/60 rounded-xl px-4 py-4 space-y-2.5 text-[16px] leading-[1.65] text-[#2E2E2A]">
+        <div className="bg-[#fef7cd] border border-[#e8d058]/60 rounded-xl px-4 py-4 space-y-2.5 text-[18px] leading-[1.65] text-[#2E2E2A]">
           {currentLesson.formulas.map((formulaLine, idx) => (
             <div key={idx} className="font-normal tracking-wide">
               <MathText text={formulaLine} />
@@ -237,7 +237,7 @@ export function ConceptLessonView({
         </div>
 
         {/* 破題秒殺小叮嚀 */}
-        <div className="mt-4 p-3 rounded-xl bg-[#EFEDE6] border border-[#DDD8CE] text-[13.5px] text-neutral-700">
+        <div className="mt-4 p-3 rounded-xl bg-[#EFEDE6] border border-[#DDD8CE] text-[15.5px] text-neutral-700">
           <span className="font-bold text-[#A87C6B]">大考破題關鍵：</span>
           <MathText text={currentLesson.keyTakeaway} />
         </div>
@@ -248,11 +248,11 @@ export function ConceptLessonView({
         {/* 常見迷思與易錯陷阱提醒 */}
         {lessonPitfalls.length > 0 && (
           <div className="mt-4 rounded-xl border border-[#A87C6B]/45 bg-[#FDF7F0] p-3.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#A56A2A] mb-1.5">
+            <div className="flex items-center gap-1.5 text-base font-bold text-[#A56A2A] mb-1.5">
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               常見易錯陷阱提醒
             </div>
-            <ul className="space-y-1.5 text-[13px] leading-relaxed text-neutral-700 list-disc pl-4">
+            <ul className="space-y-1.5 text-[15px] leading-relaxed text-neutral-700 list-disc pl-4">
               {lessonPitfalls.map((trap, idx) => (
                 <li key={idx}>
                   <MathText text={trap} />
@@ -265,7 +265,7 @@ export function ConceptLessonView({
         {/* 互動精選例題（先試答或展開看解題步驟） */}
         {lessonExamples.length > 0 && (
           <section className="mt-5 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#46594B] uppercase">
+            <div className="flex items-center gap-1.5 text-base font-bold tracking-wider text-[#46594B] uppercase">
               <BookOpenCheck className="w-4 h-4 text-[#A87C6B]" />
               精選互動例題演練
             </div>
@@ -286,7 +286,7 @@ export function ConceptLessonView({
                   className="rounded-xl border border-[#DDD8CE] bg-[#F9FBFA] p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#E8EAE3] text-[#37473B]">
+                    <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-[#E8EAE3] text-[#37473B]">
                       例題 {exIdx + 1} · {levelLabel}
                     </span>
                     <button
@@ -297,7 +297,7 @@ export function ConceptLessonView({
                           [ex.id]: !prev[ex.id],
                         }))
                       }
-                      className="text-xs font-bold text-[#46594B] hover:text-[#37473B] inline-flex items-center gap-1"
+                      className="text-base font-bold text-[#46594B] hover:text-[#37473B] inline-flex items-center gap-1"
                     >
                       {isOpen ? '收合詳解' : '展開詳解'}
                       {isOpen ? (
@@ -308,7 +308,7 @@ export function ConceptLessonView({
                     </button>
                   </div>
 
-                  <p className="text-[14px] leading-relaxed text-[#2E2E2A] font-medium mb-2.5">
+                  <p className="text-[16px] leading-relaxed text-[#2E2E2A] font-medium mb-2.5">
                     <MathText text={ex.stem} />
                   </p>
 
@@ -336,7 +336,7 @@ export function ConceptLessonView({
                             setPickedOptionMap((prev) => ({ ...prev, [ex.id]: optIdx }));
                             setExpandedExampleIds((prev) => ({ ...prev, [ex.id]: true }));
                           }}
-                          className={`w-full text-left px-3 py-2 rounded-lg border text-[13px] transition-colors ${btnStyle}`}
+                          className={`w-full text-left px-3 py-2 rounded-lg border text-[15px] transition-colors ${btnStyle}`}
                         >
                           <span className="font-bold mr-1.5">({optCode})</span>
                           <MathText text={opt} />
@@ -347,7 +347,7 @@ export function ConceptLessonView({
 
                   {hasPicked && (
                     <div
-                      className={`mt-2 text-xs font-bold ${
+                      className={`mt-2 text-base font-bold ${
                         isCorrect ? 'text-[#46594B]' : 'text-[#A56A2A]'
                       }`}
                     >
@@ -358,7 +358,7 @@ export function ConceptLessonView({
                   )}
 
                   {isOpen && (
-                    <div className="mt-3 pt-3 border-t border-[#DDD8CE] space-y-2 text-[13px] leading-relaxed text-neutral-700">
+                    <div className="mt-3 pt-3 border-t border-[#DDD8CE] space-y-2 text-[15px] leading-relaxed text-neutral-700">
                       {ex.keyFormula && (
                         <div className="bg-[#fef7cd] border border-[#e8d058]/60 rounded-lg px-3 py-1.5 text-[#2E2E2A]">
                           <span className="font-bold text-[#37473B]">核心公式：</span>
@@ -388,7 +388,7 @@ export function ConceptLessonView({
           <button
             type="button"
             onClick={handlePrev}
-            className="px-3 py-2.5 rounded-xl border border-[#DDD8CE] text-xs font-bold text-[#46594B] hover:bg-[#EFEDE6] flex items-center gap-1"
+            className="px-3 py-2.5 rounded-xl border border-[#DDD8CE] text-base font-bold text-[#46594B] hover:bg-[#EFEDE6] flex items-center gap-1"
           >
             <ChevronLeft className="w-4 h-4" />
             上一課
@@ -399,7 +399,7 @@ export function ConceptLessonView({
             onClick={() =>
               onStartChapterQuiz('bot_pk', currentLesson.chapterId, 1)
             }
-            className="flex-1 py-2.5 px-3 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+            className="flex-1 py-2.5 px-3 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white text-base font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
           >
             <Swords className="w-3.5 h-3.5" />
             立即實戰本章題目
@@ -408,7 +408,7 @@ export function ConceptLessonView({
           <button
             type="button"
             onClick={handleNext}
-            className="px-3 py-2.5 rounded-xl border border-[#DDD8CE] text-xs font-bold text-[#46594B] hover:bg-[#EFEDE6] flex items-center gap-1"
+            className="px-3 py-2.5 rounded-xl border border-[#DDD8CE] text-base font-bold text-[#46594B] hover:bg-[#EFEDE6] flex items-center gap-1"
           >
             下一課
             <ChevronRight className="w-4 h-4" />

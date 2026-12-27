@@ -51,10 +51,10 @@ export function LeaderboardView({
   return (
     <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
       <header className="mb-3 animate-pop">
-        <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
+        <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           LEADERBOARD
         </div>
-        <h1 className="font-serif text-[26px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
           物理排行榜
         </h1>
       </header>
@@ -66,7 +66,7 @@ export function LeaderboardView({
               key={g}
               type="button"
               onClick={() => setFilterGrade(g)}
-              className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${
+              className={`px-3 py-1 rounded-full text-base font-bold border transition-colors ${
                 filterGrade === g
                   ? 'bg-[#46594B] text-white border-[#46594B]'
                   : 'bg-[#EFEDE6] text-neutral-600 border-[#DDD8CE]'
@@ -89,7 +89,7 @@ export function LeaderboardView({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-base font-bold flex-shrink-0 ${
                       displayRank === 1
                         ? 'bg-amber-400 text-neutral-900'
                         : displayRank === 2
@@ -103,22 +103,22 @@ export function LeaderboardView({
                   </span>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[15px] text-[#2E2E2A] truncate">{user.name}</span>
+                      <span className="text-[17px] text-[#2E2E2A] truncate">{user.name}</span>
                       {user.isCurrentUser && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#46594B] text-white font-bold">
+                        <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#46594B] text-white font-bold">
                           你
                         </span>
                       )}
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#EFEDE6] border border-[#DDD8CE] text-neutral-700 font-medium">
+                      <span className="text-[13px] px-1.5 py-0.5 rounded bg-[#EFEDE6] border border-[#DDD8CE] text-neutral-700 font-medium">
                         {user.gradeBadge}
                       </span>
                     </div>
-                    <p className="text-xs text-neutral-500 mt-0.5">{user.winRateLabel}</p>
+                    <p className="text-base text-neutral-500 mt-0.5">{user.winRateLabel}</p>
                   </div>
                 </div>
                 <div className="text-right flex-shrink-0 ml-2">
                   <span className="font-hand text-2xl font-bold text-[#46594B]">{user.score}</span>
-                  <span className="text-xs text-neutral-500 ml-1">分</span>
+                  <span className="text-base text-neutral-500 ml-1">分</span>
                 </div>
               </div>
             );
