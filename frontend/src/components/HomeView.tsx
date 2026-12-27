@@ -101,14 +101,14 @@ function Pill({
     <button
       type="button"
       onClick={onClick}
-      className={`py-2.5 px-2 rounded-xl text-[13px] font-bold border transition-all flex flex-col items-center justify-center leading-tight ${
+      className={`py-2.5 px-2 rounded-xl text-[15px] font-bold border transition-all flex flex-col items-center justify-center leading-tight ${
         active
           ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
           : 'bg-white text-neutral-700 border-[#DDD8CE] hover:bg-[#EFEDE6]'
       }`}
     >
       <span>{children}</span>
-      {sub && <span className="text-[10px] font-medium opacity-80 mt-0.5">{sub}</span>}
+      {sub && <span className="text-[12px] font-medium opacity-80 mt-0.5">{sub}</span>}
     </button>
   );
 }
@@ -494,19 +494,19 @@ export function HomeView({
   return (
     <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
       <header className="mb-3 animate-pop">
-        <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
+        <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           QUICK QUIZ
         </div>
-        <h1 className="font-serif text-[26px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
           選擇模式與範圍
         </h1>
-        <p className="text-[13px] text-neutral-500 mt-0.5">
+        <p className="text-[15px] text-neutral-500 mt-0.5">
           全庫 {QUESTION_BANK.length} 題・每題 2 分鐘作答時間
         </p>
       </header>
 
       {lobbyNotice && (
-        <div className="mb-3 p-3 rounded-xl bg-[#E8EAE3] border border-[#D8DCD0] text-xs text-[#37473B] font-medium flex items-center justify-between gap-2 animate-pop">
+        <div className="mb-3 p-3 rounded-xl bg-[#E8EAE3] border border-[#D8DCD0] text-base text-[#37473B] font-medium flex items-center justify-between gap-2 animate-pop">
           <span>{lobbyNotice}</span>
           {onDismissLobbyNotice && (
             <button
@@ -524,7 +524,7 @@ export function HomeView({
       <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm space-y-4">
         {/* 步驟 1：遊玩模式 */}
         <section>
-          <h2 className="text-[13px] font-bold text-[#46594B] mb-1.5">① 遊玩模式</h2>
+          <h2 className="text-[15px] font-bold text-[#46594B] mb-1.5">① 遊玩模式</h2>
           <div className="grid grid-cols-3 gap-1.5">
             <Pill active={playMode === 'bot_pk'} onClick={() => setPlayMode('bot_pk')}>
               🤖 挑戰電腦
@@ -540,7 +540,7 @@ export function HomeView({
 
         {/* 步驟 2：題目類型（觀念／段考／學測） */}
         <section>
-          <h2 className="text-[13px] font-bold text-[#46594B] mb-1.5">② 題目類型</h2>
+          <h2 className="text-[15px] font-bold text-[#46594B] mb-1.5">② 題目類型</h2>
           <div className="grid grid-cols-3 gap-1.5">
             <Pill active={quizType === 'conceptual'} onClick={() => setQuizType('conceptual')} sub="免計算">
               💡 觀念
@@ -556,7 +556,7 @@ export function HomeView({
 
         {/* 步驟 3：範圍（依題型智慧顯示） */}
         <section className="space-y-3">
-          <h2 className="text-[13px] font-bold text-[#46594B]">③ 範圍</h2>
+          <h2 className="text-[15px] font-bold text-[#46594B]">③ 範圍</h2>
 
           {quizType === 'gsat' && (
             <div className="flex flex-wrap gap-1.5">
@@ -571,7 +571,7 @@ export function HomeView({
                   key={String(item.key)}
                   type="button"
                   onClick={() => setGsatFilter(item.key)}
-                  className={`px-3 py-1.5 rounded-full text-[12px] font-bold border transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-[14px] font-bold border transition-all ${
                     gsatFilter === item.key
                       ? 'bg-[#46594B] text-white border-[#46594B]'
                       : 'bg-[#E8EAE3] text-[#37473B] border-[#D8DCD0] hover:bg-[#DEE2D6]'
@@ -591,7 +591,7 @@ export function HomeView({
                     key={gradeKey}
                     type="button"
                     onClick={() => handleGradeSwitch(gradeKey)}
-                    className={`py-1.5 rounded-lg text-[12.5px] font-bold transition-all ${
+                    className={`py-1.5 rounded-lg text-[14.5px] font-bold transition-all ${
                       selectedGrade === gradeKey
                         ? 'bg-[#46594B] text-white shadow-sm'
                         : 'text-neutral-700 hover:bg-white/70'
@@ -622,7 +622,7 @@ export function HomeView({
                         }`}
                       />
                       <span
-                        className={`text-[14.5px] ${
+                        className={`text-[16.5px] ${
                           isSelected ? 'font-bold text-[#46594B]' : 'text-neutral-700'
                         }`}
                       >
@@ -656,7 +656,7 @@ export function HomeView({
           )}
 
           {quizType === 'gsat' && !showChapterPicker && (
-            <p className="text-[12px] text-neutral-500">
+            <p className="text-[14px] text-neutral-500">
               仿學測卷為依歷屆趨勢自編題（非真題），無需選章節與難度。
             </p>
           )}
@@ -668,7 +668,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => executeCreateRoom()}
-              className="w-full py-3.5 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[16px] shadow-sm transition-colors"
+              className="w-full py-3.5 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[18px] shadow-sm transition-colors"
             >
               🏠 建立房間
             </button>
@@ -680,23 +680,23 @@ export function HomeView({
                 value={roomInput}
                 onChange={(e) => setRoomInput(e.target.value.replace(/\D/g, ''))}
                 placeholder="輸入好友的 4 位房號"
-                className="w-full px-3.5 py-3 rounded-xl border border-[#DDD8CE] text-[15px] text-center tracking-widest text-[#2E2E2A] focus:outline-none focus:border-[#5B7263]"
+                className="w-full px-3.5 py-3 rounded-xl border border-[#DDD8CE] text-[17px] text-center tracking-widest text-[#2E2E2A] focus:outline-none focus:border-[#5B7263]"
               />
               <button
                 type="button"
                 disabled={isJoiningRoom}
                 onClick={() => void executeJoinRoom()}
-                className="px-5 py-3 rounded-xl border border-[#46594B] text-[#46594B] bg-white hover:bg-[#E8EAE3] disabled:opacity-60 font-bold text-[15px] transition-colors"
+                className="px-5 py-3 rounded-xl border border-[#46594B] text-[#46594B] bg-white hover:bg-[#E8EAE3] disabled:opacity-60 font-bold text-[17px] transition-colors"
               >
                 {isJoiningRoom ? '連線中…' : '加入'}
               </button>
             </div>
             {roomAlert && (
-              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-xs text-amber-900 font-medium">
+              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-base text-amber-900 font-medium">
                 {roomAlert}
               </div>
             )}
-            <p className="text-[11.5px] text-neutral-500">
+            <p className="text-[13.5px] text-neutral-500">
               好友加入後會自動同步你選的題型與範圍，等房主按下開始即同步開戰。
             </p>
           </section>
@@ -704,7 +704,7 @@ export function HomeView({
           <button
             type="button"
             onClick={handleStart}
-            className="w-full py-4 rounded-xl bg-[#46594B] hover:bg-[#37473B] active:scale-[0.99] text-white font-bold text-[17px] tracking-wide shadow-sm transition-all"
+            className="w-full py-4 rounded-xl bg-[#46594B] hover:bg-[#37473B] active:scale-[0.99] text-white font-bold text-[19px] tracking-wide shadow-sm transition-all"
           >
             🚀 {startLabel}
           </button>
@@ -723,10 +723,10 @@ export function HomeView({
           className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-pop"
         >
           <div className="bg-white rounded-2xl border-t-[3.5px] border-t-[#46594B] border border-[#DDD8CE] shadow-2xl max-w-[390px] w-full p-5 text-center">
-            <div className="text-[12px] font-bold text-[#A87C6B] tracking-[0.15em] uppercase mb-1">
+            <div className="text-[14px] font-bold text-[#A87C6B] tracking-[0.15em] uppercase mb-1">
               ROOM CREATED
             </div>
-            <h3 className="font-serif text-[19px] font-bold text-[#2E2E2A] mb-3">
+            <h3 className="font-serif text-[21px] font-bold text-[#2E2E2A] mb-3">
               請好友輸入這組房號
             </h3>
 
@@ -737,7 +737,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => handleCopyRoomId(createdRoomId)}
-                className="px-2.5 py-1 text-xs rounded-lg bg-white border border-[#5B7263]/40 text-[#46594B] font-bold hover:bg-[#46594B] hover:text-white transition-colors"
+                className="px-2.5 py-1 text-base rounded-lg bg-white border border-[#5B7263]/40 text-[#46594B] font-bold hover:bg-[#46594B] hover:text-white transition-colors"
               >
                 {copiedAlert ? '✓ 已複製' : '複製房號'}
               </button>
@@ -746,12 +746,12 @@ export function HomeView({
             <button
               type="button"
               onClick={() => handleCopyInviteLink(createdRoomId)}
-              className="w-full mb-3 py-2 rounded-xl border border-[#D8DCD0] bg-[#F7F5EF] hover:bg-[#E8EAE3] text-[#37473B] text-xs font-bold transition-colors"
+              className="w-full mb-3 py-2 rounded-xl border border-[#D8DCD0] bg-[#F7F5EF] hover:bg-[#E8EAE3] text-[#37473B] text-base font-bold transition-colors"
             >
               {copiedLinkAlert ? '✓ 已複製邀請連結，傳給好友點擊即帶入房號！' : '🔗 複製邀請連結'}
             </button>
 
-            <div className="text-xs text-neutral-600 mb-3 bg-[#F2EFE9] rounded-lg p-2.5 text-left space-y-1">
+            <div className="text-base text-neutral-600 mb-3 bg-[#F2EFE9] rounded-lg p-2.5 text-left space-y-1">
               <div>
                 • 房主：<span className="font-bold text-[#2E2E2A]">{nickname}</span>
               </div>
@@ -764,11 +764,11 @@ export function HomeView({
             </div>
 
             {joinedGuestName ? (
-              <div className="mb-3.5 p-2.5 rounded-lg bg-[#E8EAE3] border border-[#D8DCD0] text-[#37473B] text-xs font-bold animate-pop">
+              <div className="mb-3.5 p-2.5 rounded-lg bg-[#E8EAE3] border border-[#D8DCD0] text-[#37473B] text-base font-bold animate-pop">
                 🎉 好友 {joinedGuestName} 已進入等待室！
               </div>
             ) : (
-              <div className="mb-3.5 p-2 rounded-lg bg-amber-50/70 border border-amber-200 text-amber-800 text-xs">
+              <div className="mb-3.5 p-2 rounded-lg bg-amber-50/70 border border-amber-200 text-amber-800 text-sm">
                 ⏳ 等待好友輸入房號或點連結加入…
               </div>
             )}
@@ -777,14 +777,14 @@ export function HomeView({
               <button
                 type="button"
                 onClick={handleStartHostBattle}
-                className="w-full py-3 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[16px] shadow-sm transition-colors"
+                className="w-full py-3 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[18px] shadow-sm transition-colors"
               >
                 開始對戰
               </button>
               <button
                 type="button"
                 onClick={() => setCreatedRoomId(null)}
-                className="w-full py-2.5 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-600 font-medium text-[14px] transition-colors"
+                className="w-full py-2.5 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-600 font-medium text-[16px] transition-colors"
               >
                 關閉
               </button>
@@ -805,14 +805,14 @@ export function HomeView({
           className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-pop"
         >
           <div className="bg-white rounded-2xl border-t-[3.5px] border-t-[#46594B] border border-[#DDD8CE] shadow-2xl max-w-[390px] w-full p-5 text-center">
-            <div className="text-[12px] font-bold text-[#A87C6B] tracking-[0.15em] uppercase mb-1">
+            <div className="text-[14px] font-bold text-[#A87C6B] tracking-[0.15em] uppercase mb-1">
               WAITING ROOM #{waitingRoom.roomId}
             </div>
-            <h3 className="font-serif text-[19px] font-bold text-[#2E2E2A] mb-3">
+            <h3 className="font-serif text-[21px] font-bold text-[#2E2E2A] mb-3">
               已同步房間設定，準備開戰
             </h3>
 
-            <div className="text-xs text-neutral-600 mb-3 bg-[#F2EFE9] rounded-xl p-3 text-left space-y-1.5">
+            <div className="text-base text-neutral-600 mb-3 bg-[#F2EFE9] rounded-xl p-3 text-left space-y-1.5">
               <div>
                 • 房主：<span className="font-bold text-[#2E2E2A]">{waitingRoom.hostName}</span>
               </div>
@@ -831,7 +831,7 @@ export function HomeView({
               </div>
             </div>
 
-            <div className="mb-4 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 text-xs font-medium">
+            <div className="mb-4 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 text-base font-medium">
               ⏳ 等待房主按下「開始對戰」後自動同步開局…
             </div>
 
@@ -839,14 +839,14 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => launchWaitingRoomBattle(waitingRoom)}
-                className="w-full py-3 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[15px] shadow-sm transition-colors"
+                className="w-full py-3 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[17px] shadow-sm transition-colors"
               >
                 不等房主，先開始作答
               </button>
               <button
                 type="button"
                 onClick={() => setWaitingRoom(null)}
-                className="w-full py-2.5 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-600 font-medium text-[14px] transition-colors"
+                className="w-full py-2.5 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-600 font-medium text-[16px] transition-colors"
               >
                 離開房間
               </button>

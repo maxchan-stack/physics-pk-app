@@ -59,7 +59,7 @@ export function ResultExplanationView({
           <h1 className="font-serif text-[38px] font-bold text-[#46594B] leading-tight">
             已完賽！
           </h1>
-          <p className="text-[13px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 inline-block font-medium">
+          <p className="text-[15px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 inline-block font-medium">
             ⏳ 等待 {summary.botName} 完成剩餘題目，最終勝負將即時更新…
           </p>
         </div>
@@ -68,7 +68,7 @@ export function ResultExplanationView({
           <h1 className="font-serif text-[44px] font-bold text-[#2E2E2A] leading-tight inline-block highlighter-yellow">
             {summary.isVictory ? '勝利！' : '惜敗！'}
           </h1>
-          <p className="text-[12.5px] text-neutral-500 mt-2 font-medium">
+          <p className="text-[14.5px] text-neutral-500 mt-2 font-medium">
             {summary.mode === 'room_pk'
               ? '好友對戰結算完成・最高分已自動寫入排行榜'
               : '對戰結算完成・最高分與勝率已自動記錄'}
@@ -76,7 +76,7 @@ export function ResultExplanationView({
         </div>
       ) : (
         <div className="text-center mb-5 animate-pop">
-          <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
+          <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
             PRACTICE SUMMARY
           </div>
           <h1 className="font-serif text-[34px] font-bold text-[#2E2E2A] tracking-wider">
@@ -89,25 +89,25 @@ export function ResultExplanationView({
       {isPkMode ? (
         <div className="grid grid-cols-2 gap-3 mb-4">
           <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white py-4 px-3 text-center shadow-sm">
-            <div className="text-[16px] font-bold text-[#2E2E2A] truncate">
+            <div className="text-[18px] font-bold text-[#2E2E2A] truncate">
               {summary.playerNickname}
             </div>
             <div className="font-hand text-[42px] font-bold text-[#46594B] leading-tight my-1 tabular-nums">
               {summary.playerScore}
             </div>
-            <div className="text-[13px] text-neutral-500">
+            <div className="text-[15px] text-neutral-500">
               答對 {summary.playerCorrectCount} / {summary.totalQuestions}
             </div>
           </div>
 
           <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#A87C6B] bg-white py-4 px-3 text-center shadow-sm">
-            <div className="text-[16px] font-bold text-[#2E2E2A] truncate">
+            <div className="text-[18px] font-bold text-[#2E2E2A] truncate">
               {summary.botName}
             </div>
             <div className="font-hand text-[42px] font-bold text-[#A87C6B] leading-tight my-1 tabular-nums">
               {summary.botScore}
             </div>
-            <div className="text-[13px] text-neutral-500">
+            <div className="text-[15px] text-neutral-500">
               {isWaitingOpponent
                 ? '作答中…'
                 : `答對 ${summary.botCorrectCount} / ${summary.totalQuestions}`}
@@ -116,13 +116,13 @@ export function ResultExplanationView({
         </div>
       ) : (
         <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white py-5 px-4 text-center shadow-sm mb-4">
-          <div className="text-[17px] font-bold text-[#2E2E2A]">
+          <div className="text-[19px] font-bold text-[#2E2E2A]">
             {summary.playerNickname}
           </div>
           <div className="font-hand text-[44px] font-bold text-[#46594B] leading-tight my-1 tabular-nums">
             {summary.playerScore}
           </div>
-          <div className="text-[14px] text-neutral-500">
+          <div className="text-[16px] text-neutral-500">
             答對 {summary.playerCorrectCount} / {summary.totalQuestions}
           </div>
         </div>
@@ -133,7 +133,7 @@ export function ResultExplanationView({
         <button
           type="button"
           onClick={onRetry}
-          className="w-full py-3.5 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[16px] tracking-wide shadow-sm transition-colors"
+          className="w-full py-3.5 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[18px] tracking-wide shadow-sm transition-colors"
         >
           {summary.mode === 'room_pk'
             ? '開啟新房間再戰一局'
@@ -146,7 +146,7 @@ export function ResultExplanationView({
           <button
             type="button"
             onClick={onViewLeaderboard}
-            className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-[#2E2E2A] font-bold text-[15px] transition-colors"
+            className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-[#2E2E2A] font-bold text-[17px] transition-colors"
           >
             看排行榜
           </button>
@@ -155,7 +155,7 @@ export function ResultExplanationView({
         <button
           type="button"
           onClick={onBackHome}
-          className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-700 font-bold text-[15px] transition-colors"
+          className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-700 font-bold text-[17px] transition-colors"
         >
           回首頁
         </button>
@@ -164,11 +164,11 @@ export function ResultExplanationView({
       {/* 詳解外框卡片 */}
       <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between pb-2.5 border-b border-dashed border-[#DDD8CE] mb-3">
-          <h2 className="text-[18px] font-bold text-[#2E2E2A]">題目詳解</h2>
+          <h2 className="text-[20px] font-bold text-[#2E2E2A]">題目詳解</h2>
           <button
             type="button"
             onClick={() => setOnlyMistakes((prev) => !prev)}
-            className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1 transition-colors ${
+            className={`px-3 py-1 rounded-full text-base font-bold border flex items-center gap-1 transition-colors ${
               onlyMistakes
                 ? 'bg-[#46594B] text-white border-[#46594B]'
                 : 'bg-[#EFEDE6] text-[#46594B] border-[#DDD8CE]'
@@ -228,7 +228,7 @@ export function ResultExplanationView({
 
               return (
                 <div key={itemKey} className="py-4 first:pt-1">
-                  <div className="text-[13px] text-neutral-600 mb-1.5 flex flex-wrap items-center gap-1">
+                  <div className="text-[15px] text-neutral-600 mb-1.5 flex flex-wrap items-center gap-1">
                     <span>
                       第 {originalIndex + 1} 題・{q.chapterCode} {q.chapterTitle}・
                       {stars}・
@@ -241,39 +241,39 @@ export function ResultExplanationView({
                       {item.isCorrect ? '答對' : '答錯'}
                     </span>
                     {q.gsatYear && (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold border border-amber-300">
+                      <span className="text-[13px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold border border-amber-300">
                         🏆 仿{q.gsatYear}學測趨勢自編
                       </span>
                     )}
                     {q.isConceptual && (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#9B8A5E]/15 text-[#7A6C4D] font-bold border border-[#9B8A5E]/30">
+                      <span className="text-[13px] px-1.5 py-0.5 rounded bg-[#9B8A5E]/15 text-[#7A6C4D] font-bold border border-[#9B8A5E]/30">
                         💡 純觀念
                       </span>
                     )}
-                    <span className="text-xs text-neutral-400 ml-auto">
+                    <span className="text-base text-neutral-400 ml-auto">
                       耗時 {item.timeSpentSec}s
                     </span>
                   </div>
 
                   {/* 題幹 */}
-                  <p className="text-[16px] text-[#2E2E2A] font-medium leading-relaxed mb-2">
+                  <p className="text-[18px] text-[#2E2E2A] font-medium leading-relaxed mb-2">
                     <MathText text={q.stem} />
                   </p>
 
                   {/* 正解與你的作答對比（皆套用 MathText） */}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-2.5 text-[14.5px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-2.5 text-[16.5px]">
                     <div className="text-emerald-700 font-medium">
                       正解：{correctLetter}. <MathText text={correctText} />
                     </div>
                     {!item.isCorrect && (
-                      <div className="text-rose-700 font-medium bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg text-[13px]">
+                      <div className="text-rose-700 font-medium bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg text-[15px]">
                         你的作答：{userLetter} (<MathText text={userText} />)
                       </div>
                     )}
                   </div>
 
                   {/* 黃底左粗線秒殺解析 */}
-                  <div className="bg-[#fdf9e2] border-l-[4px] border-[#e8c63c] rounded-r-lg px-3.5 py-2.5 text-[15px] text-[#2E2E2A] leading-relaxed">
+                  <div className="bg-[#fdf9e2] border-l-[4px] border-[#e8c63c] rounded-r-lg px-3.5 py-2.5 text-[17px] text-[#2E2E2A] leading-relaxed">
                     <MathText text={q.shortExplanation} />
                   </div>
 
@@ -282,7 +282,7 @@ export function ResultExplanationView({
                     <button
                       type="button"
                       onClick={() => toggleExpand(itemKey)}
-                      className="text-xs font-bold text-[#46594B] hover:underline flex items-center gap-1"
+                      className="text-base font-bold text-[#46594B] hover:underline flex items-center gap-1"
                     >
                       {isExpanded ? (
                         <>
@@ -302,7 +302,7 @@ export function ResultExplanationView({
                       onClick={() =>
                         onOpenConceptLesson(conceptLessonId, q.chapterId)
                       }
-                      className="text-xs font-bold text-[#A87C6B] hover:text-[#a87242] hover:underline flex items-center gap-1"
+                      className="text-base font-bold text-[#A87C6B] hover:text-[#a87242] hover:underline flex items-center gap-1"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       {conceptLessonLabel}
@@ -310,7 +310,7 @@ export function ResultExplanationView({
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-2.5 p-3.5 rounded-xl bg-[#EFEDE6]/70 border border-[#DDD8CE] text-[13.5px] space-y-2 animate-pop">
+                    <div className="mt-2.5 p-3.5 rounded-xl bg-[#EFEDE6]/70 border border-[#DDD8CE] text-[15.5px] space-y-2 animate-pop">
                       {!formulaAlreadyInSteps && q.keyFormula.trim() && (
                         <div>
                           <span className="font-bold text-[#46594B]">【破題公式】</span>{' '}
