@@ -14,7 +14,65 @@ export type Grade12DiagramType = Extract<
   | 'electromagnetic_induction'
   | 'bohr_energy_levels'
   | 'nuclear_binding_halflife'
+  | 'bohr_energy_levels_true'
+  | 'bohr_quantization'
+  | 'nuclear_binding_energy'
+  | 'radioactive_halflife'
 >;
+/**
+ * 波耳能階真比例座標：E_n = -13.6/n² (eV)，y 依能量線性縮放，
+ * yZero 對應 E = 0（n = ∞），yGround 對應 E = -13.6 eV（n = 1）。
+ * 故 n 越大能階越擠向 0，與真實比例一致（非等距示意）。
+ */
+function bohrLevelY(n: number, yZero: number, yGround: number): number {
+  const energy = n === Infinity ? 0 : -13.6 / (n * n);
+  return yZero + (-energy / 13.6) * (yGround - yZero);
+}
+
+function bohrLevelLines(
+  x1: number,
+  x2: number,
+  yZero: number,
+  yGround: number
+): React.ReactElement[] {
+  return [Infinity, 4, 3, 2, 1].map((n) => {
+    const y = bohrLevelY(n, yZero, yGround);
+    const energy = n === Infinity ? 0 : -13.6 / (n * n);
+    return (
+      <g key={String(n)}>
+        <line
+          x1={x1}
+          y1={y}
+          x2={x2}
+          y2={y}
+          stroke="#A8B5A4"
+          strokeWidth={n === 1 ? 2.4 : 1.5}
+          strokeDasharray={n === Infinity ? '4 3' : undefined}
+        />
+        <text x={x1 - 6} y={y + 4} fill="#EAECE4" fontSize="10.5" textAnchor="end">
+          {n === Infinity ? 'n = ∞' : `n = ${n}`}
+        </text>
+        <text x={x2 + 6} y={y + 4} fill="#A8B5A4" fontSize="10.5">
+          {energy === 0 ? '0 eV' : `${energy.toFixed(2)} eV`}
+        </text>
+      </g>
+    );
+  });
+}
+
+/** 半衰期衰減曲線：N = N₀·(1/2)^(t/T)，t 以 T 為單位取樣至 3.4T。 */
+function halflifePath(x0: number, x1: number, yBase: number, yScale: number): string {
+  const samples = 68;
+  const points: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const t = (i / samples) * 3.4;
+    const x = x0 + (t / 3.4) * (x1 - x0);
+    const y = yBase - Math.pow(0.5, t) * yScale;
+    points.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return points.join(' ');
+}
+
 
 /**
  * 高三選修物理 III~V（10 堂課）教室黑板 SVG 繪圖渲染器
@@ -449,56 +507,138 @@ export function renderGrade12BlackboardSvg(
         </svg>
       );
 
-    case 'bohr_energy_levels':
+    case 'bohr_energy_levels_true':
+      return (
+        <svg viewBox="0 0 420 218" className="w-full h-auto select-none">
+          <text x="185" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
+            波耳氫原子能階 E_n = -13.6 / n² (eV)，位置按真比例
+          </text>
+          {/* 能階 y 座標由 E_n 線性縮放：0 eV 在 y=38，-13.6 eV 在 y=190 */}
+          {bohrLevelLines(70, 300, 38, 190)}
+          {/* 萊曼系 n->1 */}
+          <line x1="110" y1={bohrLevelY(2, 38, 190)} x2="110" y2="182" stroke="#d8b4fe" strokeWidth="2.4" />
+          <polygon points="110,189 106,181 114,181" fill="#d8b4fe" />
+          <line x1="135" y1={bohrLevelY(3, 38, 190)} x2="135" y2="182" stroke="#d8b4fe" strokeWidth="2" />
+          <polygon points="135,189 131,181 139,181" fill="#d8b4fe" />
+          <text x="122" y="208" fill="#d8b4fe" fontSize="10.5" fontWeight="700" textAnchor="middle">萊曼系 (UV)</text>
+          {/* 巴耳末系 n->2 */}
+          <line x1="190" y1={bohrLevelY(3, 38, 190)} x2="190" y2={bohrLevelY(2, 38, 190) - 7} stroke="#5e9eff" strokeWidth="2.4" />
+          <polygon points={`190,${bohrLevelY(2, 38, 190) - 1} 186,${bohrLevelY(2, 38, 190) - 9} 194,${bohrLevelY(2, 38, 190) - 9}`} fill="#5e9eff" />
+          <line x1="215" y1={bohrLevelY(4, 38, 190)} x2="215" y2={bohrLevelY(2, 38, 190) - 7} stroke="#5e9eff" strokeWidth="2" />
+          <polygon points={`215,${bohrLevelY(2, 38, 190) - 1} 211,${bohrLevelY(2, 38, 190) - 9} 219,${bohrLevelY(2, 38, 190) - 9}`} fill="#5e9eff" />
+          <text x="202" y="102" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="middle">巴耳末系 (可見光)</text>
+          {/* 帕申系 n->3 */}
+          <line x1="268" y1={bohrLevelY(4, 38, 190)} x2="268" y2={bohrLevelY(3, 38, 190) - 7} stroke="#ff8585" strokeWidth="2.4" />
+          <polygon points={`268,${bohrLevelY(3, 38, 190) - 1} 264,${bohrLevelY(3, 38, 190) - 9} 272,${bohrLevelY(3, 38, 190) - 9}`} fill="#ff8585" />
+          <text x="268" y="84" fill="#ff9494" fontSize="10.5" fontWeight="700" textAnchor="middle">帕申系 (IR)</text>
+        </svg>
+      );
+
+    case 'bohr_quantization':
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
-          <text x="115" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
+          <text x="210" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
+            波耳量子化條件（軌道半徑為示意，未按 n² 比例）
+          </text>
+          <circle cx="120" cy="92" r="30" fill="none" stroke="#5e9eff" strokeWidth="1.6" />
+          <circle cx="120" cy="92" r="52" fill="none" stroke="#6ee7b7" strokeWidth="1.4" strokeDasharray="4 3" />
+          <circle cx="120" cy="92" r="6" fill="#f7cf46" />
+          <circle cx="150" cy="92" r="4" fill="#5e9eff" />
+          <text x="120" y="96" fill="#3A4A3E" fontSize="9" fontWeight="700" textAnchor="middle">+</text>
+          <text x="120" y="158" fill="#A8B5A4" fontSize="10" textAnchor="middle">駐波條件 2πr_n = nλ</text>
+          <text x="215" y="52" fill="#ffffff" fontSize="11.5">角動量 L_n = m v_n r_n = n (h / 2π)</text>
+          <text x="215" y="76" fill="#5e9eff" fontSize="11.5">半徑 r_n ∝ n²（r₁ = 0.53 Å）</text>
+          <text x="215" y="100" fill="#6ee7b7" fontSize="11.5">速率 v_n ∝ 1 / n，週期 T_n ∝ n³</text>
+          <text x="215" y="124" fill="#ff9494" fontSize="11.5">一群氫原子譜線數 n(n-1) / 2</text>
+          <text x="215" y="148" fill="#EAECE4" fontSize="11.5">類氫離子能階再乘 Z²</text>
+        </svg>
+      );
+
+    case 'nuclear_binding_energy':
+      return (
+        <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
+          <text x="210" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
+            平均每核子結合能曲線
+          </text>
+          <line x1="60" y1="122" x2="380" y2="122" stroke="#A8B5A4" strokeWidth="1.5" />
+          <RightAngleMark x={60} y={122} ux={1} uy={0} vx={0} vy={-1} />
+          <line x1="60" y1="30" x2="60" y2="122" stroke="#A8B5A4" strokeWidth="1.5" />
+          <path d="M 66 114 Q 110 36 160 40 Q 260 48 372 62" fill="none" stroke="#f7cf46" strokeWidth="2.6" />
+          <circle cx="155" cy="40" r="5" fill="#6ee7b7" />
+          <text x="155" y="32" fill="#6ee7b7" fontSize="11" fontWeight="700" textAnchor="middle">⁵⁶Fe（最穩定）</text>
+          <text x="96" y="102" fill="#5e9eff" fontSize="11">輕核融合 →</text>
+          <text x="292" y="84" fill="#ff9494" fontSize="11">← 重核分裂</text>
+          <text x="220" y="140" fill="#EAECE4" fontSize="11" textAnchor="middle">質量數 A</text>
+          <text x="210" y="159" fill="#d1fae5" fontSize="10.5" textAnchor="middle">
+            穿透力 γ &gt; β &gt; α ｜ 游離能力 α &gt; β &gt; γ
+          </text>
+        </svg>
+      );
+
+    case 'radioactive_halflife':
+      return (
+        <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
+          <text x="210" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
+            放射性半衰期 N = N₀ (½)^(t/T)
+          </text>
+          <line x1="70" y1="122" x2="390" y2="122" stroke="#A8B5A4" strokeWidth="1.5" />
+          <RightAngleMark x={70} y={122} ux={1} uy={0} vx={0} vy={-1} />
+          <line x1="70" y1="30" x2="70" y2="122" stroke="#A8B5A4" strokeWidth="1.5" />
+          <path d={halflifePath(70, 390, 122, 84)} fill="none" stroke="#5e9eff" strokeWidth="2.6" />
+          {[
+            { t: 1, label: 'T', frac: '½N₀' },
+            { t: 2, label: '2T', frac: '¼N₀' },
+            { t: 3, label: '3T', frac: '⅛N₀' },
+          ].map((pt) => {
+            const x = 70 + (pt.t / 3.4) * 320;
+            const y = 122 - Math.pow(0.5, pt.t) * 84;
+            return (
+              <g key={pt.label}>
+                <circle cx={x} cy={y} r="4" fill="#f7cf46" />
+                <text x={x} y={138} fill="#A8B5A4" fontSize="10.5" textAnchor="middle">{pt.label}</text>
+                <text x={x} y={y - 9} fill="#f7cf46" fontSize="10.5" textAnchor="middle">{pt.frac}</text>
+              </g>
+            );
+          })}
+          <text x="210" y="159" fill="#f7cf46" fontSize="10.5" textAnchor="middle">
+            X 射線截止波長 λ_min = 12400 / V (Å)
+          </text>
+        </svg>
+      );
+
+    case 'bohr_energy_levels':
+      return (
+        <svg viewBox="0 0 420 218" className="w-full h-auto select-none">
+          <text x="150" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
             (a) 波耳氫原子能階 E_n = -13.6 / n² (eV)
           </text>
-          {/* 5 條橫向能階線 */}
-          {[
-            { y: 34, n: 'n = ∞', e: '0 eV' },
-            { y: 52, n: 'n = 4', e: '-0.85' },
-            { y: 70, n: 'n = 3', e: '-1.51' },
-            { y: 98, n: 'n = 2', e: '-3.40' },
-            { y: 140, n: 'n = 1', e: '-13.6 eV' },
-          ].map((lv, idx) => (
-            <g key={idx}>
-              <line x1="56" y1={lv.y} x2="250" y2={lv.y} stroke="#A8B5A4" strokeWidth={idx === 4 ? 2.4 : 1.5} strokeDasharray={idx === 0 ? '4 3' : undefined} />
-              <text x="50" y={lv.y + 4} fill="#EAECE4" fontSize="10.5" textAnchor="end">{lv.n}</text>
-              <text x="256" y={lv.y + 4} fill="#A8B5A4" fontSize="10.5">{lv.e}</text>
-            </g>
-          ))}
-
-          {/* 三組光譜躍遷箭頭 */}
+          {/* 能階位置按 E_n 真比例：0 eV 在 y=36，-13.6 eV 在 y=188，n 越大越擠向 0 */}
+          {bohrLevelLines(56, 235, 36, 188)}
           {/* 萊曼系 n->1 */}
-          <line x1="92" y1="98" x2="92" y2="133" stroke="#d8b4fe" strokeWidth="2.4" />
-          <polygon points="92,139 88,131 96,131" fill="#d8b4fe" />
-          <line x1="112" y1="70" x2="112" y2="133" stroke="#d8b4fe" strokeWidth="2" />
-          <polygon points="112,139 108,131 116,131" fill="#d8b4fe" />
-          <text x="102" y="155" fill="#d8b4fe" fontSize="10.5" fontWeight="700" textAnchor="middle">萊曼(UV)</text>
-
+          <line x1="92" y1={bohrLevelY(2, 36, 188)} x2="92" y2="180" stroke="#d8b4fe" strokeWidth="2.4" />
+          <polygon points="92,187 88,179 96,179" fill="#d8b4fe" />
+          <line x1="112" y1={bohrLevelY(3, 36, 188)} x2="112" y2="180" stroke="#d8b4fe" strokeWidth="2" />
+          <polygon points="112,187 108,179 116,179" fill="#d8b4fe" />
+          <text x="102" y="206" fill="#d8b4fe" fontSize="10.5" fontWeight="700" textAnchor="middle">萊曼 (UV)</text>
           {/* 巴耳末系 n->2 */}
-          <line x1="162" y1="70" x2="162" y2="91" stroke="#5e9eff" strokeWidth="2.4" />
-          <polygon points="162,97 158,89 166,89" fill="#5e9eff" />
-          <line x1="182" y1="52" x2="182" y2="91" stroke="#5e9eff" strokeWidth="2" />
-          <polygon points="182,97 178,89 186,89" fill="#5e9eff" />
-          <text x="174" y="114" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="middle">巴耳末(可見光)</text>
-
+          <line x1="162" y1={bohrLevelY(3, 36, 188)} x2="162" y2={bohrLevelY(2, 36, 188) - 7} stroke="#5e9eff" strokeWidth="2.4" />
+          <polygon points={`162,${bohrLevelY(2, 36, 188) - 1} 158,${bohrLevelY(2, 36, 188) - 9} 166,${bohrLevelY(2, 36, 188) - 9}`} fill="#5e9eff" />
+          <line x1="182" y1={bohrLevelY(4, 36, 188)} x2="182" y2={bohrLevelY(2, 36, 188) - 7} stroke="#5e9eff" strokeWidth="2" />
+          <polygon points={`182,${bohrLevelY(2, 36, 188) - 1} 178,${bohrLevelY(2, 36, 188) - 9} 186,${bohrLevelY(2, 36, 188) - 9}`} fill="#5e9eff" />
+          <text x="174" y="104" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="middle">巴耳末 (可見光)</text>
           {/* 帕申系 n->3 */}
-          <line x1="224" y1="52" x2="224" y2="63" stroke="#ff8585" strokeWidth="2.4" />
-          <polygon points="224,69 220,61 228,61" fill="#ff8585" />
-          <text x="228" y="84" fill="#ff9494" fontSize="10" fontWeight="700" textAnchor="middle">帕申(IR)</text>
-          <text x="150" y="160" fill="#A8B5A4" fontSize="9.5" textAnchor="middle">能階間距為示意，未按 E 比例（實際 n 越大越擠向 0）</text>
-
+          <line x1="222" y1={bohrLevelY(4, 36, 188)} x2="222" y2={bohrLevelY(3, 36, 188) - 7} stroke="#ff8585" strokeWidth="2.4" />
+          <polygon points={`222,${bohrLevelY(3, 36, 188) - 1} 218,${bohrLevelY(3, 36, 188) - 9} 226,${bohrLevelY(3, 36, 188) - 9}`} fill="#ff8585" />
+          <text x="222" y="84" fill="#ff9494" fontSize="10" fontWeight="700" textAnchor="middle">帕申 (IR)</text>
+          <text x="150" y="206" fill="#A8B5A4" fontSize="9.5" textAnchor="middle">能階位置按 E 真比例繪製</text>
           {/* 右側比例整理 */}
-          <SubfigureDivider x1={292} y1={24} x2={292} y2={152} />
-          <text x="355" y="48" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">(b) 波耳量子化</text>
-          <text x="308" y="68" fill="#ffffff" fontSize="10.5">2πr_n = nλ</text>
-          <text x="308" y="87" fill="#5e9eff" fontSize="10.5">r_n ∝ n² (0.53Å)</text>
-          <text x="308" y="106" fill="#6ee7b7" fontSize="10.5">v_n ∝ 1 / n</text>
-          <text x="308" y="125" fill="#ff9494" fontSize="10.5">譜線 n(n-1)/2</text>
-          <text x="308" y="143" fill="#EAECE4" fontSize="10">類氫 × Z²</text>
+          <SubfigureDivider x1={300} y1={24} x2={300} y2={200} />
+          <text x="360" y="52" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">(b) 波耳量子化</text>
+          <text x="314" y="80" fill="#ffffff" fontSize="10.5">2πr_n = nλ</text>
+          <text x="314" y="106" fill="#5e9eff" fontSize="10.5">r_n ∝ n² (0.53 Å)</text>
+          <text x="314" y="132" fill="#6ee7b7" fontSize="10.5">v_n ∝ 1 / n</text>
+          <text x="314" y="158" fill="#ff9494" fontSize="10.5">譜線 n(n-1) / 2</text>
+          <text x="314" y="184" fill="#EAECE4" fontSize="10.5">類氫 × Z²</text>
         </svg>
       );
 

@@ -21,7 +21,44 @@ export type Grade11DiagramType = Extract<
   | 'collision_1d'
   | 'kinetic_theory_gas'
   | 'thermo_pv_first_law'
+  | 'kinetic_gas_box'
+  | 'maxwell_speed_distribution'
+  | 'thermo_pv_work'
+  | 'thermo_first_law'
 >;
+/**
+ * 馬克士威速率分布曲線路徑（數值正規化，保證兩溫度曲線下面積相等）。
+ * 分布 f(v) ∝ (v²/T^(3/2))·exp(-v²/(2T))（T 為相對溫度，質量與 k_B 併入單位）；
+ * 以梯形法數值積分後除以積分值，使 ∫f dv = 1（截斷範圍內重新正規化），
+ * 故不同溫度下曲線下面積同為 1（總分子數比例），高溫只是變寬、變矮、峰右移。
+ */
+function maxwellSpeedPath(
+  tempRatio: number,
+  x0: number,
+  x1: number,
+  yBase: number,
+  yScale: number
+): string {
+  const vMax = 4.5;
+  const samples = 90;
+  const raw = (v: number): number =>
+    (v * v) / Math.pow(tempRatio, 1.5) * Math.exp(-(v * v) / (2 * tempRatio));
+  let integral = 0;
+  for (let i = 0; i <= samples; i++) {
+    const v = (i / samples) * vMax;
+    integral += raw(v) * (i === 0 || i === samples ? 0.5 : 1);
+  }
+  integral *= vMax / samples;
+  const points: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const v = (i / samples) * vMax;
+    const x = x0 + (v / vMax) * (x1 - x0);
+    const y = yBase - (raw(v) / integral) * yScale;
+    points.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return points.join(' ');
+}
+
 
 /**
  * 高二選修物理 I・II（17 堂課）教室黑板 SVG 繪圖渲染器
@@ -760,6 +797,107 @@ export function renderGrade11BlackboardSvg(
         </svg>
       );
 
+    case 'kinetic_gas_box':
+      return (
+        <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
+          <text x="210" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
+            氣體動力論：微觀碰撞產生壓力
+          </text>
+          <rect x="90" y="30" width="240" height="92" rx="4" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="2" />
+          {[
+            { cx: 140, cy: 58, fill: '#f7cf46', x2: 182, y2: 42 },
+            { cx: 250, cy: 72, fill: '#5e9eff', x2: 292, y2: 56 },
+            { cx: 180, cy: 100, fill: '#6ee7b7', x2: 140, y2: 114 },
+            { cx: 300, cy: 104, fill: '#ff9494', x2: 326, y2: 88 },
+          ].map((m, i) => (
+            <g key={i}>
+              <circle cx={m.cx} cy={m.cy} r="6" fill={m.fill} />
+              <line x1={m.cx} y1={m.cy} x2={m.x2} y2={m.y2} stroke={PHYS.vOnDark} strokeWidth="1.8" />
+            </g>
+          ))}
+          {/* 撞壁反彈示意 */}
+          <line x1="292" y1="56" x2="330" y2="40" stroke={PHYS.vOnDark} strokeWidth="1.2" strokeDasharray="3 3" />
+          <text x="210" y="142" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">
+            P = ⅓ ρ v_rms² ｜ PV = nRT
+          </text>
+          <text x="210" y="159" fill="#d1fae5" fontSize="10.5" textAnchor="middle">
+            v_rms = √(3RT / M) ∝ √(T / M)
+          </text>
+        </svg>
+      );
+
+    case 'maxwell_speed_distribution':
+      return (
+        <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
+          <text x="210" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
+            馬克士威速率分布（T₂ &gt; T₁，曲線下面積相等）
+          </text>
+          <line x1="70" y1="128" x2="398" y2="128" stroke="#A8B5A4" strokeWidth="1.5" />
+          <RightAngleMark x={70} y={128} ux={1} uy={0} vx={0} vy={-1} />
+          <line x1="70" y1="30" x2="70" y2="128" stroke="#A8B5A4" strokeWidth="1.5" />
+          <text x="52" y="34" fill="#A8B5A4" fontSize="10.5" textAnchor="middle">分子數比例</text>
+          <text x="392" y="144" fill="#A8B5A4" fontSize="10.5" textAnchor="end">速率 v</text>
+          {/* 數值正規化：∫f dv = 1，兩溫度面積同為總分子數比例 1 */}
+          <path d={maxwellSpeedPath(1, 70, 398, 128, 150)} fill="none" stroke="#f7cf46" strokeWidth="2.6" />
+          <path d={maxwellSpeedPath(2.2, 70, 398, 128, 150)} fill="none" stroke="#5e9eff" strokeWidth="2.6" />
+          <text x="150" y="40" fill="#f7cf46" fontSize="11" fontWeight="700">低溫 T₁（高窄）</text>
+          <text x="272" y="62" fill="#5e9eff" fontSize="11" fontWeight="700">高溫 T₂（寬矮、峰右移）</text>
+          <text x="210" y="159" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">
+            兩曲線下面積相等 ＝ 總分子數比例 1；平均動能 E_k = (3/2) k_B T 只看 T
+          </text>
+        </svg>
+      );
+
+    case 'thermo_pv_work':
+      return (
+        <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
+          <text x="210" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
+            P-V 圖膨脹作功（圖下面積 W）
+          </text>
+          <line x1="90" y1="122" x2="360" y2="122" stroke="#A8B5A4" strokeWidth="1.5" />
+          <RightAngleMark x={90} y={122} ux={1} uy={0} vx={0} vy={-1} />
+          <line x1="90" y1="30" x2="90" y2="122" stroke="#A8B5A4" strokeWidth="1.5" />
+          <text x="80" y="38" fill="#A8B5A4" fontSize="11" textAnchor="end">P</text>
+          <text x="362" y="136" fill="#A8B5A4" fontSize="11" textAnchor="end">V</text>
+          <rect x="150" y="52" width="160" height="70" fill="#f7cf46" fillOpacity="0.22" stroke="#A8B5A4" strokeWidth="1" strokeDasharray="3 2" />
+          <line x1="150" y1="52" x2="302" y2="52" stroke="#f7cf46" strokeWidth="3" />
+          <polygon points="310,52 300,47 300,57" fill="#f7cf46" />
+          <text x="150" y="44" fill="#ffffff" fontSize="11" textAnchor="middle">A</text>
+          <text x="310" y="44" fill="#ffffff" fontSize="11" textAnchor="middle">B</text>
+          <text x="230" y="94" fill="#f7cf46" fontSize="13" fontWeight="700" textAnchor="middle">W = P ΔV</text>
+          <text x="150" y="138" fill="#A8B5A4" fontSize="10.5" textAnchor="middle">V₁</text>
+          <text x="310" y="138" fill="#A8B5A4" fontSize="10.5" textAnchor="middle">V₂</text>
+          <text x="210" y="158" fill="#5e9eff" fontSize="10.5" textAnchor="middle">
+            膨脹 W &gt; 0；循環淨功 = 封閉面積
+          </text>
+        </svg>
+      );
+
+    case 'thermo_first_law':
+      return (
+        <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
+          <text x="210" y="20" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
+            熱力學第一定律與單原子內能
+          </text>
+          <text x="210" y="54" fill="#f7cf46" fontSize="16" fontWeight="700" textAnchor="middle">
+            ΔU = Q - W
+          </text>
+          <text x="210" y="76" fill="#EAECE4" fontSize="11.5" textAnchor="middle">
+            單原子內能 U = (3/2) nRT = (3/2) PV
+          </text>
+          <SubfigureDivider x1={70} y1={90} x2={350} y2={90} />
+          <text x="210" y="112" fill="#6ee7b7" fontSize="11.5" fontWeight="700" textAnchor="middle">
+            單原子定壓加熱黃金比
+          </text>
+          <text x="210" y="132" fill="#ffffff" fontSize="13" fontWeight="700" textAnchor="middle">
+            W : ΔU : Q = 2 : 3 : 5
+          </text>
+          <text x="210" y="155" fill="#ff9494" fontSize="10.5" textAnchor="middle">
+            絕熱自由膨脹：Q = 0, W = 0 ⇒ T 不變；循環 ΔU_cycle = 0
+          </text>
+        </svg>
+      );
+
     case 'kinetic_theory_gas':
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
@@ -792,10 +930,9 @@ export function renderGrade11BlackboardSvg(
           <line x1="216" y1="114" x2="404" y2="114" stroke="#A8B5A4" strokeWidth="1.5" />
           <RightAngleMark x={216} y={114} ux={1} uy={0} vx={0} vy={-1} />
           <line x1="216" y1="30" x2="216" y2="114" stroke="#A8B5A4" strokeWidth="1.5" />
-          {/* 低溫高窄曲線 */}
-          <path d="M 216 114 Q 254 22 288 84 T 350 113" fill="none" stroke="#f7cf46" strokeWidth="2.4" />
-          {/* 高溫寬矮右移曲線 */}
-          <path d="M 216 114 Q 286 52 332 82 T 402 112" fill="none" stroke="#5e9eff" strokeWidth="2.4" />
+          {/* 低溫高窄／高溫寬矮右移：數值正規化，兩曲線下面積相等（同為 1） */}
+          <path d={maxwellSpeedPath(1, 216, 404, 114, 125)} fill="none" stroke="#f7cf46" strokeWidth="2.4" />
+          <path d={maxwellSpeedPath(2.2, 216, 404, 114, 125)} fill="none" stroke="#5e9eff" strokeWidth="2.4" />
           <text x="262" y="42" fill="#f7cf46" fontSize="10.5" fontWeight="700">低溫 T₁</text>
           <text x="342" y="64" fill="#5e9eff" fontSize="10.5" fontWeight="700">高溫 T₂</text>
           <text x="308" y="135" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">

@@ -72,7 +72,28 @@ export type DiagramType =
   | 'lorentz_cyclotron'
   | 'electromagnetic_induction'
   | 'bohr_energy_levels'
-  | 'nuclear_binding_halflife';
+  | 'nuclear_binding_halflife'
+  // 一課多圖的子圖類型（由多主題合併圖拆出，各自獨立渲染；舊合併類型保留相容）
+  | 'kinetic_gas_box'
+  | 'maxwell_speed_distribution'
+  | 'thermo_pv_work'
+  | 'thermo_first_law'
+  | 'bohr_energy_levels_true'
+  | 'bohr_quantization'
+  | 'nuclear_binding_energy'
+  | 'radioactive_halflife';
+
+/**
+ * 黑板子圖：一堂課可有多張各自獨立的圖（各自標題與說明），
+ * 不再把多個主題擠進同一張 SVG 的左右半邊。
+ */
+export interface LessonDiagram {
+  diagramType: DiagramType;
+  /** 子圖標題（經 MathText 渲染） */
+  title?: string;
+  /** 子圖說明（經 MathText 渲染） */
+  caption: string;
+}
 
 /**
  * 觀念教學 (黑板課堂) 資料結構
@@ -83,8 +104,12 @@ export interface ConceptLesson {
   grade: GradeLevel;
   code: string;
   title: string;
+  /** 主圖類型（相容舊資料；有 diagrams 時以 diagrams 為準） */
   diagramType: DiagramType;
+  /** 主圖說明（相容舊資料；有 diagrams 時各子圖用自己的 caption） */
   boardCaption: string;
+  /** 一課多圖：多張子圖依序各自渲染成獨立黑板 */
+  diagrams?: LessonDiagram[];
   summaryHtmlParts: {
     text: string;
     bold?: boolean;

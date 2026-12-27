@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FlaskConical, Pause, Play, RotateCcw } from 'lucide-react';
 import { PHYS } from './BlackboardTokens';
+import { MathText } from './MathText';
 
 export type SimType =
   | 'vernier'
@@ -270,8 +271,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
       if (simType === 'vernier') {
         const mainInt = Math.floor(vernierMm + 1e-6);
         const vernierIdx = Math.round((vernierMm - mainInt) / 0.05) % 20;
-        const pxPerMm = Math.min(11, (cssW - 60) / 36);
+        // 游標尺總跨度 = 待測寬度（上限 28 mm）+ 游標 20 格跨的 19 mm = 47 mm，
+        // 比例必須以 47 mm 計，否則寬度大時游標尺右端（與對齊的主尺刻線）會被裁掉。
+        // 右端再預留游標板邊 10px + 右邊距 18px，任何寬度下整把尺都在畫布內。
         const zeroX = 36;
+        const pxPerMm = Math.min(11, (cssW - zeroX - 18 - 10) / 47);
         const mainY = 96;
         const vernY = 128;
 
@@ -285,10 +289,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.lineTo(cssW - 18, mainY);
         ctx.stroke();
 
-        // Main scale ticks (0..38 mm)
+        // Main scale ticks (0..47 mm)：對齊刻線最遠在主尺 mainInt+19（≤46 mm），
+        // 主尺必須畫到 47 mm 才不會讓黃色對齊虛線落在無刻度區。
         ctx.font = '10px "Montserrat", sans-serif';
         ctx.fillStyle = '#ECEEE6';
-        for (let mm = 0; mm <= 38; mm++) {
+        for (let mm = 0; mm <= 47; mm++) {
           const x = zeroX + mm * pxPerMm;
           if (x > cssW - 22) break;
           const isTen = mm % 10 === 0;
@@ -356,12 +361,20 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
       } else if (simType === 'chase') {
         const disc = vFront * vFront + 2 * aRear * gap0;
         const tCatch = (vFront + Math.sqrt(disc)) / aRear;
-        const tMax = Math.max(tCatch + 1.2, 6);
-        const simT = t % tMax;
+        // 追上後 1 s 就 wrap 重播，不讓車一路衝到右緣再被 clamp 黏住。
+        // 實際播放一輪夾在 6–12 s：追上很快時慢動作、很慢時快轉，
+        // 但模擬時鐘 t 標示的仍是真實物理時間，兩車共用同一時鐘。
+        const tEnd = tCatch + 1.0;
+        const loopReal = Math.min(12, Math.max(6, tEnd));
+        const simT = (t * (tEnd / loopReal)) % tEnd;
 
         const xRear = 0.5 * aRear * simT * simT;
         const xFront = gap0 + vFront * simT;
-        const xScale = (cssW - 60) / Math.max(gap0 + vFront * tMax, 0.5 * aRear * tMax * tMax, 1);
+        // 比例以「結束瞬間最遠的車」為準並預留右邊距 44px（車身半寬 + 標籤），
+        // 兩車用同一線性比例、不各自 clamp，故相對間距 (xFront−xRear)×xScale 全程正確。
+        const originX = 28;
+        const xMax = Math.max(gap0 + vFront * tEnd, 0.5 * aRear * tEnd * tEnd, 1);
+        const xScale = (cssW - originX - 44) / xMax;
 
         const roadY = 64;
         ctx.strokeStyle = 'rgba(232,243,240,0.45)';
@@ -371,17 +384,20 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.lineTo(cssW - 24, roadY);
         ctx.stroke();
 
-        const rx = 28 + Math.min(xRear * xScale, cssW - 64);
-        const fx = 28 + Math.min(xFront * xScale, cssW - 64);
+        const rx = originX + xRear * xScale;
+        const fx = originX + xFront * xScale;
+        // 標籤夾在畫布內（寬約 55px），不跟著車被裁掉
+        const labelX = (cx: number) =>
+          Math.min(Math.max(12, cx - 22), Math.max(12, cssW - 64));
 
         ctx.fillStyle = '#E8D9A8';
         ctx.fillRect(rx - 10, roadY - 16, 20, 11);
         ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
-        ctx.fillText('後車(加速)', Math.max(12, rx - 22), roadY - 22);
+        ctx.fillText('後車(加速)', labelX(rx), roadY - 22);
 
         ctx.fillStyle = '#7dd3c8';
         ctx.fillRect(fx - 10, roadY - 16, 20, 11);
-        ctx.fillText('前車(等速)', Math.max(12, fx - 22), roadY + 14);
+        ctx.fillText('前車(等速)', labelX(fx), roadY + 14);
 
         const gx0 = 38;
         const gy0 = 192;
@@ -395,7 +411,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.lineTo(gx0 + gw, gy0);
         ctx.stroke();
 
-        const vMax = Math.max(vFront * 1.6, aRear * tMax, 10);
+        const vMax = Math.max(vFront * 1.6, aRear * tEnd, 10);
         const yVf = gy0 - (vFront / vMax) * gh;
         ctx.strokeStyle = '#7dd3c8';
         ctx.lineWidth = 2;
@@ -407,10 +423,10 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.strokeStyle = '#E8D9A8';
         ctx.beginPath();
         ctx.moveTo(gx0, gy0);
-        ctx.lineTo(gx0 + gw, gy0 - Math.min(1, (aRear * tMax) / vMax) * gh);
+        ctx.lineTo(gx0 + gw, gy0 - Math.min(1, (aRear * tEnd) / vMax) * gh);
         ctx.stroke();
 
-        const tx = gx0 + (simT / tMax) * gw;
+        const tx = gx0 + (simT / tEnd) * gw;
         ctx.strokeStyle = 'rgba(255,255,255,0.4)';
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
@@ -421,7 +437,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
 
         ctx.fillStyle = '#ECEEE6';
         ctx.font = '11px "Noto Sans TC", sans-serif';
-        ctx.fillText(`t = ${simT.toFixed(1)} s`, gx0 + 4, gy0 - gh + 10);
+        ctx.fillText(
+          `t = ${simT.toFixed(1)} s｜前−後間距 ${(xFront - xRear).toFixed(1)} m`,
+          gx0 + 4,
+          gy0 - gh + 10
+        );
         ctx.fillStyle = '#E8D9A8';
         ctx.fillText(`追上時間 ≈ ${tCatch.toFixed(2)} s｜最遠距在 t = ${(vFront / aRear).toFixed(2)} s`, 20, 18);
       } else if (simType === 'vertical') {
@@ -1194,9 +1214,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
             互動物理實驗室
           </div>
           <h3 className="text-[15px] font-bold text-[#37473B] leading-snug mt-0.5">
-            {meta.title}
+            <MathText text={meta.title} />
           </h3>
-          <p className="text-[12px] text-neutral-600 mt-0.5">{meta.subtitle}</p>
+          <p className="text-[12px] text-neutral-600 mt-0.5">
+            <MathText text={meta.subtitle} />
+          </p>
         </div>
         {simType !== 'vernier' && (
           <div className="flex items-center gap-1 shrink-0">

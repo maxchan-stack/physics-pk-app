@@ -140,7 +140,7 @@ export function ConceptLessonView({
           CONCEPT BLACKBOARD
         </div>
         <h1 className="font-serif text-[26px] font-bold text-[#2E2E2A] leading-tight">
-          {currentLesson.code} {currentLesson.title}
+          {currentLesson.code} <MathText text={currentLesson.title} />
         </h1>
       </header>
 
@@ -195,7 +195,7 @@ export function ConceptLessonView({
               }`}
             >
               {hasSim && <FlaskConical className="w-3 h-3 text-[#A87C6B] shrink-0" />}
-              {lesson.code} {lesson.title}
+              {lesson.code} <MathText text={lesson.title} />
             </button>
           );
         })}
@@ -207,6 +207,7 @@ export function ConceptLessonView({
         <BlackboardDiagram
           diagramType={currentLesson.diagramType}
           caption={currentLesson.boardCaption}
+          diagrams={currentLesson.diagrams}
         />
         {/* §7.1 箭頭配色圖例（v 藍／a・合力紅／mg 紫／T 深藍／軌跡灰虛線） */}
         <ArrowColorLegend />
@@ -216,10 +217,12 @@ export function ConceptLessonView({
           {currentLesson.summaryHtmlParts.map((part, idx) =>
             part.bold ? (
               <strong key={idx} className="font-bold text-[#37473B]">
-                {part.text}
+                <MathText text={part.text} />
               </strong>
             ) : (
-              <span key={idx}>{part.text}</span>
+              <span key={idx}>
+                <MathText text={part.text} />
+              </span>
             )
           )}
         </p>

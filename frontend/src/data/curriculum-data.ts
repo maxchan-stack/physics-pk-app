@@ -702,6 +702,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: '理想氣體方程式與氣體動力論',
     diagramType: 'kinetic_theory_gas',
     boardCaption: '理想氣體分子的平均移動動能 E_k = (3/2) k_B T 只與絕對溫度 T 有關！',
+    diagrams: [
+      {
+        diagramType: 'kinetic_gas_box',
+        title: '微觀碰撞與壓力',
+        caption: '分子撞壁的動量變化形成壓力 P = (1/3) ρ v_rms²；方均根速率 v_rms = √(3RT/M) ∝ √(T/M)。',
+      },
+      {
+        diagramType: 'maxwell_speed_distribution',
+        title: '馬克士威速率分布',
+        caption: '溫度升高時分布變寬、變矮、峰右移，但曲線下面積恆為總分子數比例 1；平均動能 E_k = (3/2) k_B T 只與絕對溫度 T 有關。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '氣體動力論', bold: true },
       { text: '將巨觀壓力 P、溫度 T 與微觀分子的碰撞動量變化連結。在相同溫度下，任何理想氣體的' },
@@ -723,6 +735,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: '單原子氣體內能與熱力學第一定律',
     diagramType: 'thermo_pv_first_law',
     boardCaption: '單原子理想氣體總內能 U = (3/2) nRT = (3/2) PV；熱力學第一定律 ΔU = Q - W',
+    diagrams: [
+      {
+        diagramType: 'thermo_pv_work',
+        title: 'P-V 圖作功',
+        caption: '膨脹作功 W 為 P-V 圖下面積，定壓時 W = P ΔV；循環淨功為封閉曲線所圍面積。',
+      },
+      {
+        diagramType: 'thermo_first_law',
+        title: '熱力學第一定律',
+        caption: 'ΔU = Q - W；單原子理想氣體內能 U = (3/2) nRT = (3/2) PV，定壓加熱 W : ΔU : Q = 2 : 3 : 5。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '熱力學第一定律', bold: true },
       { text: '即能量守恆：氣體內能變化 ΔU 等於吸收熱量 Q 減去對外膨脹所作的功 W（P-V 圖下面積）。開口與大氣相通的房間加熱時，室內空氣' },
@@ -912,6 +936,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: '波耳氫原子模型與光譜系列',
     diagramType: 'bohr_energy_levels',
     boardCaption: '角動量量子化 L_n = m v_n r_n = n(h/2π)；能階公式 E_n = -13.6 / n² (eV)',
+    diagrams: [
+      {
+        diagramType: 'bohr_energy_levels_true',
+        title: '氫原子能階與光譜系列（真比例）',
+        caption: '能階位置按 E_n = -13.6/n² (eV) 真比例繪製：n = 1 為 -13.60 eV、n = 2 為 -3.40 eV、n = 3 為 -1.51 eV、n = 4 為 -0.85 eV，n 越大越擠向 0。',
+      },
+      {
+        diagramType: 'bohr_quantization',
+        title: '波耳量子化條件',
+        caption: '角動量量子化 L_n = m v_n r_n = n(h/2π)；r_n ∝ n²、v_n ∝ 1/n，類氫離子能階再乘 Z²。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '波耳氫原子模型', bold: true },
       { text: '結合德布羅意駐波條件 (2πr_n = nλ)，推導出軌道半徑與 n² 成正比、速率與 1/n 成反比。一群處於第 n 能階的氫原子躍遷回基態最多可發出 ' },
@@ -933,6 +969,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: 'X 射線、原子核結合能與放射性半衰期',
     diagramType: 'nuclear_binding_halflife',
     boardCaption: '鐵-56 (⁵⁶Fe) 平均每核子結合能最大最穩定；半衰期殘留量 M = M₀ (1/2)^(t/T)',
+    diagrams: [
+      {
+        diagramType: 'nuclear_binding_energy',
+        title: '平均每核子結合能',
+        caption: '鐵-56 (⁵⁶Fe) 平均每核子結合能最大、最穩定；輕核融合與重核分裂都朝 ⁵⁶Fe 方向釋放能量。',
+      },
+      {
+        diagramType: 'radioactive_halflife',
+        title: '放射性半衰期',
+        caption: '殘留量 N = N₀ (1/2)^(t/T)：每經一個半衰期 T 減半，與起始量無關。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '原子核結合能', bold: true },
       { text: '來自核子結合時的質量虧損 Δm c²。輕核融合與重核分裂皆朝向平均每核子結合能最大的' },
