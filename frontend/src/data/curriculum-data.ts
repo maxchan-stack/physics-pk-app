@@ -26,7 +26,7 @@ export const GRADE_CONFIG: Record<
   grade10: {
     label: '高一必修物理',
     shortLabel: '高一必修',
-    subtitle: '高中必修物理（學測自然科核心・含 40 題純觀念與 60 題近 6 年學測題）',
+    subtitle: '高中必修物理（學測自然科核心・含 40 題純觀念與 60 題近 6 年仿學測題）',
     badge: '學測核心・180 題',
   },
   grade11: {
@@ -43,7 +43,7 @@ export const GRADE_CONFIG: Record<
   },
 };
 
-/** 108 課綱三年段 16 章節清單（16 章基礎與純觀念題 480 題 + 近 6 年學測歷屆 60 題，全庫共 540 題） */
+/** 108 課綱三年段 16 章節清單（16 章基礎與純觀念題 480 題 + 近 6 年仿學測 60 題，全庫共 540 題） */
 export const CHAPTER_LIST: ChapterInfo[] = [
   // ================= 高二：選修物理 I & II (7 章，共 140 題) =================
   {
@@ -702,6 +702,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: '理想氣體方程式與氣體動力論',
     diagramType: 'kinetic_theory_gas',
     boardCaption: '理想氣體分子的平均移動動能 E_k = (3/2) k_B T 只與絕對溫度 T 有關！',
+    diagrams: [
+      {
+        diagramType: 'kinetic_gas_box',
+        title: '微觀碰撞與壓力',
+        caption: '分子撞壁的動量變化形成壓力 P = (1/3) ρ v_rms²；方均根速率 v_rms = √(3RT/M) ∝ √(T/M)。',
+      },
+      {
+        diagramType: 'maxwell_speed_distribution',
+        title: '馬克士威速率分布',
+        caption: '溫度升高時分布變寬、變矮、峰右移，但曲線下面積恆為總分子數比例 1；平均動能 E_k = (3/2) k_B T 只與絕對溫度 T 有關。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '氣體動力論', bold: true },
       { text: '將巨觀壓力 P、溫度 T 與微觀分子的碰撞動量變化連結。在相同溫度下，任何理想氣體的' },
@@ -723,6 +735,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: '單原子氣體內能與熱力學第一定律',
     diagramType: 'thermo_pv_first_law',
     boardCaption: '單原子理想氣體總內能 U = (3/2) nRT = (3/2) PV；熱力學第一定律 ΔU = Q - W',
+    diagrams: [
+      {
+        diagramType: 'thermo_pv_work',
+        title: 'P-V 圖作功',
+        caption: '膨脹作功 W 為 P-V 圖下面積，定壓時 W = P ΔV；循環淨功為封閉曲線所圍面積。',
+      },
+      {
+        diagramType: 'thermo_first_law',
+        title: '熱力學第一定律',
+        caption: 'ΔU = Q - W；單原子理想氣體內能 U = (3/2) nRT = (3/2) PV，定壓加熱 W : ΔU : Q = 2 : 3 : 5。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '熱力學第一定律', bold: true },
       { text: '即能量守恆：氣體內能變化 ΔU 等於吸收熱量 Q 減去對外膨脹所作的功 W（P-V 圖下面積）。開口與大氣相通的房間加熱時，室內空氣' },
@@ -912,6 +936,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: '波耳氫原子模型與光譜系列',
     diagramType: 'bohr_energy_levels',
     boardCaption: '角動量量子化 L_n = m v_n r_n = n(h/2π)；能階公式 E_n = -13.6 / n² (eV)',
+    diagrams: [
+      {
+        diagramType: 'bohr_energy_levels_true',
+        title: '氫原子能階與光譜系列（真比例）',
+        caption: '能階位置按 E_n = -13.6/n² (eV) 真比例繪製：n = 1 為 -13.60 eV、n = 2 為 -3.40 eV、n = 3 為 -1.51 eV、n = 4 為 -0.85 eV，n 越大越擠向 0。',
+      },
+      {
+        diagramType: 'bohr_quantization',
+        title: '波耳量子化條件',
+        caption: '角動量量子化 L_n = m v_n r_n = n(h/2π)；r_n ∝ n²、v_n ∝ 1/n，類氫離子能階再乘 Z²。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '波耳氫原子模型', bold: true },
       { text: '結合德布羅意駐波條件 (2πr_n = nλ)，推導出軌道半徑與 n² 成正比、速率與 1/n 成反比。一群處於第 n 能階的氫原子躍遷回基態最多可發出 ' },
@@ -933,6 +969,18 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
     title: 'X 射線、原子核結合能與放射性半衰期',
     diagramType: 'nuclear_binding_halflife',
     boardCaption: '鐵-56 (⁵⁶Fe) 平均每核子結合能最大最穩定；半衰期殘留量 M = M₀ (1/2)^(t/T)',
+    diagrams: [
+      {
+        diagramType: 'nuclear_binding_energy',
+        title: '平均每核子結合能',
+        caption: '鐵-56 (⁵⁶Fe) 平均每核子結合能最大、最穩定；輕核融合與重核分裂都朝 ⁵⁶Fe 方向釋放能量。',
+      },
+      {
+        diagramType: 'radioactive_halflife',
+        title: '放射性半衰期',
+        caption: '殘留量 N = N₀ (1/2)^(t/T)：每經一個半衰期 T 減半，與起始量無關。',
+      },
+    ],
     summaryHtmlParts: [
       { text: '原子核結合能', bold: true },
       { text: '來自核子結合時的質量虧損 Δm c²。輕核融合與重核分裂皆朝向平均每核子結合能最大的' },
@@ -948,13 +996,213 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
   },
 ];
 
+
+/**
+ * 每章預設觀念黑板（builder fallback 的正確版本）。
+ * 各題庫檔的 build*Questions fallback 有跨章寫錯者（例：g10-ch3→c-g12-4-1、
+ * g12-ch1/ch2→c-g11-3-1、g12-ch5→c-g10-4-1），且目前因 QUESTION_CONCEPT_ID_MAP
+ * 全覆蓋而未觸發；匯總層一律以此表校正，題庫檔日後新增未對照題目也不會
+ * 把錯誤的跨章觀念帶進章節統計。值為該章第一課，僅作缺漏時的降級。
+ */
+export const CHAPTER_DEFAULT_CONCEPT_ID: Record<string, string> = {
+  'g11-ch1': 'c-g11-1-1',
+  'g11-ch2': 'c-g11-2-1',
+  'g11-ch3': 'c-g11-3-1',
+  'g11-ch4': 'c-g11-4-1',
+  'g11-ch5': 'c-g11-5-1',
+  'g11-ch6': 'c-g11-6-1',
+  'g11-ch7': 'c-g11-7-1',
+  'g10-ch1': 'c-g10-1-1',
+  'g10-ch2': 'c-g10-2-2',
+  'g10-ch3': 'c-g10-3-1',
+  'g10-ch4': 'c-g10-4-1',
+  'g12-ch1': 'c-g12-1-1',
+  'g12-ch2': 'c-g12-2-1',
+  'g12-ch3': 'c-g12-3-1',
+  'g12-ch4': 'c-g12-4-1',
+  'g12-ch5': 'c-g12-5-1',
+};
+
+/**
+ * 跨章原始 conceptId → 本章對應觀念的明確對照（key：`chapterId|原始conceptId`）。
+ * 未列出的跨章連結以 CHAPTER_DEFAULT_CONCEPT_ID 降級；
+ * 原始連結不丟棄，依先後關係存入 prerequisiteConceptId／relatedConceptId，
+ * 並作為 conceptGroupId 供抽題互斥使用。
+ */
+const CROSS_CHAPTER_CONCEPT_REMAP: Record<string, string> = {
+  // 高一 Ch1 的 SI 單位題／仿學測電磁波題：本章僅一課
+  'g10-ch1|c-g11-1-1': 'c-g10-1-1',
+  'g10-ch1|c-g10-3-2': 'c-g10-1-1',
+  // 高一 Ch2 的重力場題 → 本章克卜勒／萬有引力課
+  'g10-ch2|c-g11-5-1': 'c-g10-2-1',
+  // 高一 Ch3 的波動／光學延伸題 → 本章電磁感應與電磁波譜課
+  'g10-ch3|c-g12-1-1': 'c-g10-3-2',
+  'g10-ch3|c-g12-1-2': 'c-g10-3-2',
+  'g10-ch3|c-g12-2-1': 'c-g10-3-2',
+  'g10-ch3|c-g12-2-2': 'c-g10-3-2',
+  // 高一 Ch3 的電路題 → 本章靜電力與電流磁效應課
+  'g10-ch3|c-g12-3-2': 'c-g10-3-1',
+  // 高一 Ch4 的半衰期題 → 本章能量／核反應課
+  'g10-ch4|c-g12-5-2': 'c-g10-4-2',
+  // 高二 Ch3 鉛直圓周題 → 本章等速率圓周運動課
+  'g11-ch3|c-g11-6-2': 'c-g11-3-3',
+  // 高三 Ch5 光電效應題 → 本章量子／原子結構課（高一課為先備）
+  'g12-ch5|c-g10-4-1': 'c-g12-5-1',
+};
+
+const CONCEPT_LESSON_BY_ID = new Map(CONCEPT_LESSONS.map((c) => [c.id, c]));
+const GRADE_ORDER: Record<GradeLevel, number> = {
+  grade10: 10,
+  grade11: 11,
+  grade12: 12,
+};
+
+/** 章節序號（g11-ch3 → 3），無法解析時回傳 0 */
+function chapterOrdinal(chapterId: string): number {
+  const matched = /-ch(\d+)$/.exec(chapterId);
+  return matched ? Number(matched[1]) : 0;
+}
+
+function normalizeExplanationText(text: string): string {
+  return text.trim().replace(/\s+/g, ' ');
+}
+
+/**
+ * 由 keyFormula＋shortExplanation 句構生成編號步驟。
+ * 只重組既有公式與解析句子，不新增物理敘述，避免生成錯誤推導。
+ */
+function buildGeneratedDetailedSteps(question: PhysicsQuestion): string {
+  const sentences = question.shortExplanation
+    .split(/(?<=[。！？])\s*/)
+    .flatMap((part) => part.split(/(?<=；)\s*/))
+    .map((part) => part.trim().replace(/；$/, '。'))
+    .filter(Boolean);
+  const steps: string[] = [];
+  if (question.keyFormula.trim()) {
+    steps.push(`步驟 1｜核心公式：${question.keyFormula.trim()}`);
+  }
+  for (const sentence of sentences) {
+    steps.push(`步驟 ${steps.length + 1}｜${sentence}`);
+  }
+  return steps.join('\n');
+}
+
+/**
+ * 題庫匯總校正（不改題幹／選項／答案）：
+ * 1. detailedSteps 與 shortExplanation 完全相同（段考 320 題的 builder
+ *    直接複製 item[4]）或為空時，改生成編號步驟拆解，UI 不再重複顯示短解。
+ * 2. conceptId 保證存在且與 chapterId 同章：跨章原始連結依對照表／預設表
+ *    remap，原始連結依先後存入 prerequisiteConceptId（較早）或
+ *    relatedConceptId（較晚延伸）；缺漏／不存在的 conceptId 以章節預設降級，
+ *    不保留錯誤連結。
+ * 3. conceptGroupId 保留原始內容觀念，供抽題概念群組互斥。
+ */
+function normalizeQuestion(question: PhysicsQuestion): PhysicsQuestion {
+  const detailedIsDuplicate =
+    !question.detailedSteps.trim() ||
+    normalizeExplanationText(question.detailedSteps) ===
+      normalizeExplanationText(question.shortExplanation);
+
+  const originalConcept = question.conceptId
+    ? CONCEPT_LESSON_BY_ID.get(question.conceptId)
+    : undefined;
+
+  let conceptId = question.conceptId;
+  let prerequisiteConceptId: string | undefined;
+  let relatedConceptId: string | undefined;
+  let conceptGroupId: string | undefined;
+
+  if (originalConcept && originalConcept.chapterId === question.chapterId) {
+    conceptGroupId = originalConcept.id;
+  } else if (originalConcept) {
+    conceptId =
+      CROSS_CHAPTER_CONCEPT_REMAP[`${question.chapterId}|${originalConcept.id}`] ??
+      CHAPTER_DEFAULT_CONCEPT_ID[question.chapterId] ??
+      CONCEPT_LESSONS.find((c) => c.chapterId === question.chapterId)?.id;
+    const isPrerequisite =
+      GRADE_ORDER[originalConcept.grade] < GRADE_ORDER[question.grade] ||
+      (originalConcept.grade === question.grade &&
+        chapterOrdinal(originalConcept.chapterId) <
+          chapterOrdinal(question.chapterId));
+    if (isPrerequisite) {
+      prerequisiteConceptId = originalConcept.id;
+    } else {
+      relatedConceptId = originalConcept.id;
+    }
+    conceptGroupId = originalConcept.id;
+  } else {
+    // conceptId 缺漏或指向不存在的課堂（含 builder fallback 寫錯且未對照者）：
+    // 降級為本章預設觀念，不把無效連結留作先備／延伸。
+    conceptId =
+      CHAPTER_DEFAULT_CONCEPT_ID[question.chapterId] ??
+      CONCEPT_LESSONS.find((c) => c.chapterId === question.chapterId)?.id;
+    conceptGroupId = conceptId;
+  }
+
+  return {
+    ...question,
+    detailedSteps: detailedIsDuplicate
+      ? buildGeneratedDetailedSteps(question)
+      : question.detailedSteps,
+    detailedStepsGenerated: detailedIsDuplicate,
+    conceptId,
+    prerequisiteConceptId,
+    relatedConceptId,
+    conceptGroupId,
+  };
+}
+
+/**
+ * 答案位置均衡（deterministic）：依「章節＋題型」分組（仿學測依年度），
+ * 以題目 id 的 FNV hash 固定排序，輪流指定正確答案位置 A/B/C/D，
+ * 只將正確選項與目標位置選項交換，不改題意與其他選項相對順序。
+ * 選項含位置參照（以上皆是、①②等）者跳過，避免交換後語意錯誤。
+ */
+function balanceAnswerPositions(questions: PhysicsQuestion[]): PhysicsQuestion[] {
+  const hash = (s: string): number => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  };
+  const positional = /以上皆|以上都|皆是|皆非|①|②|③|④|前者|後者/;
+  const groups = new Map<string, PhysicsQuestion[]>();
+  for (const q of questions) {
+    const key = q.gsatYear
+      ? `gsat-${q.gsatYear}`
+      : `${q.chapterId}-${q.isConceptual ? 'concept' : 'exam'}`;
+    const arr = groups.get(key) ?? [];
+    arr.push(q);
+    groups.set(key, arr);
+  }
+  const result = new Map<string, PhysicsQuestion>();
+  for (const [key, group] of groups) {
+    const offset = hash(key) % 4;
+    const sorted = [...group].sort((a, b) => hash(a.id) - hash(b.id));
+    sorted.forEach((q, i) => {
+      const target = (i + offset) % 4;
+      if (target === q.correctIndex || q.options.some((o) => positional.test(o))) {
+        result.set(q.id, q);
+        return;
+      }
+      const options = [...q.options] as PhysicsQuestion['options'];
+      [options[target], options[q.correctIndex]] = [options[q.correctIndex], options[target]];
+      result.set(q.id, { ...q, options, correctIndex: target });
+    });
+  }
+  return questions.map((q) => result.get(q.id) ?? q);
+}
+
 /**
  * 108 課綱高中三年段物理完整題庫 (共 540 題)
- * - 高一必修物理 (Ch1 ~ Ch4)：180 題（含 40 題純觀念題與 60 題近 6 年學測歷屆試題）
+ * - 高一必修物理 (Ch1 ~ Ch4)：180 題（含 40 題純觀念題與 60 題依近 6 年學測趨勢自編仿題）
  * - 高二選修物理 I & II (Ch1 ~ Ch7)：210 題（含 70 題純觀念題）
  * - 高三選修物理 III ~ V (Ch1 ~ Ch5)：150 題（含 50 題純觀念題）
  */
-export const QUESTION_BANK: PhysicsQuestion[] = [
+export const QUESTION_BANK: PhysicsQuestion[] = balanceAnswerPositions(
+  [
   ...QUESTIONS_GRADE_11_PART1,
   ...QUESTIONS_GRADE_11_PART2,
   ...QUESTIONS_GRADE_10,
@@ -964,9 +1212,10 @@ export const QUESTION_BANK: PhysicsQuestion[] = [
   ...CONCEPT_QUESTIONS_GRADE_10,
   ...CONCEPT_QUESTIONS_GRADE_11,
   ...CONCEPT_QUESTIONS_GRADE_12,
-  // 60 題近 6 年（110~115）學測物理歷屆精選
+  // 60 題依近 6 年（110~115）學測趨勢自編仿題（非歷屆真題）
   ...GSAT_PAST6YEARS_QUESTIONS,
-];
+  ].map(normalizeQuestion)
+);
 
 export const GSAT_YEARS = [115, 114, 113, 112, 111, 110] as const;
 export type GsatFilterMode = 'all' | 'chapter' | 115 | 114 | 113 | 112 | 111 | 110;
@@ -985,7 +1234,7 @@ export function getQuestionsByChapter(chapterId: string, onlyConceptual = false)
 }
 
 /**
- * 取得近 6 年（110~115 學年度）歷屆學測物理測驗題組
+ * 取得依近 6 年（110~115 學年度）學測趨勢自編之仿學測題組
  * @param filter 篩選模式：'all'=近6年綜合、'chapter'=優先該章節學測題並補齊至10題、或指定學年度
  * @param chapterId 當 filter 為 'chapter' 時之目標章節代號
  */
@@ -993,26 +1242,28 @@ export function getGsatQuestions(
   filter: GsatFilterMode = 'all',
   chapterId?: string
 ): PhysicsQuestion[] {
+  // 一律取自已做答案位置均衡的 QUESTION_BANK，避免繞過均衡
+  const pool = QUESTION_BANK.filter((q) => q.gsatYear !== undefined);
   if (filter === 'all') {
-    return GSAT_PAST6YEARS_QUESTIONS;
+    return pool;
   }
 
   if (filter === 'chapter') {
     if (!chapterId) {
-      return GSAT_PAST6YEARS_QUESTIONS;
+      return pool;
     }
-    const matched = GSAT_PAST6YEARS_QUESTIONS.filter((q) => q.chapterId === chapterId);
+    const matched = pool.filter((q) => q.chapterId === chapterId);
     if (matched.length === 0) {
-      return GSAT_PAST6YEARS_QUESTIONS;
+      return pool;
     }
     if (matched.length >= 10) {
       return matched;
     }
-    const others = GSAT_PAST6YEARS_QUESTIONS.filter((q) => q.chapterId !== chapterId);
+    const others = pool.filter((q) => q.chapterId !== chapterId);
     return [...matched, ...others.slice(0, 10 - matched.length)];
   }
 
-  return GSAT_PAST6YEARS_QUESTIONS.filter((q) => q.gsatYear === filter);
+  return pool.filter((q) => q.gsatYear === filter);
 }
 
 /**

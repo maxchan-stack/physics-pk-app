@@ -1,14 +1,17 @@
 import React from 'react';
-import { DiagramType } from '../types/physics-types';
+import { DiagramType, LessonDiagram } from '../types/physics-types';
 import { Grade10DiagramType, renderGrade10BlackboardSvg } from './BlackboardGrade10Svg';
 import { Grade11DiagramType, renderGrade11BlackboardSvg } from './BlackboardGrade11Svg';
 import { Grade12DiagramType, renderGrade12BlackboardSvg } from './BlackboardGrade12Svg';
+import { MathText } from './MathText';
 
 interface BlackboardDiagramProps {
-  /** 黑板圖解類型（34 堂課 1 對 1 專屬類型） */
-  diagramType: DiagramType;
-  /** 黑板底部說明文字 */
-  caption: string;
+  /** 單圖模式：黑板圖解類型（舊資料相容） */
+  diagramType?: DiagramType;
+  /** 單圖模式：黑板底部說明文字（經 MathText 渲染） */
+  caption?: string;
+  /** 一課多圖模式：多張子圖各自渲染成獨立黑板（優先於單圖模式） */
+  diagrams?: LessonDiagram[];
 }
 
 const GRADE10_TYPES = new Set<DiagramType>([
@@ -39,6 +42,10 @@ const GRADE11_TYPES = new Set<DiagramType>([
   'collision_1d',
   'kinetic_theory_gas',
   'thermo_pv_first_law',
+  'kinetic_gas_box',
+  'maxwell_speed_distribution',
+  'thermo_pv_work',
+  'thermo_first_law',
 ]);
 
 const GRADE12_TYPES = new Set<DiagramType>([
@@ -52,6 +59,10 @@ const GRADE12_TYPES = new Set<DiagramType>([
   'electromagnetic_induction',
   'bohr_energy_levels',
   'nuclear_binding_halflife',
+  'bohr_energy_levels_true',
+  'bohr_quantization',
+  'nuclear_binding_energy',
+  'radioactive_halflife',
 ]);
 
 /**
@@ -64,11 +75,12 @@ const GRADE12_TYPES = new Set<DiagramType>([
 export function BlackboardDiagram({
   diagramType,
   caption,
+  diagrams,
 }: BlackboardDiagramProps): React.ReactElement {
   /**
    * 根據圖解類型分派至對應年段黑板 SVG 繪圖，並以 never 窮盡檢查確保無遺漏型別
    */
-  const renderSvgContent = (): React.ReactElement => {
+  const renderSvgContent = (diagramType: DiagramType): React.ReactElement => {
     if (GRADE10_TYPES.has(diagramType)) {
       return renderGrade10BlackboardSvg(diagramType as Grade10DiagramType);
     }
@@ -110,6 +122,10 @@ export function BlackboardDiagram({
       case 'collision_1d':
       case 'kinetic_theory_gas':
       case 'thermo_pv_first_law':
+      case 'kinetic_gas_box':
+      case 'maxwell_speed_distribution':
+      case 'thermo_pv_work':
+      case 'thermo_first_law':
         return renderGrade11BlackboardSvg(diagramType);
       case 'standing_wave_string':
       case 'wave_doppler':
@@ -121,18 +137,44 @@ export function BlackboardDiagram({
       case 'electromagnetic_induction':
       case 'bohr_energy_levels':
       case 'nuclear_binding_halflife':
+      case 'bohr_energy_levels_true':
+      case 'bohr_quantization':
+      case 'nuclear_binding_energy':
+      case 'radioactive_halflife':
         return renderGrade12BlackboardSvg(diagramType);
       default:
         return exhaustiveFallback(diagramType);
     }
   };
 
+  const figures: LessonDiagram[] =
+    diagrams && diagrams.length > 0
+      ? diagrams
+      : diagramType
+        ? [{ diagramType, caption: caption ?? '' }]
+        : [];
+
   return (
-    <div className="rounded-lg border-[6px] border-[#69513b] bg-[#3A4A3E] px-4 py-3.5 shadow-inner">
-      {renderSvgContent()}
-      <p className="mt-2 border-t border-[#556B5A] pt-2.5 text-[15px] leading-relaxed text-[#EAECE4] tracking-wide">
-        {caption}
-      </p>
+    <div className="space-y-3">
+      {figures.map((figure, idx) => (
+        <figure
+          key={`${figure.diagramType}-${idx}`}
+          className="rounded-lg border-[6px] border-[#69513b] bg-[#3A4A3E] px-4 py-3.5 shadow-inner"
+        >
+          {figure.title && (
+            <figcaption className="mb-1.5 text-[13px] font-bold tracking-wide text-[#f7cf46]">
+              {figures.length > 1 ? `圖 ${idx + 1}　` : ''}
+              <MathText text={figure.title} />
+            </figcaption>
+          )}
+          {renderSvgContent(figure.diagramType)}
+          {figure.caption && (
+            <p className="mt-2 border-t border-[#556B5A] pt-2.5 text-[15px] leading-relaxed text-[#EAECE4] tracking-wide">
+              <MathText text={figure.caption} />
+            </p>
+          )}
+        </figure>
+      ))}
     </div>
   );
 }
