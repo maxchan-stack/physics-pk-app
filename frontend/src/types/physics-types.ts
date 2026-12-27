@@ -110,16 +110,45 @@ export interface PhysicsQuestion {
   shortExplanation: string;
   /** 核心公式（用於進階展開詳解） */
   keyFormula: string;
-  /** 完整推導步驟 */
+  /**
+   * 完整推導步驟。
+   * 原始題庫若與 shortExplanation 完全相同，匯總時會改由
+   * keyFormula＋shortExplanation 句構生成編號步驟（見 curriculum-data），
+   * 不再與短解重複顯示；此時 detailedStepsGenerated 為 true。
+   */
   detailedSteps: string;
+  /** detailedSteps 是否為匯總層生成的步驟拆解（非題庫原撰推導） */
+  detailedStepsGenerated?: boolean;
   /** 常見易錯陷阱 */
   commonTrap: string;
   /** 是否為純觀念釐清題（零計算，純考定義、物理圖像與因果關係） */
   isConceptual?: boolean;
   /** 歷屆學測年度（例如 110 ~ 115 代表 110~115 學年度學測自然科物理考題） */
   gsatYear?: number;
-  /** 對應觀念黑板 ID */
+  /**
+   * 對應觀念黑板 ID。
+   * 匯總後保證存在於 CONCEPT_LESSONS 且其 chapterId 與本題 chapterId 相同，
+   * 供章節統計與錯題推薦使用；跨章的原始內容連結改存下方兩欄。
+   */
   conceptId?: string;
+  /**
+   * 先備觀念黑板 ID：原始連結指向較早年段／章節的觀念
+   * （例：高三光電效應題的先備為高一光電效應課）。
+   * 與 conceptId 區分，避免跨章連結污染章節統計。
+   */
+  prerequisiteConceptId?: string;
+  /**
+   * 延伸觀念黑板 ID：原始連結指向較晚年段／章節的觀念
+   * （例：仿學測題以高三都卜勒課延伸說明紅移）。
+   * 與 conceptId 區分，避免跨章連結污染章節統計。
+   */
+  relatedConceptId?: string;
+  /**
+   * 概念群組 ID（抽題互斥用）：保留原始內容觀念，
+   * 同群組題目視為近重複，同一場 10 題優先不重複抽取。
+   * 一般題等於 conceptId；跨章題等於 prerequisite／related 指向的原始觀念。
+   */
+  conceptGroupId?: string;
 }
 
 /**

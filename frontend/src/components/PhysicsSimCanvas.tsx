@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FlaskConical, Pause, Play, RotateCcw } from 'lucide-react';
+import { PHYS } from './BlackboardTokens';
 
 export type SimType =
   | 'vernier'
@@ -116,6 +117,28 @@ function drawArrow(
     ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
     ctx.fillText(label, x2 + 6 * Math.cos(angle), y2 + 6 * Math.sin(angle) + 3);
   }
+  ctx.restore();
+}
+
+/** Canvas 直角記號：角點 (x,y) 與兩邊單位向量 (ux,uy)、(vx,vy) */
+function drawRightAngle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  ux: number,
+  uy: number,
+  vx: number,
+  vy: number,
+  size = 9
+) {
+  ctx.save();
+  ctx.strokeStyle = PHYS.markOnDark;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(x + ux * size, y + uy * size);
+  ctx.lineTo(x + (ux + vx) * size, y + (uy + vy) * size);
+  ctx.lineTo(x + vx * size, y + vy * size);
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -423,7 +446,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.lineTo(trackX + 24, botY);
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(232,243,240,0.22)';
+        ctx.strokeStyle = PHYS.trajectory;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(trackX, botY);
@@ -439,8 +462,10 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
 
         const vArrow = (curV / Math.max(vertV0, 1)) * 38;
         if (Math.abs(vArrow) > 2) {
-          drawArrow(ctx, trackX + 14, ballY, trackX + 14, ballY - vArrow, curV >= 0 ? '#7dd3c8' : '#f5a97f', 'v');
+          drawArrow(ctx, trackX + 14, ballY, trackX + 14, ballY - vArrow, PHYS.vOnDark, 'v');
         }
+
+        drawArrow(ctx, trackX - 16, ballY, trackX - 16, Math.min(ballY + 30, 212), PHYS.aOnDark, 'a=g', 2);
 
         // Right side: y-t parabola showing symmetry
         const gx0 = 150;
@@ -526,8 +551,8 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const bx = startX + driftPx * frac;
         const by = botY - riverW * frac;
 
-        ctx.strokeStyle = 'rgba(252,226,88,0.6)';
-        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = PHYS.trajectory;
+        ctx.setLineDash([5, 3]);
         ctx.beginPath();
         ctx.moveTo(startX, botY);
         ctx.lineTo(startX + driftPx, topY);
@@ -540,9 +565,25 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.fill();
 
         const vScale = 8;
-        drawArrow(ctx, bx, by, bx - vBoat * Math.sin(rad) * vScale, by - vBoat * Math.cos(rad) * vScale, '#7dd3c8', 'v船');
-        drawArrow(ctx, bx, by, bx + vRiver * vScale, by, '#f5a97f', 'v水');
-        drawArrow(ctx, bx, by, bx + vx * vScale, by - vy * vScale, '#E8D9A8', 'v合', 2.6);
+        // 分量（虛線藍）＋合速度（實線藍）＋分量平行四邊形；船頭正對岸時 v船 ⊥ v水 加直角記號
+        const boatTipX = bx - vBoat * Math.sin(rad) * vScale;
+        const boatTipY = by - vBoat * Math.cos(rad) * vScale;
+        const riverTipX = bx + vRiver * vScale;
+        const sumTipX = bx + vx * vScale;
+        const sumTipY = by - vy * vScale;
+        ctx.strokeStyle = 'rgba(201,212,197,0.55)';
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(boatTipX, boatTipY);
+        ctx.lineTo(sumTipX, sumTipY);
+        ctx.lineTo(riverTipX, by);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(ctx, bx, by, boatTipX, boatTipY, PHYS.vOnDark, 'v船', 2, true);
+        drawArrow(ctx, bx, by, riverTipX, by, PHYS.vOnDark, 'v水', 2, true);
+        drawArrow(ctx, bx, by, sumTipX, sumTipY, PHYS.vOnDark, 'v合', 2.6);
+        if (boatAngle === 0) drawRightAngle(ctx, bx, by, 0, -1, 1, 0);
 
         ctx.fillStyle = '#ECEEE6';
         ctx.font = '11px "Noto Sans TC", sans-serif';
@@ -563,10 +604,12 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
 
         const maxScaleR = Math.max(range, (projV0 * projV0) / g, 40);
         const maxScaleH = Math.max(maxH, (projV0 * projV0) / (2 * g), 20);
-        const originX = 32;
         const groundY = 188;
-        const sx = (cssW - 64) / maxScaleR;
-        const sy = 140 / maxScaleH;
+        // x/y 等比例（同一 px/m），切線方向與仰角不失真；水平置中
+        const sEq = Math.min((cssW - 64) / maxScaleR, 140 / maxScaleH);
+        const sx = sEq;
+        const sy = sEq;
+        const originX = (cssW - maxScaleR * sEq) / 2;
 
         ctx.strokeStyle = 'rgba(232,243,240,0.45)';
         ctx.lineWidth = 1.8;
@@ -580,7 +623,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           const cvx = projV0 * Math.cos(cRad);
           const cvy = projV0 * Math.sin(cRad);
           const ctF = (2 * cvy) / g;
-          ctx.strokeStyle = 'rgba(125,211,200,0.45)';
+          ctx.strokeStyle = PHYS.trajectory;
           ctx.setLineDash([4, 4]);
           ctx.lineWidth = 1.6;
           ctx.beginPath();
@@ -595,7 +638,8 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           ctx.setLineDash([]);
         }
 
-        ctx.strokeStyle = '#E8D9A8';
+        ctx.strokeStyle = PHYS.trajectory;
+        ctx.setLineDash([5, 3]);
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         for (let i = 0; i <= 60; i++) {
@@ -606,6 +650,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           else ctx.lineTo(px, py);
         }
         ctx.stroke();
+        ctx.setLineDash([]);
 
         const simT = t % (tFlight + 0.9);
         const curT = Math.min(simT, tFlight);
@@ -618,8 +663,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
         ctx.fill();
 
-        drawArrow(ctx, bx, by, bx + vx * 1.1, by, '#7dd3c8', 'vx', 1.8);
-        drawArrow(ctx, bx, by, bx, by - curVy * 1.1, '#f5a97f', 'vy', 1.8);
+        drawArrow(ctx, bx, by, bx + vx * 1.1, by, PHYS.vOnDark, 'vx', 1.8, true);
+        drawArrow(ctx, bx, by, bx, by - curVy * 1.1, PHYS.vOnDark, 'vy', 1.8, true);
+        drawArrow(ctx, bx, by, bx + vx * 1.1, by - curVy * 1.1, PHYS.vOnDark, 'v', 2.4);
+        drawArrow(ctx, bx - 12, by, bx - 12, by + 26, PHYS.aOnDark, 'a=g', 2);
+        drawRightAngle(ctx, bx, by, 1, 0, 0, curVy >= 0 ? -1 : 1, 8);
 
         ctx.fillStyle = '#ECEEE6';
         ctx.font = '11px "Noto Sans TC", sans-serif';
@@ -637,14 +685,26 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const py = cy - r * Math.sin(theta);
 
         // Reference circle
-        ctx.strokeStyle = 'rgba(227,243,240,0.45)';
+        ctx.strokeStyle = PHYS.trajectory;
+        ctx.setLineDash([5, 3]);
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.setLineDash([]);
 
-        // Radius vector
-        drawArrow(ctx, cx, cy, px, py, '#7dd3c8', '', 2);
+        // Radius vector（半徑，非速度，用中性色）
+        drawArrow(ctx, cx, cy, px, py, '#c9d4c5', '', 2);
+        // 切線速度 v（藍，⊥ 半徑）與向心加速度 a_c（紅，指向圓心）＋直角記號
+        const vDirX = -Math.sin(theta);
+        const vDirY = -Math.cos(theta);
+        const vLen = Math.min(38, shmOmega * r * 0.4);
+        drawArrow(ctx, px, py, px + vDirX * vLen, py + vDirY * vLen, PHYS.vOnDark, 'v', 2.2);
+        const aDirX = -Math.cos(theta);
+        const aDirY = Math.sin(theta);
+        const aLen = Math.min(38, shmOmega * shmOmega * r * 0.22);
+        drawArrow(ctx, px, py, px + aDirX * aLen, py + aDirY * aLen, PHYS.aOnDark, 'a_c', 2.2);
+        drawRightAngle(ctx, px, py, vDirX, vDirY, aDirX, aDirY, 8);
         ctx.fillStyle = '#7dd3c8';
         ctx.beginPath();
         ctx.arc(px, py, 5, 0, Math.PI * 2);
@@ -765,7 +825,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const cosTipY = cy - fScale * cosT * ny;
 
         // 分量平行四邊形（矩形）：mg sinθ 尖端、mg cosθ 尖端各連到 mg 尖端
-        ctx.strokeStyle = 'rgba(192,132,252,0.65)';
+        ctx.strokeStyle = 'rgba(192,132,252,0.65)'; // mg 分量矩形（紫）
         ctx.lineWidth = 1.2;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
@@ -776,9 +836,9 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.setLineDash([]);
 
         // mg（紫，實線）與其兩分量（紫，虛線）：mg sinθ 沿斜面、mg cosθ 垂直壓入斜面
-        drawArrow(ctx, cx, cy, sinTipX, sinTipY, '#c084fc', undefined, 2, true);
-        drawArrow(ctx, cx, cy, cosTipX, cosTipY, '#c084fc', undefined, 2, true);
-        drawArrow(ctx, cx, cy, mgTipX, mgTipY, '#c084fc', 'mg', 2.4);
+        drawArrow(ctx, cx, cy, sinTipX, sinTipY, PHYS.mgOnDark, undefined, 2, true);
+        drawArrow(ctx, cx, cy, cosTipX, cosTipY, PHYS.mgOnDark, undefined, 2, true);
+        drawArrow(ctx, cx, cy, mgTipX, mgTipY, PHYS.mgOnDark, 'mg', 2.4);
         ctx.fillStyle = '#d8b4fe';
         ctx.font = 'bold 10.5px "Noto Sans TC", sans-serif';
         ctx.fillText('mg sinθ', sinTipX + 5, sinTipY + 12);
@@ -799,7 +859,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         // N：斜面施的正向力（大小恰 = mg cosθ，但不是重力分量），方向沿外法線 n
         const nOx = contactX + 10 * ux;
         const nOy = contactY + 10 * uy;
-        drawArrow(ctx, nOx, nOy, nOx + fScale * cosT * nx, nOy + fScale * cosT * ny, '#6ee7b7', 'N', 2.2);
+        drawArrow(ctx, nOx, nOy, nOx + fScale * cosT * nx, nOy + fScale * cosT * ny, PHYS.forceOnDark, 'N', 2.2);
         // N⊥斜面直角記號（N 起點處，u 與 n 之間）
         ctx.strokeStyle = 'rgba(110,231,183,0.85)';
         ctx.beginPath();
@@ -812,14 +872,14 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const fLen = Math.min(sinT, mu * cosT) * fScale;
         const fOx = contactX - 10 * ux + 2 * nx;
         const fOy = contactY - 10 * uy + 2 * ny;
-        if (fLen > 3) drawArrow(ctx, fOx, fOy, fOx - fLen * ux, fOy - fLen * uy, '#f5a97f', 'f', 2);
+        if (fLen > 3) drawArrow(ctx, fOx, fOy, fOx - fLen * ux, fOy - fLen * uy, PHYS.frictionOnDark, 'f', 2);
 
         // 加速度 a（紅）：下滑時沿斜面向下，長度 ∝ a/g；畫在物塊上方避免與力箭頭重疊
         if (sliding) {
           const aLen = (netAcc / g) * fScale;
           const aOx = cx + 18 * nx - 12 * ux;
           const aOy = cy + 18 * ny - 12 * uy;
-          drawArrow(ctx, aOx, aOy, aOx + aLen * ux, aOy + aLen * uy, '#ff8585', 'a', 2.2);
+          drawArrow(ctx, aOx, aOy, aOx + aLen * ux, aOy + aLen * uy, PHYS.aOnDark, 'a', 2.2);
         }
 
         ctx.fillStyle = '#ECEEE6';
@@ -881,7 +941,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         drawSector(M + Math.PI, 'rgba(94,158,255,0.20)');
 
         // 軌跡：灰色虛線
-        ctx.strokeStyle = '#9aa0a6';
+        ctx.strokeStyle = PHYS.trajectory;
         ctx.lineWidth = 1.6;
         ctx.setLineDash([5, 4]);
         ctx.beginPath();
@@ -915,7 +975,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const tyv = b * Math.cos(planet.eAnom);
         const tLen = Math.hypot(txv, tyv) || 1;
         const vLen = 18 * Math.sqrt(Math.max(0, 2 / rNorm - 1));
-        drawArrow(ctx, px, py, px + (txv / tLen) * vLen, py + (tyv / tLen) * vLen, '#5e9eff', 'v', 2.4);
+        drawArrow(ctx, px, py, px + (txv / tLen) * vLen, py + (tyv / tLen) * vLen, PHYS.vOnDark, 'v', 2.4);
 
         // 加速度 a（紅）：指向太陽，長度 ∝ 1/r²（以近日點長度 30px 為基準）
         const dxSun = sunX - px;
@@ -923,7 +983,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const rPx = Math.hypot(dxSun, dySun) || 1;
         const aLen = 30 * Math.pow((1 - ecc) / rNorm, 2);
         if (aLen > 4) {
-          drawArrow(ctx, px, py, px + (dxSun / rPx) * aLen, py + (dySun / rPx) * aLen, '#ff8585', 'a', 2.2);
+          drawArrow(ctx, px, py, px + (dxSun / rPx) * aLen, py + (dySun / rPx) * aLen, PHYS.aOnDark, 'a', 2.2);
         }
 
         // 近日 / 遠日標示（右端近日、左端遠日）
@@ -998,10 +1058,10 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.fillText(`m₂`, x2 + w2 / 2 - 8, floorY - w2 / 2 + 4);
 
         if (Math.abs(curV1) > 0.1) {
-          drawArrow(ctx, x1 + w1 / 2, floorY - w1 - 12, x1 + w1 / 2 + curV1 * 8, floorY - w1 - 12, '#E8D9A8', `v₁=${curV1.toFixed(1)}`);
+          drawArrow(ctx, x1 + w1 / 2, floorY - w1 - 12, x1 + w1 / 2 + curV1 * 8, floorY - w1 - 12, PHYS.vOnDark, `v₁=${curV1.toFixed(1)}`);
         }
         if (Math.abs(curV2) > 0.1) {
-          drawArrow(ctx, x2 + w2 / 2, floorY - w2 - 12, x2 + w2 / 2 + curV2 * 8, floorY - w2 - 12, '#7dd3c8', `v₂=${curV2.toFixed(1)}`);
+          drawArrow(ctx, x2 + w2 / 2, floorY - w2 - 12, x2 + w2 / 2 + curV2 * 8, floorY - w2 - 12, PHYS.vOnDark, `v₂=${curV2.toFixed(1)}`);
         }
 
         ctx.fillStyle = '#ECEEE6';
@@ -1015,7 +1075,8 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const L = rightX - leftX;
         const midY = 122;
         const amp = 46;
-        const omega = 3.2;
+        // 弦波速固定 ⇒ f_n = n·f₁、ω_n = n·ω₁（ω 隨諧音數 n 成正比，不可固定）
+        const omega = 1.6 * harmonicN;
 
         // Equilibrium line
         ctx.strokeStyle = 'rgba(232,243,240,0.28)';
@@ -1082,7 +1143,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.fillStyle = '#ECEEE6';
         ctx.font = '11px "Noto Sans TC", sans-serif';
         ctx.fillText(
-          `第 ${harmonicN} 諧音｜波節 ${harmonicN + 1} 個、波腹 ${harmonicN} 個｜λ = 2L / ${harmonicN}`,
+          `第 ${harmonicN} 諧音｜波節 ${harmonicN + 1} 個、波腹 ${harmonicN} 個｜λ = 2L / ${harmonicN}｜f = ${harmonicN}f₁（ω ∝ n）`,
           14,
           18
         );

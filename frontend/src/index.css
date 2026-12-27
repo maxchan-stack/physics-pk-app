@@ -9,6 +9,12 @@
    ============================================================================ */
 
 :root {
+  /* 物理箭頭配色 token（§7.1，與 components/BlackboardTokens.tsx 的 PHYS 同步） */
+  --phys-v: #2563eb;        /* 速度 v 藍 */
+  --phys-a: #dc2626;        /* 加速度 a／合力 紅 */
+  --phys-mg: #7c3aed;       /* 重力 mg 紫 */
+  --phys-tension: #1e40af;  /* 張力 T 深藍 */
+  --phys-trajectory: #9ca3af; /* 軌跡 灰（虛線） */
   --app-bg: #F2EFE9;
   --card-bg: #FFFFFF;
   --card-sub-bg: #ECF2F2;

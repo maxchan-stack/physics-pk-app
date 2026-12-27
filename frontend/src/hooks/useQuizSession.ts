@@ -54,6 +54,125 @@ function createSeededRandom(seed: number) {
 }
 
 /**
+ * 抽題互斥的概念群組 key：優先用匯總層保留的原始內容觀念
+ * （conceptGroupId），其次先備／延伸／本章觀念，最後退回章節。
+ */
+export function conceptGroupKey(question: PhysicsQuestion): string {
+  return (
+    question.conceptGroupId ??
+    question.prerequisiteConceptId ??
+    question.relatedConceptId ??
+    question.conceptId ??
+    question.chapterId
+  );
+}
+
+/**
+ * 將題目依「承上題」相依性分組：承上題併入前一組，組內順序不拆散。
+ * 輸入順序即相依順序（題庫／自訂題組的原始順序）。
+ */
+function groupByDependency(list: PhysicsQuestion[]): PhysicsQuestion[][] {
+  const groups: PhysicsQuestion[][] = [];
+  for (const q of list) {
+    if (q.stem.includes('承上題') && groups.length > 0) {
+      groups[groups.length - 1].push(q);
+    } else {
+      groups.push([q]);
+    }
+  }
+  return groups;
+}
+
+/** 群組保護型 Fisher-Yates 洗牌（承上題不拆散、不排首題由呼叫端再檢查） */
+function shuffleGroups(
+  groups: PhysicsQuestion[][],
+  rng: () => number
+): PhysicsQuestion[][] {
+  const shuffled = [...groups];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    const temp = shuffled[i];
+    shuffled[i] = shuffled[j];
+    shuffled[j] = temp;
+  }
+  return shuffled;
+}
+
+/**
+ * 概念群組互斥選題（純函式，供驗證腳本重用）：
+ * - tiers 為優先序分層（如同章同難度 → 同章其他難度 → 同章觀念題 →
+ *   同年段其他章），嚴格先用完前一層才進下一層，避免為追求概念多樣
+ *   而把其他章節題目灌進章節測驗。
+ * - 層內貪婪挑「目前已選同概念群組次數最少」的題（相依群組為單位），
+ *   同分依洗牌順序；因此池中有 ≥limit 個概念群組時選出全 distinct，
+ *   群組不足時自動 fallback 補齊並盡量平均分散（如 2 群組選 10 題約 5/5），
+ *   近重複同概念題不會整場集中出現。
+ * - 同一 question id 不重複選取；相依群組大於剩餘名額時先跳過，
+ *   最後仍不足才拆組補齊（現題庫無承上題，僅作未來保險）。
+ *
+ * @param tiers 已各自洗牌（組序隨機）的分層題池
+ * @param limit 目標題數
+ * @returns 選出的題目（順序為挑選順序，呼叫端可再洗牌）
+ */
+export function selectQuestionsWithConceptDedupe(
+  tiers: PhysicsQuestion[][],
+  limit: number
+): PhysicsQuestion[] {
+  const selected: PhysicsQuestion[] = [];
+  const selectedIds = new Set<string>();
+  const groupUseCount = new Map<string, number>();
+  const leftoverGroups: PhysicsQuestion[][] = [];
+
+  const take = (q: PhysicsQuestion) => {
+    selected.push(q);
+    selectedIds.add(q.id);
+    const key = conceptGroupKey(q);
+    groupUseCount.set(key, (groupUseCount.get(key) ?? 0) + 1);
+  };
+
+  for (const tier of tiers) {
+    if (selected.length >= limit) break;
+    // 相依分組須在洗牌前依原始順序建立；tier 傳入時已洗牌者，
+    // 其承上題仍緊跟前題（shuffleGroups 保證），故可直接再分組。
+    let remaining = groupByDependency(
+      tier.filter((q) => !selectedIds.has(q.id))
+    );
+    while (selected.length < limit && remaining.length > 0) {
+      let bestIdx = -1;
+      let bestScore = Number.POSITIVE_INFINITY;
+      remaining.forEach((group, idx) => {
+        if (selected.length + group.length > limit) return;
+        const score = group.reduce(
+          (sum, q) => sum + (groupUseCount.get(conceptGroupKey(q)) ?? 0),
+          0
+        );
+        if (score < bestScore) {
+          bestScore = score;
+          bestIdx = idx;
+        }
+      });
+      if (bestIdx < 0) break;
+      const [picked] = remaining.splice(bestIdx, 1);
+      picked.forEach(take);
+    }
+    leftoverGroups.push(...remaining);
+  }
+
+  // 相依群組塞不進剩餘名額時的最後補齊（拆組，依層序）
+  if (selected.length < limit) {
+    for (const group of leftoverGroups) {
+      for (const q of group) {
+        if (selected.length >= limit) break;
+        if (!selectedIds.has(q.id)) take(q);
+      }
+      if (selected.length >= limit) break;
+    }
+  }
+
+  return selected;
+}
+
+/**
  * 處理《物理試試看》對戰與單人計時測驗狀態機之 Custom Hook
  * 包含：10 題組卷邏輯（涵蓋 1~3 星全題庫）、2 分鐘直尺倒數計時、速度加成計分、
  * 跨手機房間即時同步（含結算後等待對手完賽）與 Bot 對戰模擬。
@@ -197,8 +316,12 @@ export function useQuizSession({ onQuizCompleted }: UseQuizSessionOptions) {
 
   /**
    * 根據章節與難度隨機洗牌組出 10 道練習題
-   * NOTE: 採用群組保護型 Fisher-Yates 洗牌演算法，確保不會將「承上題」拆散或排在首題；
-   * 並開放 1/2/3 星全難度，優先抽同章節同難度，不足 10 題再依難度距離由近到遠補齊。
+   * NOTE: 群組保護型 Fisher-Yates 洗牌確保「承上題」不拆散；
+   * 選題再經概念群組互斥（selectQuestionsWithConceptDedupe）：
+   * 同一場優先不重複同一概念群組，群組不足時 fallback 平均補齊。
+   * 開放 1/2/3 星全難度，優先同章節同難度，不足再依難度距離補齊；
+   * 分層優先序嚴格保留，不為概念多樣灌入其他章節。
+   * 房間對戰以 roomId 種子 rng，兩名玩家洗出相同題組與題序。
    */
   const buildQuestionDeck = useCallback(
     (
@@ -211,27 +334,29 @@ export function useQuizSession({ onQuizCompleted }: UseQuizSessionOptions) {
 
       const shuffleWithDependencyGuard = (
         list: PhysicsQuestion[]
-      ): PhysicsQuestion[] => {
-        const groups: PhysicsQuestion[][] = [];
-        for (const q of list) {
-          const isFollowUp = q.stem.includes('承上題');
-          if (isFollowUp && groups.length > 0) {
-            groups[groups.length - 1].push(q);
-          } else {
-            groups.push([q]);
+      ): PhysicsQuestion[] =>
+        shuffleGroups(groupByDependency(list), rng).flat();
+
+      const finishDeck = (tiers: PhysicsQuestion[][]): PhysicsQuestion[] => {
+        const selected = selectQuestionsWithConceptDedupe(tiers, 10);
+        // 挑選順序會把 distinct 概念排前面；再洗一次題序（相依群組不拆散），
+        // 避免題序可預測、同概念題在結尾集中。
+        const deck = shuffleWithDependencyGuard(selected);
+        if (deck.length > 1 && deck[0].stem.includes('承上題')) {
+          const nonFollowUpIdx = deck.findIndex(
+            (q) => !q.stem.includes('承上題')
+          );
+          if (nonFollowUpIdx > 0) {
+            const temp = deck[0];
+            deck[0] = deck[nonFollowUpIdx];
+            deck[nonFollowUpIdx] = temp;
           }
         }
-        for (let i = groups.length - 1; i > 0; i -= 1) {
-          const j = Math.floor(rng() * (i + 1));
-          const temp = groups[i];
-          groups[i] = groups[j];
-          groups[j] = temp;
-        }
-        return groups.flat();
+        return deck;
       };
 
       if (customQuestions && customQuestions.length > 0) {
-        return shuffleWithDependencyGuard(customQuestions).slice(0, 10);
+        return finishDeck([shuffleWithDependencyGuard(customQuestions)]);
       }
 
       const chapterObj = CHAPTER_LIST.find((c) => c.id === chapterId);
@@ -248,7 +373,7 @@ export function useQuizSession({ onQuizCompleted }: UseQuizSessionOptions) {
         .filter((d) => d !== difficulty)
         .sort((a, b) => Math.abs(a - difficulty) - Math.abs(b - difficulty));
 
-      const sameChapterOthers = nearbyLevels.flatMap((lvl) =>
+      const sameChapterOtherTiers = nearbyLevels.map((lvl) =>
         shuffleWithDependencyGuard(
           QUESTION_BANK.filter(
             (q) => q.chapterId === chapterId && q.difficulty === lvl && !q.isConceptual
@@ -271,25 +396,12 @@ export function useQuizSession({ onQuizCompleted }: UseQuizSessionOptions) {
         )
       );
 
-      const combined = [
-        ...exactMatches,
-        ...sameChapterOthers,
-        ...sameChapterConceptFallback,
-        ...sameGradeOthers,
-      ];
-
-      const selected = combined.slice(0, 10);
-      if (selected.length > 1 && selected[0].stem.includes('承上題')) {
-        const nonFollowUpIdx = selected.findIndex(
-          (q) => !q.stem.includes('承上題')
-        );
-        if (nonFollowUpIdx > 0) {
-          const temp = selected[0];
-          selected[0] = selected[nonFollowUpIdx];
-          selected[nonFollowUpIdx] = temp;
-        }
-      }
-      return selected;
+      return finishDeck([
+        exactMatches,
+        ...sameChapterOtherTiers,
+        sameChapterConceptFallback,
+        sameGradeOthers,
+      ]);
     },
     []
   );

@@ -199,6 +199,32 @@ export function ResultExplanationView({
               const userText =
                 item.selectedIndex !== null ? q.options[item.selectedIndex] : '超時';
               const isExpanded = Boolean(expandedKeys[itemKey]);
+              // 詳解去重：detailedSteps 與短解相同時只顯示短解一次；
+              // 生成步驟已含核心公式時，不再重複顯示【破題公式】。
+              const normalizeText = (text: string) =>
+                text.trim().replace(/\s+/g, ' ');
+              const detailedSteps =
+                q.detailedSteps.trim() &&
+                normalizeText(q.detailedSteps) !==
+                  normalizeText(q.shortExplanation)
+                  ? q.detailedSteps
+                  : '';
+              const formulaAlreadyInSteps = Boolean(
+                detailedSteps &&
+                  q.keyFormula.trim() &&
+                  normalizeText(detailedSteps).includes(
+                    normalizeText(q.keyFormula)
+                  )
+              );
+              // 跨章原始連結（先備／延伸）才是內容對應的黑板課；
+              // conceptId 為本章統計歸屬，僅在無跨章連結時使用。
+              const conceptLessonId =
+                q.prerequisiteConceptId ?? q.relatedConceptId ?? q.conceptId;
+              const conceptLessonLabel = q.prerequisiteConceptId
+                ? '先備觀念黑板'
+                : q.relatedConceptId
+                ? '延伸觀念黑板'
+                : '對應觀念黑板';
 
               return (
                 <div key={itemKey} className="py-4 first:pt-1">
@@ -273,28 +299,45 @@ export function ResultExplanationView({
 
                     <button
                       type="button"
-                      onClick={() => onOpenConceptLesson(q.conceptId, q.chapterId)}
+                      onClick={() =>
+                        onOpenConceptLesson(conceptLessonId, q.chapterId)
+                      }
                       className="text-xs font-bold text-[#A87C6B] hover:text-[#a87242] hover:underline flex items-center gap-1"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
-                      對應觀念黑板
+                      {conceptLessonLabel}
                     </button>
                   </div>
 
                   {isExpanded && (
                     <div className="mt-2.5 p-3.5 rounded-xl bg-[#EFEDE6]/70 border border-[#DDD8CE] text-[13.5px] space-y-2 animate-pop">
-                      <div>
-                        <span className="font-bold text-[#46594B]">【破題公式】</span>{' '}
-                        <span className="text-neutral-800 font-medium">
-                          <MathText text={q.keyFormula} />
-                        </span>
-                      </div>
-                      <div>
-                        <span className="font-bold text-neutral-800">【完整推導】</span>{' '}
-                        <span className="text-neutral-700">
-                          <MathText text={q.detailedSteps} />
-                        </span>
-                      </div>
+                      {!formulaAlreadyInSteps && q.keyFormula.trim() && (
+                        <div>
+                          <span className="font-bold text-[#46594B]">【破題公式】</span>{' '}
+                          <span className="text-neutral-800 font-medium">
+                            <MathText text={q.keyFormula} />
+                          </span>
+                        </div>
+                      )}
+                      {detailedSteps && (
+                        <div>
+                          <span className="font-bold text-neutral-800">
+                            {q.detailedStepsGenerated
+                              ? '【步驟拆解】'
+                              : '【完整推導】'}
+                          </span>
+                          <div className="text-neutral-700 space-y-1 mt-0.5">
+                            {detailedSteps
+                              .split('\n')
+                              .filter((line) => line.trim())
+                              .map((line, lineIdx) => (
+                                <div key={lineIdx}>
+                                  <MathText text={line} />
+                                </div>
+                              ))}
+                          </div>
+                        </div>
+                      )}
                       <div className="text-rose-700">
                         <span className="font-bold">【易錯陷阱】</span>{' '}
                         <MathText text={q.commonTrap} />

@@ -950,6 +950,161 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
 
 
 /**
+ * 每章預設觀念黑板（builder fallback 的正確版本）。
+ * 各題庫檔的 build*Questions fallback 有跨章寫錯者（例：g10-ch3→c-g12-4-1、
+ * g12-ch1/ch2→c-g11-3-1、g12-ch5→c-g10-4-1），且目前因 QUESTION_CONCEPT_ID_MAP
+ * 全覆蓋而未觸發；匯總層一律以此表校正，題庫檔日後新增未對照題目也不會
+ * 把錯誤的跨章觀念帶進章節統計。值為該章第一課，僅作缺漏時的降級。
+ */
+export const CHAPTER_DEFAULT_CONCEPT_ID: Record<string, string> = {
+  'g11-ch1': 'c-g11-1-1',
+  'g11-ch2': 'c-g11-2-1',
+  'g11-ch3': 'c-g11-3-1',
+  'g11-ch4': 'c-g11-4-1',
+  'g11-ch5': 'c-g11-5-1',
+  'g11-ch6': 'c-g11-6-1',
+  'g11-ch7': 'c-g11-7-1',
+  'g10-ch1': 'c-g10-1-1',
+  'g10-ch2': 'c-g10-2-2',
+  'g10-ch3': 'c-g10-3-1',
+  'g10-ch4': 'c-g10-4-1',
+  'g12-ch1': 'c-g12-1-1',
+  'g12-ch2': 'c-g12-2-1',
+  'g12-ch3': 'c-g12-3-1',
+  'g12-ch4': 'c-g12-4-1',
+  'g12-ch5': 'c-g12-5-1',
+};
+
+/**
+ * 跨章原始 conceptId → 本章對應觀念的明確對照（key：`chapterId|原始conceptId`）。
+ * 未列出的跨章連結以 CHAPTER_DEFAULT_CONCEPT_ID 降級；
+ * 原始連結不丟棄，依先後關係存入 prerequisiteConceptId／relatedConceptId，
+ * 並作為 conceptGroupId 供抽題互斥使用。
+ */
+const CROSS_CHAPTER_CONCEPT_REMAP: Record<string, string> = {
+  // 高一 Ch1 的 SI 單位題／仿學測電磁波題：本章僅一課
+  'g10-ch1|c-g11-1-1': 'c-g10-1-1',
+  'g10-ch1|c-g10-3-2': 'c-g10-1-1',
+  // 高一 Ch2 的重力場題 → 本章克卜勒／萬有引力課
+  'g10-ch2|c-g11-5-1': 'c-g10-2-1',
+  // 高一 Ch3 的波動／光學延伸題 → 本章電磁感應與電磁波譜課
+  'g10-ch3|c-g12-1-1': 'c-g10-3-2',
+  'g10-ch3|c-g12-1-2': 'c-g10-3-2',
+  'g10-ch3|c-g12-2-1': 'c-g10-3-2',
+  'g10-ch3|c-g12-2-2': 'c-g10-3-2',
+  // 高一 Ch3 的電路題 → 本章靜電力與電流磁效應課
+  'g10-ch3|c-g12-3-2': 'c-g10-3-1',
+  // 高一 Ch4 的半衰期題 → 本章能量／核反應課
+  'g10-ch4|c-g12-5-2': 'c-g10-4-2',
+  // 高二 Ch3 鉛直圓周題 → 本章等速率圓周運動課
+  'g11-ch3|c-g11-6-2': 'c-g11-3-3',
+  // 高三 Ch5 光電效應題 → 本章量子／原子結構課（高一課為先備）
+  'g12-ch5|c-g10-4-1': 'c-g12-5-1',
+};
+
+const CONCEPT_LESSON_BY_ID = new Map(CONCEPT_LESSONS.map((c) => [c.id, c]));
+const GRADE_ORDER: Record<GradeLevel, number> = {
+  grade10: 10,
+  grade11: 11,
+  grade12: 12,
+};
+
+/** 章節序號（g11-ch3 → 3），無法解析時回傳 0 */
+function chapterOrdinal(chapterId: string): number {
+  const matched = /-ch(\d+)$/.exec(chapterId);
+  return matched ? Number(matched[1]) : 0;
+}
+
+function normalizeExplanationText(text: string): string {
+  return text.trim().replace(/\s+/g, ' ');
+}
+
+/**
+ * 由 keyFormula＋shortExplanation 句構生成編號步驟。
+ * 只重組既有公式與解析句子，不新增物理敘述，避免生成錯誤推導。
+ */
+function buildGeneratedDetailedSteps(question: PhysicsQuestion): string {
+  const sentences = question.shortExplanation
+    .split(/(?<=[。！？])\s*/)
+    .flatMap((part) => part.split(/(?<=；)\s*/))
+    .map((part) => part.trim().replace(/；$/, '。'))
+    .filter(Boolean);
+  const steps: string[] = [];
+  if (question.keyFormula.trim()) {
+    steps.push(`步驟 1｜核心公式：${question.keyFormula.trim()}`);
+  }
+  for (const sentence of sentences) {
+    steps.push(`步驟 ${steps.length + 1}｜${sentence}`);
+  }
+  return steps.join('\n');
+}
+
+/**
+ * 題庫匯總校正（不改題幹／選項／答案）：
+ * 1. detailedSteps 與 shortExplanation 完全相同（段考 320 題的 builder
+ *    直接複製 item[4]）或為空時，改生成編號步驟拆解，UI 不再重複顯示短解。
+ * 2. conceptId 保證存在且與 chapterId 同章：跨章原始連結依對照表／預設表
+ *    remap，原始連結依先後存入 prerequisiteConceptId（較早）或
+ *    relatedConceptId（較晚延伸）；缺漏／不存在的 conceptId 以章節預設降級，
+ *    不保留錯誤連結。
+ * 3. conceptGroupId 保留原始內容觀念，供抽題概念群組互斥。
+ */
+function normalizeQuestion(question: PhysicsQuestion): PhysicsQuestion {
+  const detailedIsDuplicate =
+    !question.detailedSteps.trim() ||
+    normalizeExplanationText(question.detailedSteps) ===
+      normalizeExplanationText(question.shortExplanation);
+
+  const originalConcept = question.conceptId
+    ? CONCEPT_LESSON_BY_ID.get(question.conceptId)
+    : undefined;
+
+  let conceptId = question.conceptId;
+  let prerequisiteConceptId: string | undefined;
+  let relatedConceptId: string | undefined;
+  let conceptGroupId: string | undefined;
+
+  if (originalConcept && originalConcept.chapterId === question.chapterId) {
+    conceptGroupId = originalConcept.id;
+  } else if (originalConcept) {
+    conceptId =
+      CROSS_CHAPTER_CONCEPT_REMAP[`${question.chapterId}|${originalConcept.id}`] ??
+      CHAPTER_DEFAULT_CONCEPT_ID[question.chapterId] ??
+      CONCEPT_LESSONS.find((c) => c.chapterId === question.chapterId)?.id;
+    const isPrerequisite =
+      GRADE_ORDER[originalConcept.grade] < GRADE_ORDER[question.grade] ||
+      (originalConcept.grade === question.grade &&
+        chapterOrdinal(originalConcept.chapterId) <
+          chapterOrdinal(question.chapterId));
+    if (isPrerequisite) {
+      prerequisiteConceptId = originalConcept.id;
+    } else {
+      relatedConceptId = originalConcept.id;
+    }
+    conceptGroupId = originalConcept.id;
+  } else {
+    // conceptId 缺漏或指向不存在的課堂（含 builder fallback 寫錯且未對照者）：
+    // 降級為本章預設觀念，不把無效連結留作先備／延伸。
+    conceptId =
+      CHAPTER_DEFAULT_CONCEPT_ID[question.chapterId] ??
+      CONCEPT_LESSONS.find((c) => c.chapterId === question.chapterId)?.id;
+    conceptGroupId = conceptId;
+  }
+
+  return {
+    ...question,
+    detailedSteps: detailedIsDuplicate
+      ? buildGeneratedDetailedSteps(question)
+      : question.detailedSteps,
+    detailedStepsGenerated: detailedIsDuplicate,
+    conceptId,
+    prerequisiteConceptId,
+    relatedConceptId,
+    conceptGroupId,
+  };
+}
+
+/**
  * 答案位置均衡（deterministic）：依「章節＋題型」分組（仿學測依年度），
  * 以題目 id 的 FNV hash 固定排序，輪流指定正確答案位置 A/B/C/D，
  * 只將正確選項與目標位置選項交換，不改題意與其他選項相對順序。
@@ -998,7 +1153,8 @@ function balanceAnswerPositions(questions: PhysicsQuestion[]): PhysicsQuestion[]
  * - 高二選修物理 I & II (Ch1 ~ Ch7)：210 題（含 70 題純觀念題）
  * - 高三選修物理 III ~ V (Ch1 ~ Ch5)：150 題（含 50 題純觀念題）
  */
-export const QUESTION_BANK: PhysicsQuestion[] = balanceAnswerPositions([
+export const QUESTION_BANK: PhysicsQuestion[] = balanceAnswerPositions(
+  [
   ...QUESTIONS_GRADE_11_PART1,
   ...QUESTIONS_GRADE_11_PART2,
   ...QUESTIONS_GRADE_10,
@@ -1010,7 +1166,8 @@ export const QUESTION_BANK: PhysicsQuestion[] = balanceAnswerPositions([
   ...CONCEPT_QUESTIONS_GRADE_12,
   // 60 題依近 6 年（110~115）學測趨勢自編仿題（非歷屆真題）
   ...GSAT_PAST6YEARS_QUESTIONS,
-]);
+  ].map(normalizeQuestion)
+);
 
 export const GSAT_YEARS = [115, 114, 113, 112, 111, 110] as const;
 export type GsatFilterMode = 'all' | 'chapter' | 115 | 114 | 113 | 112 | 111 | 110;

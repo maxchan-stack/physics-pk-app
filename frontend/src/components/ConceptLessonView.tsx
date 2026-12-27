@@ -21,6 +21,7 @@ import {
   PhysicsQuestion,
 } from '../types/physics-types';
 import { BlackboardDiagram } from './BlackboardDiagram';
+import { ArrowColorLegend } from './BlackboardTokens';
 import { MathText } from './MathText';
 import { LESSON_SIM_MAP, PhysicsSimCanvas } from './PhysicsSimCanvas';
 
@@ -207,6 +208,8 @@ export function ConceptLessonView({
           diagramType={currentLesson.diagramType}
           caption={currentLesson.boardCaption}
         />
+        {/* §7.1 箭頭配色圖例（v 藍／a・合力紅／mg 紫／T 深藍／軌跡灰虛線） */}
+        <ArrowColorLegend />
 
         {/* 核心觀念段落文字 */}
         <p className="mt-5 mb-5 text-[18px] leading-[1.75] text-[#2E2E2A] tracking-wide">

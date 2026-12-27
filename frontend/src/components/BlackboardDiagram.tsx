@@ -3,6 +3,7 @@ import { DiagramType } from '../types/physics-types';
 import { Grade10DiagramType, renderGrade10BlackboardSvg } from './BlackboardGrade10Svg';
 import { Grade11DiagramType, renderGrade11BlackboardSvg } from './BlackboardGrade11Svg';
 import { Grade12DiagramType, renderGrade12BlackboardSvg } from './BlackboardGrade12Svg';
+import { MathText } from './MathText';
 
 interface BlackboardDiagramProps {
   /** 黑板圖解類型（34 堂課 1 對 1 專屬類型） */
@@ -131,7 +132,7 @@ export function BlackboardDiagram({
     <div className="rounded-lg border-[6px] border-[#69513b] bg-[#3A4A3E] px-4 py-3.5 shadow-inner">
       {renderSvgContent()}
       <p className="mt-2 border-t border-[#556B5A] pt-2.5 text-[15px] leading-relaxed text-[#EAECE4] tracking-wide">
-        {caption}
+        <MathText text={caption} />
       </p>
     </div>
   );

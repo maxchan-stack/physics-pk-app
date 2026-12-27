@@ -1,5 +1,6 @@
 import React from 'react';
 import { DiagramType } from '../types/physics-types';
+import { PHYS, RightAngleMark, SubfigureDivider } from './BlackboardTokens';
 
 export type Grade12DiagramType = Extract<
   DiagramType,
@@ -28,7 +29,7 @@ export function renderGrade12BlackboardSvg(
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           <text x="210" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
-            兩端固定弦駐波（以第二諧音 n = 2 為例，弦長 L = λ）
+            (a) 兩端固定弦駐波（以第二諧音 n = 2 為例，弦長 L = λ）
           </text>
           {/* 左右固定牆 */}
           <rect x="44" y="34" width="8" height="66" fill="#A8B5A4" />
@@ -58,9 +59,10 @@ export function renderGrade12BlackboardSvg(
             v = √(F / μ)
           </text>
 
-          {/* 底部開管與閉管比對 */}
+          <SubfigureDivider x1={20} y1={122} x2={400} y2={122} />
+          {/* 底部 (b) 開管與閉管比對 */}
           <text x="210" y="135" fill="#5e9eff" fontSize="11.5" fontWeight="600" textAnchor="middle">
-            弦與開管（兩端同為 N 或 A）：λ_n = 2L / n （諧音 1 : 2 : 3）
+            (b) 弦與開管（兩端同為 N 或 A）：λ_n = 2L / n （諧音 1 : 2 : 3）
           </text>
           <text x="210" y="153" fill="#f7cf46" fontSize="11.5" fontWeight="600" textAnchor="middle">
             閉管（一端 N 一端 A）：λ_m = 4L / m （僅奇數諧音 1 : 3 : 5）
@@ -81,9 +83,9 @@ export function renderGrade12BlackboardSvg(
 
           {/* 波源 S 與向右移動速度 v_S */}
           <circle cx="227" cy="76" r="6" fill="#ff8585" />
-          <line x1="227" y1="76" x2="267" y2="76" stroke="#5e9eff" strokeWidth="2.6" />
-          <polygon points="273,76 263,71 263,81" fill="#5e9eff" />
-          <text x="253" y="66" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="middle">S (v_S)</text>
+          <line x1="227" y1="76" x2="267" y2="76" stroke={PHYS.vOnDark} strokeWidth="2.6" />
+          <polygon points="273,76 263,71 263,81" fill={PHYS.vOnDark} />
+          <text x="253" y="66" fill={PHYS.vOnDark} fontSize="11" fontWeight="700" textAnchor="middle">S (v_S)</text>
 
           {/* 左側觀察者（遠離波源） */}
           <circle cx="48" cy="76" r="9" fill="#4A5D4E" stroke="#5e9eff" strokeWidth="1.8" />
@@ -108,7 +110,7 @@ export function renderGrade12BlackboardSvg(
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 左半：全反射與光纖 */}
           <text x="98" y="18" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            折射與全反射 (n₁ &gt; n₂)
+            (a) 折射與全反射 (n₁ &gt; n₂)
           </text>
           <rect x="20" y="76" width="160" height="54" fill="#5e9eff" fillOpacity="0.16" />
           <line x1="20" y1="76" x2="180" y2="76" stroke="#A8B5A4" strokeWidth="1.8" />
@@ -132,7 +134,7 @@ export function renderGrade12BlackboardSvg(
 
           {/* 右半：凸透鏡成像 */}
           <text x="306" y="18" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            薄凸透鏡實像作圖
+            (b) 薄凸透鏡實像作圖
           </text>
           {/*
             座標實算（單位 px）：鏡心 (298,80)、f = 30 → F(268,80)、F'(328,80)。
@@ -175,7 +177,7 @@ export function renderGrade12BlackboardSvg(
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 左半：楊氏雙狹縫干涉 */}
           <text x="104" y="18" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            楊氏雙狹縫（等距亮紋）
+            (a) 楊氏雙狹縫（等距亮紋）
           </text>
           {/* 雙狹縫隔板 */}
           <line x1="48" y1="32" x2="48" y2="54" stroke="#A8B5A4" strokeWidth="4" />
@@ -205,23 +207,25 @@ export function renderGrade12BlackboardSvg(
 
           {/* 右半：單狹縫繞射強度圖 */}
           <text x="315" y="18" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            單狹縫（中央亮帶 2 倍寬！）
+            (b) 單狹縫（中央亮帶 2 倍寬！）
           </text>
           <line x1="224" y1="116" x2="404" y2="116" stroke="#A8B5A4" strokeWidth="1.5" />
-          {/* 中央高寬主峰 + 兩側較窄次峰 */}
+          <RightAngleMark x={224} y={116} ux={1} uy={0} vx={0} vy={-1} />
+          {/* 中央主峰寬 80（274→354）、兩側次峰各寬 40，寬比恰 2:1；
+              次峰高約 2.3px ≈ 中央高 51px 的 4.5%（理論約 4.7%，近乎貼軸） */}
           <path
-            d="M 230 116 Q 248 92 266 116 Q 314 14 362 116 Q 380 92 398 116"
+            d="M 234 116 Q 254 111.5 274 116 Q 314 14 354 116 Q 374 111.5 394 116"
             fill="#5e9eff"
             fillOpacity="0.22"
             stroke="#f7cf46"
             strokeWidth="2.4"
           />
-          <line x1="266" y1="120" x2="362" y2="120" stroke="#ff8585" strokeWidth="2" />
+          <line x1="274" y1="120" x2="354" y2="120" stroke={PHYS.aOnDark} strokeWidth="2" />
           <text x="314" y="106" fill="#ff9494" fontSize="10.5" fontWeight="700" textAnchor="middle">
             中央寬 2 Lλ / a
           </text>
           <text x="315" y="138" fill="#f7cf46" fontSize="11" fontWeight="600" textAnchor="middle">
-            兩側第一亮帶僅 1 Lλ / a
+            兩側第一亮帶寬 1 Lλ / a、強度僅約中央 4.7%
           </text>
           <text x="315" y="154" fill="#A8B5A4" fontSize="10" textAnchor="middle">
             a sinθ = mλ (m≥1) → 暗紋
@@ -234,7 +238,7 @@ export function renderGrade12BlackboardSvg(
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 左半：球殼屏蔽 E=0, V!=0 */}
           <text x="102" y="18" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            帶電金屬球殼（靜電屏蔽）
+            (a) 帶電金屬球殼（靜電屏蔽）
           </text>
           <circle cx="102" cy="78" r="34" fill="#4A5D4E" stroke="#f7cf46" strokeWidth="2.8" />
           <circle cx="102" cy="78" r="50" fill="none" stroke="#5e9eff" strokeWidth="1.2" strokeDasharray="4 3" />
@@ -264,7 +268,7 @@ export function renderGrade12BlackboardSvg(
 
           {/* 右半：平行板電容器 */}
           <text x="315" y="18" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            平行板電容器 C = ε₀ A / d
+            (b) 平行板電容器 C = ε₀ A / d
           </text>
           <rect x="246" y="42" width="138" height="8" rx="2" fill="#ff8585" />
           <text x="394" y="49" fill="#ff9494" fontSize="11" fontWeight="700">+Q</text>
@@ -278,6 +282,8 @@ export function renderGrade12BlackboardSvg(
             </g>
           ))}
           <text x="234" y="79" fill="#A8B5A4" fontSize="11" textAnchor="middle">d</text>
+          {/* 極板 ⊥ 電場 E 直角記號 */}
+          <RightAngleMark x={268} y={50} ux={1} uy={0} vx={0} vy={1} size={8} />
           <text x="315" y="130" fill="#ffffff" fontSize="11" fontWeight="600" textAnchor="middle">
             接電池 V 定值 ｜ 斷電池 Q 定值(E固定)
           </text>
@@ -292,7 +298,7 @@ export function renderGrade12BlackboardSvg(
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 左半：真實電池 + 最大輸出功率 R=r */}
           <text x="102" y="18" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            電池內阻 r & 最大輸出功率
+            (a) 電池內阻 r & 最大輸出功率
           </text>
           <rect x="34" y="34" width="136" height="68" rx="4" fill="none" stroke="#A8B5A4" strokeWidth="1.8" />
           {/* 左側電池 */}
@@ -317,7 +323,7 @@ export function renderGrade12BlackboardSvg(
 
           {/* 右半：惠司同電橋 */}
           <text x="315" y="18" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            惠司同電橋（I_G = 0 平衡）
+            (b) 惠司同電橋（I_G = 0 平衡）
           </text>
           {/* 菱形邊 */}
           <polygon points="315,32 252,72 315,112 378,72" fill="none" stroke="#A8B5A4" strokeWidth="2" />
@@ -355,22 +361,23 @@ export function renderGrade12BlackboardSvg(
           <text x="106" y="148" fill="#A8B5A4" fontSize="10.8" textAnchor="middle">均勻磁場 B (垂直入紙面)</text>
 
           {/* 圓周軌跡 */}
-          <circle cx="110" cy="80" r="44" fill="none" stroke="#9aa0a6" strokeWidth="2" strokeDasharray="5 4" />
+          <circle cx="110" cy="80" r="44" fill="none" stroke={PHYS.trajectory} strokeWidth="2" strokeDasharray={PHYS.trajectoryDash} />
           <circle cx="154" cy="80" r="6" fill="#f7cf46" />
           <text x="164" y="84" fill="#f7cf46" fontSize="11" fontWeight="700">+q</text>
           {/* 向上速度 v 與向心磁力 F_B */}
-          <line x1="154" y1="80" x2="154" y2="42" stroke="#5e9eff" strokeWidth="2.4" />
-          <polygon points="154,35 149,44 159,44" fill="#5e9eff" />
-          <text x="162" y="45" fill="#5e9eff" fontSize="11" fontWeight="700">v</text>
+          <line x1="154" y1="80" x2="154" y2="42" stroke={PHYS.vOnDark} strokeWidth="2.4" />
+          <polygon points="154,35 149,44 159,44" fill={PHYS.vOnDark} />
+          <text x="162" y="45" fill={PHYS.vOnDark} fontSize="11" fontWeight="700">v</text>
           {/* v⊥F_B 直角記號（粒子處） */}
           <polyline points="154,70 144,70 144,80" fill="none" stroke="#A8B5A4" strokeWidth="1.1" />
 
-          <line x1="154" y1="80" x2="120" y2="80" stroke="#ff8585" strokeWidth="2.6" />
-          <polygon points="113,80 122,75 122,85" fill="#ff8585" />
+          <line x1="154" y1="80" x2="120" y2="80" stroke={PHYS.aOnDark} strokeWidth="2.6" />
+          <polygon points="113,80 122,75 122,85" fill={PHYS.aOnDark} />
           <text x="132" y="70" fill="#ff9494" fontSize="10.5" fontWeight="700" textAnchor="middle">F=qvB</text>
 
           {/* 右側公式區 */}
-          <rect x="206" y="30" width="202" height="120" rx="8" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.4" />
+          <SubfigureDivider x1={198} y1={24} x2={198} y2={152} />
+          <text x="402" y="42" fill="#A8B5A4" fontSize="10.5" fontWeight="700" textAnchor="end">(b)</text>
           <text x="307" y="50" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="middle">
             勞侖茲力 ⊥ v（磁力永遠不作功！）
           </text>
@@ -410,17 +417,20 @@ export function renderGrade12BlackboardSvg(
           {/* 右側滑桿 L */}
           <line x1="158" y1="36" x2="158" y2="126" stroke="#f7cf46" strokeWidth="5" />
           <text x="148" y="84" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="end">L</text>
+          {/* 滑桿 ⊥ 導軌直角記號 */}
+          <RightAngleMark x={158} y={42} ux={-1} uy={0} vx={0} vy={1} size={8} />
           {/* 速度 v 與向左磁阻力 F_B */}
-          <line x1="162" y1="81" x2="202" y2="81" stroke="#5e9eff" strokeWidth="2.6" />
-          <polygon points="208,81 198,76 198,86" fill="#5e9eff" />
-          <text x="190" y="72" fill="#5e9eff" fontSize="11" fontWeight="700">v →</text>
+          <line x1="162" y1="81" x2="202" y2="81" stroke={PHYS.vOnDark} strokeWidth="2.6" />
+          <polygon points="208,81 198,76 198,86" fill={PHYS.vOnDark} />
+          <text x="190" y="72" fill={PHYS.vOnDark} fontSize="11" fontWeight="700">v →</text>
 
-          <line x1="154" y1="62" x2="120" y2="62" stroke="#ff8585" strokeWidth="2.4" />
-          <polygon points="113,62 123,57 123,67" fill="#ff8585" />
+          <line x1="154" y1="62" x2="120" y2="62" stroke={PHYS.aOnDark} strokeWidth="2.4" />
+          <polygon points="113,62 123,57 123,67" fill={PHYS.aOnDark} />
           <text x="134" y="54" fill="#ff9494" fontSize="10.5" fontWeight="700" textAnchor="middle">F_B</text>
 
           {/* 右側公式區 */}
-          <rect x="218" y="32" width="190" height="114" rx="8" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.4" />
+          <SubfigureDivider x1={212} y1={24} x2={212} y2={150} />
+          <text x="402" y="44" fill="#A8B5A4" fontSize="10.5" fontWeight="700" textAnchor="end">(b)</text>
           <text x="313" y="54" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
             ε = -N (ΔΦ / Δt)
           </text>
@@ -443,7 +453,7 @@ export function renderGrade12BlackboardSvg(
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           <text x="115" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
-            波耳氫原子能階 E_n = -13.6 / n² (eV)
+            (a) 波耳氫原子能階 E_n = -13.6 / n² (eV)
           </text>
           {/* 5 條橫向能階線 */}
           {[
@@ -479,10 +489,11 @@ export function renderGrade12BlackboardSvg(
           <line x1="224" y1="52" x2="224" y2="63" stroke="#ff8585" strokeWidth="2.4" />
           <polygon points="224,69 220,61 228,61" fill="#ff8585" />
           <text x="228" y="84" fill="#ff9494" fontSize="10" fontWeight="700" textAnchor="middle">帕申(IR)</text>
+          <text x="150" y="160" fill="#A8B5A4" fontSize="9.5" textAnchor="middle">能階間距為示意，未按 E 比例（實際 n 越大越擠向 0）</text>
 
           {/* 右側比例整理 */}
-          <rect x="300" y="28" width="110" height="122" rx="6" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.2" />
-          <text x="355" y="48" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">波耳量子化</text>
+          <SubfigureDivider x1={292} y1={24} x2={292} y2={152} />
+          <text x="355" y="48" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">(b) 波耳量子化</text>
           <text x="308" y="68" fill="#ffffff" fontSize="10.5">2πr_n = nλ</text>
           <text x="308" y="87" fill="#5e9eff" fontSize="10.5">r_n ∝ n² (0.53Å)</text>
           <text x="308" y="106" fill="#6ee7b7" fontSize="10.5">v_n ∝ 1 / n</text>
@@ -496,9 +507,10 @@ export function renderGrade12BlackboardSvg(
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 左半：每核子平均結合能曲線 */}
           <text x="104" y="18" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            平均每核子結合能曲線
+            (a) 平均每核子結合能曲線
           </text>
           <line x1="24" y1="118" x2="196" y2="118" stroke="#A8B5A4" strokeWidth="1.5" />
+          <RightAngleMark x={24} y={118} ux={1} uy={0} vx={0} vy={-1} />
           <line x1="24" y1="30" x2="24" y2="118" stroke="#A8B5A4" strokeWidth="1.5" />
           <path d="M 28 112 Q 52 38 78 40 Q 130 46 190 58" fill="none" stroke="#f7cf46" strokeWidth="2.4" />
           <circle cx="75" cy="40" r="4.5" fill="#6ee7b7" />
@@ -513,9 +525,10 @@ export function renderGrade12BlackboardSvg(
 
           {/* 右半：放射性半衰期衰減曲線 */}
           <text x="316" y="18" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            半衰期 N = N₀ (½)^(t/T)
+            (b) 半衰期 N = N₀ (½)^(t/T)
           </text>
           <line x1="236" y1="118" x2="404" y2="118" stroke="#A8B5A4" strokeWidth="1.5" />
+          <RightAngleMark x={236} y={118} ux={1} uy={0} vx={0} vy={-1} />
           <line x1="236" y1="30" x2="236" y2="118" stroke="#A8B5A4" strokeWidth="1.5" />
           <path d="M 236 38 Q 272 86 384 112" fill="none" stroke="#5e9eff" strokeWidth="2.5" />
           {/* T, 2T, 3T 節點 */}
