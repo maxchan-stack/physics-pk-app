@@ -28,44 +28,44 @@ export function renderGrade10BlackboardSvg(
           <text x="108" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
             物質尺度與夸克組成
           </text>
-          <circle cx="52" cy="76" r="32" fill="none" stroke="#9eb8ae" strokeWidth="1.5" strokeDasharray="4 3" />
+          <circle cx="52" cy="76" r="32" fill="none" stroke="#A8B5A4" strokeWidth="1.5" strokeDasharray="4 3" />
           <circle cx="52" cy="76" r="7" fill="#f7cf46" />
           <circle cx="75" cy="54" r="3.5" fill="#5e9eff" />
-          <text x="52" y="122" fill="#e6f0ec" fontSize="10.5" textAnchor="middle">
+          <text x="52" y="122" fill="#EAECE4" fontSize="10.5" textAnchor="middle">
             原子 10⁻¹⁰ m
           </text>
-          <text x="52" y="136" fill="#9eb8ae" fontSize="10" textAnchor="middle">
+          <text x="52" y="136" fill="#A8B5A4" fontSize="10" textAnchor="middle">
             核 10⁻¹⁵ m
           </text>
 
           {/* 連接線放大到質子與中子 */}
           <line x1="60" y1="73" x2="105" y2="54" stroke="#f7cf46" strokeWidth="1.4" strokeDasharray="3 2" />
-          <line x1="60" y1="79" x2="105" y2="106" stroke="#9eb8ae" strokeWidth="1.4" strokeDasharray="3 2" />
+          <line x1="60" y1="79" x2="105" y2="106" stroke="#A8B5A4" strokeWidth="1.4" strokeDasharray="3 2" />
 
           {/* 質子 p (uud) */}
-          <rect x="108" y="34" width="96" height="40" rx="8" fill="#2e5443" stroke="#f7cf46" strokeWidth="1.6" />
+          <rect x="108" y="34" width="96" height="40" rx="8" fill="#4A5D4E" stroke="#f7cf46" strokeWidth="1.6" />
           <circle cx="126" cy="50" r="6" fill="#ff8585" />
-          <text x="126" y="53" fill="#233b30" fontSize="9.5" fontWeight="700" textAnchor="middle">u</text>
+          <text x="126" y="53" fill="#3A4A3E" fontSize="9.5" fontWeight="700" textAnchor="middle">u</text>
           <circle cx="141" cy="50" r="6" fill="#ff8585" />
-          <text x="141" y="53" fill="#233b30" fontSize="9.5" fontWeight="700" textAnchor="middle">u</text>
+          <text x="141" y="53" fill="#3A4A3E" fontSize="9.5" fontWeight="700" textAnchor="middle">u</text>
           <circle cx="133" cy="63" r="6" fill="#5e9eff" />
-          <text x="133" y="66" fill="#233b30" fontSize="9.5" fontWeight="700" textAnchor="middle">d</text>
+          <text x="133" y="66" fill="#3A4A3E" fontSize="9.5" fontWeight="700" textAnchor="middle">d</text>
           <text x="176" y="51" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">質子 p</text>
           <text x="176" y="65" fill="#f7cf46" fontSize="10.5" textAnchor="middle">+1e</text>
 
           {/* 中子 n (udd) */}
-          <rect x="108" y="88" width="96" height="40" rx="8" fill="#2e5443" stroke="#5e9eff" strokeWidth="1.6" />
+          <rect x="108" y="88" width="96" height="40" rx="8" fill="#4A5D4E" stroke="#5e9eff" strokeWidth="1.6" />
           <circle cx="126" cy="104" r="6" fill="#ff8585" />
-          <text x="126" y="107" fill="#233b30" fontSize="9.5" fontWeight="700" textAnchor="middle">u</text>
+          <text x="126" y="107" fill="#3A4A3E" fontSize="9.5" fontWeight="700" textAnchor="middle">u</text>
           <circle cx="141" cy="104" r="6" fill="#5e9eff" />
-          <text x="141" y="107" fill="#233b30" fontSize="9.5" fontWeight="700" textAnchor="middle">d</text>
+          <text x="141" y="107" fill="#3A4A3E" fontSize="9.5" fontWeight="700" textAnchor="middle">d</text>
           <circle cx="133" cy="117" r="6" fill="#5e9eff" />
-          <text x="133" y="120" fill="#233b30" fontSize="9.5" fontWeight="700" textAnchor="middle">d</text>
+          <text x="133" y="120" fill="#3A4A3E" fontSize="9.5" fontWeight="700" textAnchor="middle">d</text>
           <text x="176" y="105" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">中子 n</text>
           <text x="176" y="119" fill="#5e9eff" fontSize="10.5" textAnchor="middle">電中性 0</text>
 
           {/* 中央分隔線 */}
-          <line x1="214" y1="16" x2="214" y2="152" stroke="#3b5c4d" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="214" y1="16" x2="214" y2="152" stroke="#556B5A" strokeWidth="1.5" strokeDasharray="4 4" />
 
           {/* 右半：四大基本交互作用強度階梯 */}
           <text x="314" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
@@ -77,15 +77,15 @@ export function renderGrade10BlackboardSvg(
 
           <rect x="226" y="58" width="142" height="18" rx="4" fill="#5e9eff" fillOpacity="0.25" stroke="#5e9eff" strokeWidth="1.4" />
           <text x="233" y="71" fill="#5e9eff" fontSize="11" fontWeight="700">2. 電磁力</text>
-          <text x="396" y="71" fill="#e6f0ec" fontSize="10.5" textAnchor="end">日常摩擦與化學鍵</text>
+          <text x="396" y="71" fill="#EAECE4" fontSize="10.5" textAnchor="end">日常摩擦與化學鍵</text>
 
           <rect x="226" y="84" width="102" height="18" rx="4" fill="#6ee7b7" fillOpacity="0.22" stroke="#6ee7b7" strokeWidth="1.4" />
           <text x="233" y="97" fill="#6ee7b7" fontSize="11" fontWeight="700">3. 弱核力</text>
-          <text x="396" y="97" fill="#e6f0ec" fontSize="10.5" textAnchor="end">β 衰變（改變味）</text>
+          <text x="396" y="97" fill="#EAECE4" fontSize="10.5" textAnchor="end">β 衰變（改變味）</text>
 
           <rect x="226" y="110" width="68" height="18" rx="4" fill="#ff8585" fillOpacity="0.22" stroke="#ff8585" strokeWidth="1.4" />
           <text x="233" y="123" fill="#ff9494" fontSize="11" fontWeight="700">4. 重力</text>
-          <text x="396" y="123" fill="#e6f0ec" fontSize="10.5" textAnchor="end">僅吸引・天體主導</text>
+          <text x="396" y="123" fill="#EAECE4" fontSize="10.5" textAnchor="end">僅吸引・天體主導</text>
 
           <text x="210" y="152" fill="#d1fae5" fontSize="11" textAnchor="middle">
             u = +2/3 e，d = -1/3 e；重力與電磁力為無窮遠長程力
@@ -100,11 +100,11 @@ export function renderGrade10BlackboardSvg(
           <text x="102" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
             牛頓第一定律（慣性）
           </text>
-          <line x1="20" y1="112" x2="188" y2="112" stroke="#9eb8ae" strokeWidth="2" />
+          <line x1="20" y1="112" x2="188" y2="112" stroke="#A8B5A4" strokeWidth="2" />
           {/* 公車輪廓與乘客前傾 */}
-          <rect x="44" y="64" width="116" height="40" rx="6" fill="#2e5443" stroke="#9eb8ae" strokeWidth="1.8" />
-          <circle cx="68" cy="108" r="6" fill="#e6f0ec" />
-          <circle cx="136" cy="108" r="6" fill="#e6f0ec" />
+          <rect x="44" y="64" width="116" height="40" rx="6" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.8" />
+          <circle cx="68" cy="108" r="6" fill="#EAECE4" />
+          <circle cx="136" cy="108" r="6" fill="#EAECE4" />
           {/* 急煞車：車向左減速（實為車向右行駛，加速度向左 a） */}
           <line x1="164" y1="84" x2="195" y2="84" stroke="#5e9eff" strokeWidth="2.5" />
           <polygon points="201,84 191,79 191,89" fill="#5e9eff" />
@@ -115,24 +115,24 @@ export function renderGrade10BlackboardSvg(
           {/* 車內乘客向前（右）傾 */}
           <line x1="102" y1="102" x2="115" y2="78" stroke="#f7cf46" strokeWidth="3" />
           <circle cx="118" cy="73" r="5" fill="#f7cf46" />
-          <text x="104" y="132" fill="#e6f0ec" fontSize="11" textAnchor="middle">
+          <text x="104" y="132" fill="#EAECE4" fontSize="11" textAnchor="middle">
             急煞時人維持原向右速度 → 前傾
           </text>
-          <text x="104" y="148" fill="#9eb8ae" fontSize="10.5" textAnchor="middle">
+          <text x="104" y="148" fill="#A8B5A4" fontSize="10.5" textAnchor="middle">
             ΣF = 0 ⇔ 靜者恆靜、動者恆等速
           </text>
 
           {/* 中央分隔線 */}
-          <line x1="210" y1="16" x2="210" y2="152" stroke="#3b5c4d" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="210" y1="16" x2="210" y2="152" stroke="#556B5A" strokeWidth="1.5" strokeDasharray="4 4" />
 
           {/* 右半：反作用力 vs 二力平衡 */}
           <text x="315" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
             反作用力 vs 二力平衡
           </text>
           {/* 桌面與課本 */}
-          <rect x="242" y="92" width="146" height="14" rx="2" fill="#36634f" stroke="#9eb8ae" strokeWidth="1.5" />
-          <text x="364" y="103" fill="#e6f0ec" fontSize="10" textAnchor="middle">桌面</text>
-          <rect x="280" y="64" width="66" height="26" rx="3" fill="#2e5443" stroke="#f7cf46" strokeWidth="1.8" />
+          <rect x="242" y="92" width="146" height="14" rx="2" fill="#5B7263" stroke="#A8B5A4" strokeWidth="1.5" />
+          <text x="364" y="103" fill="#EAECE4" fontSize="10" textAnchor="middle">桌面</text>
+          <rect x="280" y="64" width="66" height="26" rx="3" fill="#4A5D4E" stroke="#f7cf46" strokeWidth="1.8" />
           <text x="313" y="81" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">課本</text>
 
           {/* 書所受重力與桌支撐力（平衡：同作用在書上） */}
@@ -163,11 +163,11 @@ export function renderGrade10BlackboardSvg(
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 橢圓軌道與長軸虛線 */}
-          <ellipse cx="165" cy="80" rx="130" ry="56" fill="none" stroke="#9eb8ae" strokeWidth="2" />
-          <line x1="30" y1="80" x2="300" y2="80" stroke="#9eb8ae" strokeWidth="1.2" strokeDasharray="4 4" />
+          <ellipse cx="165" cy="80" rx="130" ry="56" fill="none" stroke="#A8B5A4" strokeWidth="2" />
+          <line x1="30" y1="80" x2="300" y2="80" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="4 4" />
           {/* 焦點太陽 */}
           <circle cx="80" cy="80" r="13" fill="#f7cf46" />
-          <text x="80" y="84" fill="#233b30" fontSize="11" fontWeight="700" textAnchor="middle">太陽</text>
+          <text x="80" y="84" fill="#3A4A3E" fontSize="11" fontWeight="700" textAnchor="middle">太陽</text>
 
           {/* 近日點扇形 A1 (較寬弧) */}
           <path d="M 80 80 L 42 56 A 130 56 0 0 0 42 104 Z" fill="#f7cf46" fillOpacity="0.28" stroke="#f7cf46" strokeWidth="1.4" />
@@ -182,11 +182,11 @@ export function renderGrade10BlackboardSvg(
           <text x="242" y="106" fill="#5e9eff" fontSize="10.5" textAnchor="middle">r₂ 大・v₂ 慢</text>
 
           {/* 右側定律整理 */}
-          <rect x="306" y="22" width="104" height="114" rx="6" fill="#2e5443" stroke="#9eb8ae" strokeWidth="1.2" />
+          <rect x="306" y="22" width="104" height="114" rx="6" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.2" />
           <text x="358" y="41" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">克卜勒三律</text>
           <text x="313" y="61" fill="#ffffff" fontSize="10.5">① 橢圓・焦點</text>
           <text x="313" y="81" fill="#f7cf46" fontSize="10.5">② 等面積 A₁=A₂</text>
-          <text x="318" y="97" fill="#e6f0ec" fontSize="10.5">⇒ r₁v₁ = r₂v₂</text>
+          <text x="318" y="97" fill="#EAECE4" fontSize="10.5">⇒ r₁v₁ = r₂v₂</text>
           <text x="313" y="118" fill="#5e9eff" fontSize="10.5">③ a³ / T² = 常數</text>
           <text x="210" y="154" fill="#d1fae5" fontSize="11" textAnchor="middle">
             半長軸 a = (r₁ + r₂) / 2；僅限「繞同一中心天體」天體共用比值！
@@ -202,8 +202,8 @@ export function renderGrade10BlackboardSvg(
             安培右手定則（導線正下方磁針）
           </text>
           {/* 方位標示 */}
-          <text x="42" y="96" fill="#9eb8ae" fontSize="11" fontWeight="700">南 (S)</text>
-          <text x="196" y="42" fill="#9eb8ae" fontSize="11" fontWeight="700">北 (N)</text>
+          <text x="42" y="96" fill="#A8B5A4" fontSize="11" fontWeight="700">南 (S)</text>
+          <text x="196" y="42" fill="#A8B5A4" fontSize="11" fontWeight="700">北 (N)</text>
 
           {/* 環繞磁力線橢圓 */}
           <ellipse cx="122" cy="68" rx="16" ry="30" fill="none" stroke="#5e9eff" strokeWidth="1.8" strokeDasharray="4 3" />
@@ -216,17 +216,17 @@ export function renderGrade10BlackboardSvg(
           <text x="112" y="60" fill="#f7cf46" fontSize="12" fontWeight="700">電流 I</text>
 
           {/* 正下方水平羅盤 */}
-          <ellipse cx="122" cy="126" rx="34" ry="16" fill="#2e5443" stroke="#9eb8ae" strokeWidth="1.6" />
+          <ellipse cx="122" cy="126" rx="34" ry="16" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.6" />
           {/* 偏轉向西（左上）之磁針 */}
           <line x1="142" y1="130" x2="102" y2="122" stroke="#ffffff" strokeWidth="2.2" />
           <polygon points="94,120 107,117 105,127" fill="#ff8585" />
           <text x="72" y="124" fill="#ff9494" fontSize="11" fontWeight="700" textAnchor="end">N 向西</text>
-          <text x="122" y="155" fill="#e6f0ec" fontSize="10.5" textAnchor="middle">
+          <text x="122" y="155" fill="#EAECE4" fontSize="10.5" textAnchor="middle">
             大拇指朝電流 N → 下方四指指西
           </text>
 
           {/* 中央分隔線 */}
-          <line x1="236" y1="16" x2="236" y2="152" stroke="#3b5c4d" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="236" y1="16" x2="236" y2="152" stroke="#556B5A" strokeWidth="1.5" strokeDasharray="4 4" />
 
           {/* 右半：庫侖靜電力 */}
           <text x="328" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
@@ -241,7 +241,7 @@ export function renderGrade10BlackboardSvg(
           <polygon points="321,68 311,63 311,73" fill="#f7cf46" />
           <line x1="366" y1="68" x2="342" y2="68" stroke="#f7cf46" strokeWidth="2.5" />
           <polygon points="335,68 345,63 345,73" fill="#f7cf46" />
-          <text x="328" y="96" fill="#9eb8ae" fontSize="11" textAnchor="middle">← 距離 r →</text>
+          <text x="328" y="96" fill="#A8B5A4" fontSize="11" textAnchor="middle">← 距離 r →</text>
           <text x="328" y="122" fill="#ffffff" fontSize="12.5" fontWeight="700" textAnchor="middle">
             F = k |q₁ q₂| / r²
           </text>
@@ -265,9 +265,9 @@ export function renderGrade10BlackboardSvg(
           <polygon points="116,46 105,41 105,51" fill="#f7cf46" />
           <ellipse cx="136" cy="46" rx="12" ry="22" fill="none" stroke="#5e9eff" strokeWidth="2.8" />
           <text x="156" y="42" fill="#5e9eff" fontSize="10.5" fontWeight="700">來拒去留</text>
-          <text x="156" y="57" fill="#e6f0ec" fontSize="10">感應 N 抗拒</text>
+          <text x="156" y="57" fill="#EAECE4" fontSize="10">感應 N 抗拒</text>
 
-          <rect x="20" y="72" width="174" height="26" rx="4" fill="#2e5443" stroke="#9eb8ae" strokeWidth="1.2" />
+          <rect x="20" y="72" width="174" height="26" rx="4" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.2" />
           <text x="107" y="89" fill="#f7cf46" fontSize="11" fontWeight="600" textAnchor="middle">
             變壓器 V₁/V₂ = N₁/N₂ (僅交流電)
           </text>
@@ -276,8 +276,8 @@ export function renderGrade10BlackboardSvg(
           <text x="315" y="17" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
             電磁波（E ⊥ B ⊥ 波速 c）
           </text>
-          <line x1="224" y1="62" x2="404" y2="62" stroke="#9eb8ae" strokeWidth="1.5" />
-          <polygon points="410,62 400,58 400,66" fill="#9eb8ae" />
+          <line x1="224" y1="62" x2="404" y2="62" stroke="#A8B5A4" strokeWidth="1.5" />
+          <polygon points="410,62 400,58 400,66" fill="#A8B5A4" />
           <path d="M 230 62 Q 260 22 290 62 T 350 62 T 400 62" fill="none" stroke="#f7cf46" strokeWidth="2.2" />
           <path d="M 230 62 Q 260 88 290 62 T 350 62 T 400 62" fill="none" stroke="#5e9eff" strokeWidth="1.8" strokeDasharray="3 2" />
           <text x="260" y="34" fill="#f7cf46" fontSize="10.5" fontWeight="700" textAnchor="middle">E (縱振)</text>
@@ -285,7 +285,7 @@ export function renderGrade10BlackboardSvg(
           <text x="394" y="52" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="end">c</text>
 
           {/* 下半全寬：電磁波譜 */}
-          <rect x="16" y="108" width="388" height="24" rx="5" fill="#2e5443" stroke="#9eb8ae" strokeWidth="1.4" />
+          <rect x="16" y="108" width="388" height="24" rx="5" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.4" />
           <text x="44" y="124" fill="#ff9494" fontSize="11" fontWeight="700" textAnchor="middle">γ 射線</text>
           <text x="92" y="124" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">X 光</text>
           <text x="136" y="124" fill="#d8b4fe" fontSize="11" fontWeight="700" textAnchor="middle">UV</text>
@@ -304,7 +304,7 @@ export function renderGrade10BlackboardSvg(
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           {/* 左半：光子擊出光電子裝置 */}
-          <rect x="20" y="114" width="212" height="22" rx="3" fill="#496b5c" stroke="#9eb8ae" strokeWidth="1.8" />
+          <rect x="20" y="114" width="212" height="22" rx="3" fill="#496b5c" stroke="#A8B5A4" strokeWidth="1.8" />
           <text x="126" y="129" fill="#e2e8f0" fontSize="11.5" textAnchor="middle">
             金屬板（功函數 W = hf₀）
           </text>
@@ -324,10 +324,10 @@ export function renderGrade10BlackboardSvg(
           </text>
 
           {/* 右半：K_max - f 斜線圖（斜率=h） */}
-          <line x1="256" y1="122" x2="402" y2="122" stroke="#9eb8ae" strokeWidth="1.6" />
-          <line x1="256" y1="26" x2="256" y2="132" stroke="#9eb8ae" strokeWidth="1.6" />
-          <text x="396" y="137" fill="#9eb8ae" fontSize="11" textAnchor="end">f (頻率)</text>
-          <text x="262" y="28" fill="#9eb8ae" fontSize="11">K_max</text>
+          <line x1="256" y1="122" x2="402" y2="122" stroke="#A8B5A4" strokeWidth="1.6" />
+          <line x1="256" y1="26" x2="256" y2="132" stroke="#A8B5A4" strokeWidth="1.6" />
+          <text x="396" y="137" fill="#A8B5A4" fontSize="11" textAnchor="end">f (頻率)</text>
+          <text x="262" y="28" fill="#A8B5A4" fontSize="11">K_max</text>
           <line x1="296" y1="122" x2="380" y2="40" stroke="#f7cf46" strokeWidth="2.6" />
           <line x1="264" y1="152" x2="296" y2="122" stroke="#f7cf46" strokeWidth="1.6" strokeDasharray="3 3" />
           <line x1="330" y1="122" x2="398" y2="54" stroke="#5e9eff" strokeWidth="2.2" />
@@ -351,14 +351,14 @@ export function renderGrade10BlackboardSvg(
           <text x="104" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
             位能 ↔ 動能互換（力學能守恆）
           </text>
-          <line x1="56" y1="30" x2="152" y2="30" stroke="#9eb8ae" strokeWidth="2" />
+          <line x1="56" y1="30" x2="152" y2="30" stroke="#A8B5A4" strokeWidth="2" />
           {/* 擺弧軌跡 */}
-          <path d="M 52 92 Q 104 128 156 92" fill="none" stroke="#9eb8ae" strokeWidth="1.4" strokeDasharray="4 3" />
+          <path d="M 52 92 Q 104 128 156 92" fill="none" stroke="#A8B5A4" strokeWidth="1.4" strokeDasharray="4 3" />
           {/* 最高點擺球 */}
           <line x1="104" y1="30" x2="52" y2="92" stroke="#f7cf46" strokeWidth="1.8" strokeDasharray="4 3" />
           <circle cx="52" cy="92" r="7" fill="#f7cf46" />
           <text x="38" y="78" fill="#f7cf46" fontSize="10.5" fontWeight="700" textAnchor="middle">最高點</text>
-          <text x="38" y="114" fill="#e6f0ec" fontSize="10" textAnchor="middle">U = mgh</text>
+          <text x="38" y="114" fill="#EAECE4" fontSize="10" textAnchor="middle">U = mgh</text>
           {/* 最低點擺球 + 張力 T 與速度 v */}
           <line x1="104" y1="30" x2="104" y2="110" stroke="#5e9eff" strokeWidth="2.2" />
           <circle cx="104" cy="110" r="8" fill="#5e9eff" />
@@ -373,28 +373,28 @@ export function renderGrade10BlackboardSvg(
           </text>
 
           {/* 中央分隔線 */}
-          <line x1="212" y1="16" x2="212" y2="152" stroke="#3b5c4d" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="212" y1="16" x2="212" y2="152" stroke="#556B5A" strokeWidth="1.5" strokeDasharray="4 4" />
 
           {/* 右半：熱功當量與質能互換 */}
           <text x="316" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
             熱功轉換 & 質能互換
           </text>
-          <rect x="226" y="34" width="180" height="44" rx="6" fill="#2e5443" stroke="#9eb8ae" strokeWidth="1.4" />
+          <rect x="226" y="34" width="180" height="44" rx="6" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.4" />
           <text x="316" y="52" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
             焦耳熱功當量：1 cal ≈ 4.2 J
           </text>
-          <text x="316" y="69" fill="#e6f0ec" fontSize="10.5" textAnchor="middle">
+          <text x="316" y="69" fill="#EAECE4" fontSize="10.5" textAnchor="middle">
             熱機效率 η = W_out / Q_in &lt; 100%
           </text>
 
-          <rect x="226" y="90" width="180" height="48" rx="6" fill="#36634f" stroke="#f7cf46" strokeWidth="1.6" />
+          <rect x="226" y="90" width="180" height="48" rx="6" fill="#5B7263" stroke="#f7cf46" strokeWidth="1.6" />
           <text x="316" y="110" fill="#ffffff" fontSize="12.5" fontWeight="700" textAnchor="middle">
             E = Δm c²
           </text>
           <text x="316" y="128" fill="#d1fae5" fontSize="10.5" textAnchor="middle">
             電廠：重核分裂 ｜ 太陽：輕核融合
           </text>
-          <text x="210" y="155" fill="#9eb8ae" fontSize="10.5" textAnchor="middle">
+          <text x="210" y="155" fill="#A8B5A4" fontSize="10.5" textAnchor="middle">
             宇宙總能守恆，但可用能量轉換必因摩擦生熱而遞減（熵增）
           </text>
         </svg>

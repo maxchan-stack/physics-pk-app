@@ -55,7 +55,7 @@ export function BottomNavBar({
   return (
     <nav
       aria-label="行動端主導覽列"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D5E2E0] shadow-[0_-4px_16px_rgba(36,85,79,0.06)] pb-safe"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DDD8CE] shadow-[0_-4px_16px_rgba(36,85,79,0.06)] pb-safe"
     >
       <div className="max-w-[520px] mx-auto grid grid-cols-4 px-1 py-1.5">
         {navItems.map((item) => {
@@ -68,14 +68,14 @@ export function BottomNavBar({
               onClick={() => onSelectTab(item.id)}
               className={`relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors ${
                 isActive
-                  ? 'text-[#24554F] font-bold bg-[#E3F3F0]'
-                  : 'text-neutral-500 hover:text-[#24554F]'
+                  ? 'text-[#46594B] font-bold bg-[#E8EAE3]'
+                  : 'text-neutral-500 hover:text-[#46594B]'
               }`}
             >
               <div className="relative">
                 {item.icon}
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#266461] text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#5B7263] text-white text-[10px] font-bold flex items-center justify-center">
                     {item.badge}
                   </span>
                 )}

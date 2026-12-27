@@ -51,15 +51,15 @@ export function LeaderboardView({
   return (
     <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
       <header className="mb-3 animate-pop">
-        <div className="text-[11px] font-bold tracking-[0.15em] text-[#C58B59] uppercase mb-0.5">
+        <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           LEADERBOARD
         </div>
-        <h1 className="font-serif text-[26px] font-bold text-[#232323] leading-tight">
+        <h1 className="font-serif text-[26px] font-bold text-[#2E2E2A] leading-tight">
           物理排行榜
         </h1>
       </header>
 
-      <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm">
         <div className="flex gap-1.5 mb-3 overflow-x-auto no-scrollbar">
           {(['all', '高一', '高二', '高三'] as const).map((g) => (
             <button
@@ -68,8 +68,8 @@ export function LeaderboardView({
               onClick={() => setFilterGrade(g)}
               className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${
                 filterGrade === g
-                  ? 'bg-[#24554F] text-white border-[#24554F]'
-                  : 'bg-[#ECF2F2] text-neutral-600 border-[#D5E2E0]'
+                  ? 'bg-[#46594B] text-white border-[#46594B]'
+                  : 'bg-[#EFEDE6] text-neutral-600 border-[#DDD8CE]'
               }`}
             >
               {g === 'all' ? '全部' : `${g}榜`}
@@ -84,7 +84,7 @@ export function LeaderboardView({
               <div
                 key={`${user.rank}-${user.isCurrentUser ? 'me' : user.name}`}
                 className={`py-3 px-2.5 flex items-center justify-between rounded-xl ${
-                  user.isCurrentUser ? 'bg-[#E3F3F0] font-bold' : ''
+                  user.isCurrentUser ? 'bg-[#E8EAE3] font-bold' : ''
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -96,20 +96,20 @@ export function LeaderboardView({
                         ? 'bg-neutral-300 text-neutral-800'
                         : displayRank === 3
                         ? 'bg-amber-700 text-white'
-                        : 'bg-[#ECF2F2] text-neutral-600'
+                        : 'bg-[#EFEDE6] text-neutral-600'
                     }`}
                   >
                     {displayRank}
                   </span>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[15px] text-[#232323] truncate">{user.name}</span>
+                      <span className="text-[15px] text-[#2E2E2A] truncate">{user.name}</span>
                       {user.isCurrentUser && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#24554F] text-white font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#46594B] text-white font-bold">
                           你
                         </span>
                       )}
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#ECF2F2] border border-[#D5E2E0] text-neutral-700 font-medium">
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#EFEDE6] border border-[#DDD8CE] text-neutral-700 font-medium">
                         {user.gradeBadge}
                       </span>
                     </div>
@@ -117,7 +117,7 @@ export function LeaderboardView({
                   </div>
                 </div>
                 <div className="text-right flex-shrink-0 ml-2">
-                  <span className="font-hand text-2xl font-bold text-[#24554F]">{user.score}</span>
+                  <span className="font-hand text-2xl font-bold text-[#46594B]">{user.score}</span>
                   <span className="text-xs text-neutral-500 ml-1">分</span>
                 </div>
               </div>

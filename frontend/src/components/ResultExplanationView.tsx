@@ -56,7 +56,7 @@ export function ResultExplanationView({
       {/* 頂部結算標題 */}
       {isWaitingOpponent ? (
         <div className="text-center mb-4 animate-pop">
-          <h1 className="font-serif text-[38px] font-bold text-[#24554F] leading-tight">
+          <h1 className="font-serif text-[38px] font-bold text-[#46594B] leading-tight">
             已完賽！
           </h1>
           <p className="text-[13px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 inline-block font-medium">
@@ -65,7 +65,7 @@ export function ResultExplanationView({
         </div>
       ) : isPkMode ? (
         <div className="text-center mb-4 animate-pop">
-          <h1 className="font-serif text-[44px] font-bold text-[#232323] leading-tight inline-block highlighter-yellow">
+          <h1 className="font-serif text-[44px] font-bold text-[#2E2E2A] leading-tight inline-block highlighter-yellow">
             {summary.isVictory ? '勝利！' : '惜敗！'}
           </h1>
           <p className="text-[12.5px] text-neutral-500 mt-2 font-medium">
@@ -76,10 +76,10 @@ export function ResultExplanationView({
         </div>
       ) : (
         <div className="text-center mb-5 animate-pop">
-          <div className="text-[11px] font-bold tracking-[0.15em] text-[#C58B59] uppercase mb-0.5">
+          <div className="text-[11px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
             PRACTICE SUMMARY
           </div>
-          <h1 className="font-serif text-[34px] font-bold text-[#232323] tracking-wider">
+          <h1 className="font-serif text-[34px] font-bold text-[#2E2E2A] tracking-wider">
             {summary.mode === 'mistake_drill' ? '錯題特訓結束' : '練習結束'}
           </h1>
         </div>
@@ -88,11 +88,11 @@ export function ResultExplanationView({
       {/* 比分卡片區（統一松柏深綠與暖金銅配色） */}
       {isPkMode ? (
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] bg-white py-4 px-3 text-center shadow-sm">
-            <div className="text-[16px] font-bold text-[#232323] truncate">
+          <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white py-4 px-3 text-center shadow-sm">
+            <div className="text-[16px] font-bold text-[#2E2E2A] truncate">
               {summary.playerNickname}
             </div>
-            <div className="font-hand text-[42px] font-bold text-[#24554F] leading-tight my-1 tabular-nums">
+            <div className="font-hand text-[42px] font-bold text-[#46594B] leading-tight my-1 tabular-nums">
               {summary.playerScore}
             </div>
             <div className="text-[13px] text-neutral-500">
@@ -100,11 +100,11 @@ export function ResultExplanationView({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#C58B59] bg-white py-4 px-3 text-center shadow-sm">
-            <div className="text-[16px] font-bold text-[#232323] truncate">
+          <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#A87C6B] bg-white py-4 px-3 text-center shadow-sm">
+            <div className="text-[16px] font-bold text-[#2E2E2A] truncate">
               {summary.botName}
             </div>
-            <div className="font-hand text-[42px] font-bold text-[#C58B59] leading-tight my-1 tabular-nums">
+            <div className="font-hand text-[42px] font-bold text-[#A87C6B] leading-tight my-1 tabular-nums">
               {summary.botScore}
             </div>
             <div className="text-[13px] text-neutral-500">
@@ -115,11 +115,11 @@ export function ResultExplanationView({
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] bg-white py-5 px-4 text-center shadow-sm mb-4">
-          <div className="text-[17px] font-bold text-[#232323]">
+        <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white py-5 px-4 text-center shadow-sm mb-4">
+          <div className="text-[17px] font-bold text-[#2E2E2A]">
             {summary.playerNickname}
           </div>
-          <div className="font-hand text-[44px] font-bold text-[#24554F] leading-tight my-1 tabular-nums">
+          <div className="font-hand text-[44px] font-bold text-[#46594B] leading-tight my-1 tabular-nums">
             {summary.playerScore}
           </div>
           <div className="text-[14px] text-neutral-500">
@@ -133,7 +133,7 @@ export function ResultExplanationView({
         <button
           type="button"
           onClick={onRetry}
-          className="w-full py-3.5 rounded-xl bg-[#24554F] hover:bg-[#1D4742] text-white font-bold text-[16px] tracking-wide shadow-sm transition-colors"
+          className="w-full py-3.5 rounded-xl bg-[#46594B] hover:bg-[#37473B] text-white font-bold text-[16px] tracking-wide shadow-sm transition-colors"
         >
           {summary.mode === 'room_pk'
             ? '開啟新房間再戰一局'
@@ -146,7 +146,7 @@ export function ResultExplanationView({
           <button
             type="button"
             onClick={onViewLeaderboard}
-            className="w-full py-3 rounded-xl border border-[#D5E2E0] bg-white hover:bg-[#ECF2F2] text-[#232323] font-bold text-[15px] transition-colors"
+            className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-[#2E2E2A] font-bold text-[15px] transition-colors"
           >
             看排行榜
           </button>
@@ -155,23 +155,23 @@ export function ResultExplanationView({
         <button
           type="button"
           onClick={onBackHome}
-          className="w-full py-3 rounded-xl border border-[#D5E2E0] bg-white hover:bg-[#ECF2F2] text-neutral-700 font-bold text-[15px] transition-colors"
+          className="w-full py-3 rounded-xl border border-[#DDD8CE] bg-white hover:bg-[#EFEDE6] text-neutral-700 font-bold text-[15px] transition-colors"
         >
           回首頁
         </button>
       </div>
 
       {/* 詳解外框卡片 */}
-      <div className="rounded-2xl border border-[#D5E2E0] border-t-[3.5px] border-t-[#24554F] bg-white p-4 shadow-sm">
-        <div className="flex items-center justify-between pb-2.5 border-b border-dashed border-[#D5E2E0] mb-3">
-          <h2 className="text-[18px] font-bold text-[#232323]">題目詳解</h2>
+      <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm">
+        <div className="flex items-center justify-between pb-2.5 border-b border-dashed border-[#DDD8CE] mb-3">
+          <h2 className="text-[18px] font-bold text-[#2E2E2A]">題目詳解</h2>
           <button
             type="button"
             onClick={() => setOnlyMistakes((prev) => !prev)}
             className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1 transition-colors ${
               onlyMistakes
-                ? 'bg-[#24554F] text-white border-[#24554F]'
-                : 'bg-[#ECF2F2] text-[#24554F] border-[#D5E2E0]'
+                ? 'bg-[#46594B] text-white border-[#46594B]'
+                : 'bg-[#EFEDE6] text-[#46594B] border-[#DDD8CE]'
             }`}
           >
             <Filter className="w-3 h-3" />
@@ -184,7 +184,7 @@ export function ResultExplanationView({
             太強了！本局全部答對，沒有任何錯題 🎉
           </div>
         ) : (
-          <div className="divide-y divide-dashed divide-[#D5E2E0]">
+          <div className="divide-y divide-dashed divide-[#DDD8CE]">
             {filteredAttempts.map((item) => {
               const originalIndex = summary.attempts.indexOf(item);
               const q = item.question;
@@ -230,7 +230,7 @@ export function ResultExplanationView({
                   </div>
 
                   {/* 題幹 */}
-                  <p className="text-[16px] text-[#232323] font-medium leading-relaxed mb-2">
+                  <p className="text-[16px] text-[#2E2E2A] font-medium leading-relaxed mb-2">
                     <MathText text={q.stem} />
                   </p>
 
@@ -247,7 +247,7 @@ export function ResultExplanationView({
                   </div>
 
                   {/* 黃底左粗線秒殺解析 */}
-                  <div className="bg-[#fdf9e2] border-l-[4px] border-[#e8c63c] rounded-r-lg px-3.5 py-2.5 text-[15px] text-[#232323] leading-relaxed">
+                  <div className="bg-[#fdf9e2] border-l-[4px] border-[#e8c63c] rounded-r-lg px-3.5 py-2.5 text-[15px] text-[#2E2E2A] leading-relaxed">
                     <MathText text={q.shortExplanation} />
                   </div>
 
@@ -256,7 +256,7 @@ export function ResultExplanationView({
                     <button
                       type="button"
                       onClick={() => toggleExpand(itemKey)}
-                      className="text-xs font-bold text-[#24554F] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#46594B] hover:underline flex items-center gap-1"
                     >
                       {isExpanded ? (
                         <>
@@ -274,7 +274,7 @@ export function ResultExplanationView({
                     <button
                       type="button"
                       onClick={() => onOpenConceptLesson(q.conceptId, q.chapterId)}
-                      className="text-xs font-bold text-[#C58B59] hover:text-[#a87242] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#A87C6B] hover:text-[#a87242] hover:underline flex items-center gap-1"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       對應觀念黑板
@@ -282,9 +282,9 @@ export function ResultExplanationView({
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-2.5 p-3.5 rounded-xl bg-[#ECF2F2]/70 border border-[#D5E2E0] text-[13.5px] space-y-2 animate-pop">
+                    <div className="mt-2.5 p-3.5 rounded-xl bg-[#EFEDE6]/70 border border-[#DDD8CE] text-[13.5px] space-y-2 animate-pop">
                       <div>
-                        <span className="font-bold text-[#24554F]">【破題公式】</span>{' '}
+                        <span className="font-bold text-[#46594B]">【破題公式】</span>{' '}
                         <span className="text-neutral-800 font-medium">
                           <MathText text={q.keyFormula} />
                         </span>

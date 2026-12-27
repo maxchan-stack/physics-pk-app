@@ -113,7 +113,7 @@ export function MathText({ text, className = '' }: MathTextProps): React.ReactEl
                 √
               </span>
               <span className="border-t border-current px-[2px] pt-[1px] leading-tight">
-                {renderSubToken(innerClean, `sqrt-in-${idx}`)}
+                <MathText text={innerClean} />
               </span>
             </span>
           );

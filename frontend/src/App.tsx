@@ -83,13 +83,18 @@ export function App(): React.ReactElement {
 
   const activeSummary = quizSession.quizSummary;
 
+  // 切換分頁／進入作答／結算時立即回到頂部，避免 smooth 捲動途中標題被切掉
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeTab, quizSession.isPlaying, activeSummary]);
+
   /**
    * 要求輸入暱稱，並暫存後續接續動作
    */
   const handleRequireNickname = (afterConfirm?: (confirmedNickname?: string) => void) => {
     pendingActionRef.current = afterConfirm ?? null;
     setIsNamePanelOpen(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   /**
@@ -136,7 +141,7 @@ export function App(): React.ReactElement {
   const handleSelectTab = (tab: ActiveTab) => {
     quizSession.exitQuiz();
     setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   /**
@@ -157,7 +162,7 @@ export function App(): React.ReactElement {
       }
     }
     setActiveTab('concepts');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   /**
@@ -191,7 +196,7 @@ export function App(): React.ReactElement {
       quizSession.exitQuiz();
       setActiveTab('lobby');
       setLobbyNotice('好友對戰已結束，請重新建立房間或輸入新房號邀請好友開戰！');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
@@ -230,7 +235,7 @@ export function App(): React.ReactElement {
       if (remainingMistakes.length === 0) {
         quizSession.exitQuiz();
         setActiveTab('weakness');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
         return;
       }
 
@@ -256,9 +261,9 @@ export function App(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-grid-paper text-[#232323] flex flex-col font-sans">
+    <div className="min-h-screen bg-grid-paper text-[#2E2E2A] flex flex-col font-sans">
       {/* 頂部橫幅：站名與玩家暱稱 */}
-      <header className="sticky top-0 z-30 bg-[#266461] text-white border-b border-[#1D4742] shadow-sm">
+      <header className="sticky top-0 z-30 bg-[#5B7263] text-white border-b border-[#37473B] shadow-sm">
         <div className="max-w-[520px] mx-auto px-4 py-3 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -303,13 +308,13 @@ export function App(): React.ReactElement {
                   if (e.key === 'Enter') handleConfirmNickname();
                 }}
                 placeholder="輸入對戰暱稱（如：Kiwi）"
-                className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#D5E2E0] text-[15px] text-[#232323] focus:outline-none focus:border-[#266461]"
+                className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#DDD8CE] text-[15px] text-[#2E2E2A] focus:outline-none focus:border-[#5B7263]"
               />
               <button
                 type="button"
                 onClick={handleConfirmNickname}
                 disabled={!quizSession.playerNickname.trim()}
-                className="px-4 py-2 rounded-lg bg-[#24554F] hover:bg-[#1D4742] text-white text-[14px] font-bold disabled:opacity-40 whitespace-nowrap"
+                className="px-4 py-2 rounded-lg bg-[#46594B] hover:bg-[#37473B] text-white text-[14px] font-bold disabled:opacity-40 whitespace-nowrap"
               >
                 確定
               </button>
@@ -327,7 +332,7 @@ export function App(): React.ReactElement {
       </header>
 
       {/* 主內容容器 */}
-      <main className="flex-1 w-full">
+      <main className={`flex-1 w-full ${quizSession.isPlaying ? '' : 'pb-10'}`}>
         {quizSession.isPlaying && quizSession.currentQuestion ? (
           <QuizBattleView
             mode={quizSession.mode}
