@@ -75,9 +75,9 @@ function formatScopeLabel(
 ): string {
   const chTitle = CHAPTER_LIST.find((c) => c.id === chapterId)?.title ?? '';
   if (quizType === 'gsat') {
-    if (typeof gsatFilter === 'number') return `🏆 ${gsatFilter}學測`;
-    if (gsatFilter === 'chapter') return `🏆 ${chTitle}・本章學測`;
-    return '🏆 學測近6年綜合';
+    if (typeof gsatFilter === 'number') return `🏆 仿${gsatFilter}學測`;
+    if (gsatFilter === 'chapter') return `🏆 ${chTitle}・本章仿學測`;
+    return '🏆 仿學測近6年綜合';
   }
   if (quizType === 'conceptual') {
     return `💡 ${chTitle}・純觀念`;
@@ -482,11 +482,11 @@ export function HomeView({
     quizType === 'conceptual'
       ? '開始觀念速測（10 題）'
       : quizType === 'gsat'
-      ? `開始學測實戰（${
+      ? `開始仿學測實戰（${
           typeof gsatFilter === 'number'
-            ? `${gsatFilter}學測`
+            ? `仿${gsatFilter}學測`
             : gsatFilter === 'chapter'
-            ? '本章節學測'
+            ? '本章節仿學測'
             : '近6年綜合'
         }）`
       : '開始段考練習（10 題）';
@@ -549,7 +549,7 @@ export function HomeView({
               🎯 段考
             </Pill>
             <Pill active={quizType === 'gsat'} onClick={() => setQuizType('gsat')} sub="110~115">
-              🏆 學測
+              🏆 仿學測
             </Pill>
           </div>
         </section>
@@ -564,7 +564,7 @@ export function HomeView({
                 [
                   { key: 'all' as GsatFilterMode, label: '近6年綜合' },
                   { key: 'chapter' as GsatFilterMode, label: '依章節' },
-                  ...GSAT_YEARS.map((y) => ({ key: y as GsatFilterMode, label: `${y}學測` })),
+                  ...GSAT_YEARS.map((y) => ({ key: y as GsatFilterMode, label: `仿${y}學測` })),
                 ] as const
               ).map((item) => (
                 <button
@@ -657,7 +657,7 @@ export function HomeView({
 
           {quizType === 'gsat' && !showChapterPicker && (
             <p className="text-[12px] text-neutral-500">
-              學測卷固定由歷屆真題組成，無需選章節與難度。
+              仿學測卷為依歷屆趨勢自編題（非真題），無需選章節與難度。
             </p>
           )}
         </section>

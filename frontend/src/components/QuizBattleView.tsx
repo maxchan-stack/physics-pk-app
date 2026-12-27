@@ -229,7 +229,7 @@ export function QuizBattleView({
             </span>
             {question.gsatYear && (
               <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300 whitespace-nowrap">
-                🏆 {question.gsatYear}學測
+                🏆 仿{question.gsatYear}學測趨勢自編
               </span>
             )}
             {question.isConceptual && (

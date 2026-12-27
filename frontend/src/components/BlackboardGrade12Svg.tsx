@@ -74,16 +74,16 @@ export function renderGrade12BlackboardSvg(
           <text x="210" y="18" fill="#f7cf46" fontSize="12" fontWeight="700" textAnchor="middle">
             都卜勒效應：移動波源使前方波前壓縮、後方拉長
           </text>
-          {/* 偏心同心圓波前（波源向右移動） */}
-          <circle cx="182" cy="76" r="56" fill="none" stroke="#A8B5A4" strokeWidth="1.5" />
-          <circle cx="204" cy="76" r="38" fill="none" stroke="#5e9eff" strokeWidth="1.8" />
-          <circle cx="224" cy="76" r="20" fill="none" stroke="#f7cf46" strokeWidth="2.2" />
+          {/* 偏心波前（波源向右，v_S/c=0.5 亞音速：半徑差 18=cT、圓心距 9=v_S·T，前方間距 9、後方 27） */}
+          <circle cx="200" cy="76" r="54" fill="none" stroke="#A8B5A4" strokeWidth="1.5" />
+          <circle cx="209" cy="76" r="36" fill="none" stroke="#5e9eff" strokeWidth="1.8" />
+          <circle cx="218" cy="76" r="18" fill="none" stroke="#f7cf46" strokeWidth="2.2" />
 
           {/* 波源 S 與向右移動速度 v_S */}
-          <circle cx="236" cy="76" r="6" fill="#ff8585" />
-          <line x1="236" y1="76" x2="276" y2="76" stroke="#f7cf46" strokeWidth="2.6" />
-          <polygon points="282,76 272,71 272,81" fill="#f7cf46" />
-          <text x="262" y="66" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">S (v_S)</text>
+          <circle cx="227" cy="76" r="6" fill="#ff8585" />
+          <line x1="227" y1="76" x2="267" y2="76" stroke="#5e9eff" strokeWidth="2.6" />
+          <polygon points="273,76 263,71 263,81" fill="#5e9eff" />
+          <text x="253" y="66" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="middle">S (v_S)</text>
 
           {/* 左側觀察者（遠離波源） */}
           <circle cx="48" cy="76" r="9" fill="#4A5D4E" stroke="#5e9eff" strokeWidth="1.8" />
@@ -113,6 +113,8 @@ export function renderGrade12BlackboardSvg(
           <rect x="20" y="76" width="160" height="54" fill="#5e9eff" fillOpacity="0.16" />
           <line x1="20" y1="76" x2="180" y2="76" stroke="#A8B5A4" strokeWidth="1.8" />
           <line x1="100" y1="32" x2="100" y2="128" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="3 3" />
+          {/* 法線⊥界面直角記號 */}
+          <polyline points="100,68 108,68 108,76" fill="none" stroke="#A8B5A4" strokeWidth="1.2" />
           <text x="150" y="66" fill="#A8B5A4" fontSize="10.5">光疏 n₂</text>
           <text x="150" y="94" fill="#5e9eff" fontSize="10.5">光密 n₁</text>
           {/* 全反射光線 */}
@@ -132,23 +134,36 @@ export function renderGrade12BlackboardSvg(
           <text x="306" y="18" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
             薄凸透鏡實像作圖
           </text>
-          {/* 主軸與凸透鏡 */}
+          {/*
+            座標實算（單位 px）：鏡心 (298,80)、f = 30 → F(268,80)、F'(328,80)。
+            物距 p = 298−223 = 75 = 2.5f，物高 30（箭尖 (223,50)）。
+            1/q = 1/f − 1/p = 1/30 − 1/75 → q = 50，像在 x = 298+50 = 348（f<q<2f）；
+            放大率 m = −q/p = −2/3，像高 20、倒立，箭尖 (348,100)。
+            三光線皆通過 (348,100)：平行光 (298,50)→F'(328,80) 斜率 1；
+            過鏡心 (223,50)→(298,80) 斜率 30/75；過 F (223,50)→(268,80)→鏡面 (298,100) 後水平。
+          */}
           <line x1="206" y1="80" x2="408" y2="80" stroke="#A8B5A4" strokeWidth="1.4" />
-          <path d="M 302 32 Q 314 80 302 128 Q 290 80 302 32 Z" fill="#5e9eff" fillOpacity="0.22" stroke="#5e9eff" strokeWidth="1.8" />
+          <path d="M 298 32 Q 310 80 298 128 Q 286 80 298 32 Z" fill="#5e9eff" fillOpacity="0.22" stroke="#5e9eff" strokeWidth="1.8" />
           <circle cx="268" cy="80" r="2.8" fill="#ffffff" />
-          <circle cx="336" cy="80" r="2.8" fill="#ffffff" />
-          <text x="268" y="94" fill="#A8B5A4" fontSize="10" textAnchor="middle">F</text>
-          <text x="336" y="94" fill="#A8B5A4" fontSize="10" textAnchor="middle">F'</text>
+          <circle cx="328" cy="80" r="2.8" fill="#ffffff" />
+          <text x="257" y="94" fill="#A8B5A4" fontSize="10" textAnchor="middle">F</text>
+          <text x="328" y="68" fill="#A8B5A4" fontSize="10" textAnchor="middle">F'</text>
+          <text x="298" y="94" fill="#A8B5A4" fontSize="9.5" textAnchor="middle">鏡心</text>
 
-          {/* 實物箭頭 (p > 2f 或 > f) */}
-          <line x1="230" y1="80" x2="230" y2="48" stroke="#f7cf46" strokeWidth="2.8" />
-          <polygon points="230,42 225,50 235,50" fill="#f7cf46" />
-          {/* 平行過焦點 + 過鏡心兩條光線 */}
-          <polyline points="230,48 302,48 386,112" fill="none" stroke="#f7cf46" strokeWidth="1.6" />
-          <line x1="230" y1="48" x2="386" y2="112" stroke="#6ee7b7" strokeWidth="1.6" />
-          {/* 倒立實像 */}
-          <line x1="364" y1="80" x2="364" y2="103" stroke="#ff8585" strokeWidth="2.6" />
-          <polygon points="364,108 359,100 369,100" fill="#ff8585" />
+          {/* 實物箭頭：p = 2.5f，物高 30 */}
+          <line x1="223" y1="80" x2="223" y2="56" stroke="#f7cf46" strokeWidth="2.8" />
+          <polygon points="223,50 218,58 228,58" fill="#f7cf46" />
+          <polyline points="223,72 231,72 231,80" fill="none" stroke="#A8B5A4" strokeWidth="1.1" />
+          {/* 三條作圖光線，交於像箭尖 (348,100) */}
+          <polyline points="223,50 298,50 348,100" fill="none" stroke="#f7cf46" strokeWidth="1.6" />
+          <line x1="223" y1="50" x2="348" y2="100" stroke="#6ee7b7" strokeWidth="1.6" />
+          <polyline points="223,50 298,100 348,100" fill="none" stroke="#f5a97f" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* 倒立縮小實像：q = 50，像高 20 */}
+          <line x1="348" y1="80" x2="348" y2="94" stroke="#ff8585" strokeWidth="2.6" />
+          <polygon points="348,100 343,92 353,92" fill="#ff8585" />
+          <polyline points="348,88 340,88 340,80" fill="none" stroke="#A8B5A4" strokeWidth="1.1" />
+          <text x="223" y="112" fill="#f7cf46" fontSize="9.5" textAnchor="middle">p=2.5f</text>
+          <text x="348" y="118" fill="#ff9494" fontSize="9.5" textAnchor="middle">q，m=−2/3</text>
           <text x="306" y="148" fill="#d1fae5" fontSize="10.8" textAnchor="middle">
             1/p + 1/q = 1/f；成像屏距 L ≥ 4f
           </text>
@@ -340,13 +355,15 @@ export function renderGrade12BlackboardSvg(
           <text x="106" y="148" fill="#A8B5A4" fontSize="10.8" textAnchor="middle">均勻磁場 B (垂直入紙面)</text>
 
           {/* 圓周軌跡 */}
-          <circle cx="110" cy="80" r="44" fill="none" stroke="#5e9eff" strokeWidth="2.4" strokeDasharray="5 3" />
+          <circle cx="110" cy="80" r="44" fill="none" stroke="#9aa0a6" strokeWidth="2" strokeDasharray="5 4" />
           <circle cx="154" cy="80" r="6" fill="#f7cf46" />
           <text x="164" y="84" fill="#f7cf46" fontSize="11" fontWeight="700">+q</text>
           {/* 向上速度 v 與向心磁力 F_B */}
-          <line x1="154" y1="80" x2="154" y2="42" stroke="#ffffff" strokeWidth="2.4" />
-          <polygon points="154,35 149,44 159,44" fill="#ffffff" />
-          <text x="162" y="45" fill="#ffffff" fontSize="11" fontWeight="700">v</text>
+          <line x1="154" y1="80" x2="154" y2="42" stroke="#5e9eff" strokeWidth="2.4" />
+          <polygon points="154,35 149,44 159,44" fill="#5e9eff" />
+          <text x="162" y="45" fill="#5e9eff" fontSize="11" fontWeight="700">v</text>
+          {/* v⊥F_B 直角記號（粒子處） */}
+          <polyline points="154,70 144,70 144,80" fill="none" stroke="#A8B5A4" strokeWidth="1.1" />
 
           <line x1="154" y1="80" x2="120" y2="80" stroke="#ff8585" strokeWidth="2.6" />
           <polygon points="113,80 122,75 122,85" fill="#ff8585" />
@@ -394,9 +411,9 @@ export function renderGrade12BlackboardSvg(
           <line x1="158" y1="36" x2="158" y2="126" stroke="#f7cf46" strokeWidth="5" />
           <text x="148" y="84" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="end">L</text>
           {/* 速度 v 與向左磁阻力 F_B */}
-          <line x1="162" y1="81" x2="202" y2="81" stroke="#ffffff" strokeWidth="2.6" />
-          <polygon points="208,81 198,76 198,86" fill="#ffffff" />
-          <text x="190" y="72" fill="#ffffff" fontSize="11" fontWeight="700">v →</text>
+          <line x1="162" y1="81" x2="202" y2="81" stroke="#5e9eff" strokeWidth="2.6" />
+          <polygon points="208,81 198,76 198,86" fill="#5e9eff" />
+          <text x="190" y="72" fill="#5e9eff" fontSize="11" fontWeight="700">v →</text>
 
           <line x1="154" y1="62" x2="120" y2="62" stroke="#ff8585" strokeWidth="2.4" />
           <polygon points="113,62 123,57 123,67" fill="#ff8585" />

@@ -469,7 +469,7 @@ export const CONCEPT_QUESTIONS_GRADE_11: PhysicsQuestion[] = [
       '鉛直方向的分速度',
       '水平方向的分速度',
       '運動的切線加速度',
-      '軌跡的曲率半徑倒數',
+      '水平方向的加速度',
     ],
     correctIndex: 1,
     shortExplanation: '斜拋在水平方向合力為 0，水平速度維持初速水平分量 v₀ cosθ 不變，最高點只有鉛直速度歸零。',

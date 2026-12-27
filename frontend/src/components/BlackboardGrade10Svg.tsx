@@ -129,32 +129,31 @@ export function renderGrade10BlackboardSvg(
           <text x="315" y="18" fill="#5e9eff" fontSize="12" fontWeight="700" textAnchor="middle">
             反作用力 vs 二力平衡
           </text>
-          {/* 桌面與課本 */}
-          <rect x="242" y="92" width="146" height="14" rx="2" fill="#5B7263" stroke="#A8B5A4" strokeWidth="1.5" />
-          <text x="364" y="103" fill="#EAECE4" fontSize="10" textAnchor="middle">桌面</text>
+          {/* 桌面與課本：書底 y=90 與桌面 y=90 貼合，書心 (313,77) */}
+          <rect x="242" y="90" width="146" height="14" rx="2" fill="#5B7263" stroke="#A8B5A4" strokeWidth="1.5" />
+          <text x="368" y="101" fill="#EAECE4" fontSize="10" textAnchor="middle">桌面</text>
           <rect x="280" y="64" width="66" height="26" rx="3" fill="#4A5D4E" stroke="#f7cf46" strokeWidth="1.8" />
-          <text x="313" y="81" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">課本</text>
+          <text x="297" y="81" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">課本</text>
+          <circle cx="313" cy="77" r="2.5" fill="#ffffff" />
 
-          {/* 書所受重力與桌支撐力（平衡：同作用在書上） */}
-          <line x1="298" y1="64" x2="298" y2="34" stroke="#f7cf46" strokeWidth="2.4" />
-          <polygon points="298,27 293,37 303,37" fill="#f7cf46" />
-          <text x="292" y="34" fill="#f7cf46" fontSize="10" textAnchor="end">N(桌→書)</text>
+          {/* 平衡力對（同作用在書上、等長 46）：N 自接觸面 (300,90) 向上，mg 自書心向下 */}
+          <line x1="300" y1="90" x2="300" y2="44" stroke="#f7cf46" strokeWidth="2.4" />
+          <polygon points="300,37 295,47 305,47" fill="#f7cf46" />
+          <text x="294" y="42" fill="#f7cf46" fontSize="10" textAnchor="end">N（桌→書）</text>
+          {/* N ⊥ 桌面直角記號 */}
+          <polyline points="300,82 308,82 308,90" fill="none" stroke="#A8B5A4" strokeWidth="1.2" />
 
-          <line x1="298" y1="90" x2="298" y2="126" stroke="#f7cf46" strokeWidth="2.4" />
-          <polygon points="298,133 293,123 303,123" fill="#f7cf46" />
-          <text x="292" y="128" fill="#f7cf46" fontSize="10" textAnchor="end">W(地→書)</text>
+          <line x1="313" y1="77" x2="313" y2="123" stroke="#c084fc" strokeWidth="2.4" />
+          <polygon points="313,130 308,120 318,120" fill="#c084fc" />
+          <text x="307" y="128" fill="#c084fc" fontSize="10" textAnchor="end">mg（地→書）</text>
 
-          {/* 書壓桌 vs 桌撐書（互為反作用力：作用在不同物） */}
-          <line x1="332" y1="90" x2="332" y2="122" stroke="#ff8585" strokeWidth="2.4" />
-          <polygon points="332,129 327,119 337,119" fill="#ff8585" />
-          <text x="339" y="124" fill="#ff9494" fontSize="10">書壓桌</text>
+          {/* 作用力對的另一力（只畫一次 N）：N' 自接觸面 (326,90) 向下作用在桌上，與 N 等長 */}
+          <line x1="326" y1="90" x2="326" y2="136" stroke="#f7cf46" strokeWidth="2.4" />
+          <polygon points="326,143 321,133 331,133" fill="#f7cf46" />
+          <text x="333" y="140" fill="#f7cf46" fontSize="10">N′（書→桌）</text>
 
-          <line x1="332" y1="64" x2="332" y2="36" stroke="#5e9eff" strokeWidth="2.4" />
-          <polygon points="332,29 327,39 337,39" fill="#5e9eff" />
-          <text x="339" y="42" fill="#5e9eff" fontSize="10">桌撐書</text>
-
-          <text x="315" y="150" fill="#d1fae5" fontSize="10.5" textAnchor="middle">
-            同物抵消=平衡；異物互施=作用力對
+          <text x="315" y="158" fill="#d1fae5" fontSize="10.5" textAnchor="middle">
+            N／mg 平衡（同物）；N／N′ 作用力對（異物）
           </text>
         </svg>
       );
@@ -162,24 +161,26 @@ export function renderGrade10BlackboardSvg(
     case 'kepler_laws':
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
-          {/* 橢圓軌道與長軸虛線 */}
-          <ellipse cx="165" cy="80" rx="130" ry="56" fill="none" stroke="#A8B5A4" strokeWidth="2" />
-          <line x1="30" y1="80" x2="300" y2="80" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* 橢圓軌道：a=75, b=58, c=√(a²−b²)≈47.5，太陽在左焦點 (165−47.5≈118, 80) */}
+          <ellipse cx="165" cy="80" rx="75" ry="58" fill="none" stroke="#9ca3af" strokeWidth="2" strokeDasharray="5 3" />
+          <line x1="90" y1="80" x2="240" y2="80" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* 等面積扇形：兩扇形 ΔM 皆為 0.3，面積 A=(ab/2)ΔM 相等；邊界點由橢圓參數式實算，皆在橢圓上 */}
+          <path d="M 118 80 L 90.3 74.7 A 75 58 0 0 0 90.3 85.3 Z" fill="#f7cf46" fillOpacity="0.35" stroke="#f7cf46" strokeWidth="1.4" />
+          <path d="M 118 80 L 234.3 57.8 A 75 58 0 0 1 234.3 102.2 Z" fill="#5e9eff" fillOpacity="0.28" stroke="#5e9eff" strokeWidth="1.4" />
           {/* 焦點太陽 */}
-          <circle cx="80" cy="80" r="13" fill="#f7cf46" />
-          <text x="80" y="84" fill="#3A4A3E" fontSize="11" fontWeight="700" textAnchor="middle">太陽</text>
-
-          {/* 近日點扇形 A1 (較寬弧) */}
-          <path d="M 80 80 L 42 56 A 130 56 0 0 0 42 104 Z" fill="#f7cf46" fillOpacity="0.28" stroke="#f7cf46" strokeWidth="1.4" />
-          <circle cx="35" cy="80" r="5" fill="#f7cf46" />
-          <text x="58" y="46" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">近日點 A₁</text>
-          <text x="56" y="128" fill="#f7cf46" fontSize="10.5" textAnchor="middle">r₁ 小・v₁ 快</text>
-
-          {/* 遠日點扇形 A2 (窄長弧) */}
-          <path d="M 80 80 L 292 68 A 130 56 0 0 1 292 92 Z" fill="#5e9eff" fillOpacity="0.28" stroke="#5e9eff" strokeWidth="1.4" />
-          <circle cx="295" cy="80" r="5" fill="#5e9eff" />
-          <text x="242" y="60" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="middle">遠日點 A₂</text>
-          <text x="242" y="106" fill="#5e9eff" fontSize="10.5" textAnchor="middle">r₂ 大・v₂ 慢</text>
+          <circle cx="118" cy="80" r="13" fill="#f7cf46" />
+          <text x="118" y="84" fill="#3A4A3E" fontSize="11" fontWeight="700" textAnchor="middle">太陽</text>
+          {/* 行星與速度箭頭（藍，長度 ∝ v，v₁/v₂=r₂/r₁≈4.5） */}
+          <circle cx="90" cy="80" r="5" fill="#f7cf46" />
+          <line x1="90" y1="80" x2="90" y2="112" stroke="#5e9eff" strokeWidth="2.6" />
+          <polygon points="90,118 85,108 95,108" fill="#5e9eff" />
+          <circle cx="240" cy="80" r="5" fill="#5e9eff" />
+          <line x1="240" y1="80" x2="240" y2="73" stroke="#5e9eff" strokeWidth="2.6" />
+          <polygon points="240,67 235,77 245,77" fill="#5e9eff" />
+          <text x="72" y="40" fill="#f7cf46" fontSize="11" fontWeight="700" textAnchor="middle">近日點 A₁</text>
+          <text x="72" y="140" fill="#f7cf46" fontSize="10.5" textAnchor="middle">r₁ 小・v₁ 快</text>
+          <text x="258" y="40" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="middle">遠日點 A₂</text>
+          <text x="258" y="140" fill="#5e9eff" fontSize="10.5" textAnchor="middle">r₂ 大・v₂ 慢</text>
 
           {/* 右側定律整理 */}
           <rect x="306" y="22" width="104" height="114" rx="6" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.2" />
@@ -276,13 +277,24 @@ export function renderGrade10BlackboardSvg(
           <text x="315" y="17" fill="#5e9eff" fontSize="11.5" fontWeight="700" textAnchor="middle">
             電磁波（E ⊥ B ⊥ 波速 c）
           </text>
-          <line x1="224" y1="62" x2="404" y2="62" stroke="#A8B5A4" strokeWidth="1.5" />
-          <polygon points="410,62 400,58 400,66" fill="#A8B5A4" />
-          <path d="M 230 62 Q 260 22 290 62 T 350 62 T 400 62" fill="none" stroke="#f7cf46" strokeWidth="2.2" />
-          <path d="M 230 62 Q 260 88 290 62 T 350 62 T 400 62" fill="none" stroke="#5e9eff" strokeWidth="1.8" strokeDasharray="3 2" />
-          <text x="260" y="34" fill="#f7cf46" fontSize="10.5" fontWeight="700" textAnchor="middle">E (縱振)</text>
-          <text x="275" y="92" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="middle">B (橫振)</text>
-          <text x="394" y="52" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="end">c</text>
+          {/* 傳播方向 c 沿 +x；E 沿鉛直、 B 沿出平面方向（斜投影向量 (-0.30,0.75)），
+              兩者皆為橫振且同相：E、B 曲線座標由 sin(2π(x-232)/80) 實算 */}
+          <line x1="224" y1="64" x2="402" y2="64" stroke="#A8B5A4" strokeWidth="1.5" />
+          <polygon points="408,64 398,60 398,68" fill="#A8B5A4" />
+          <polyline points="232.0,64.0 237.0,56.3 242.0,49.9 247.0,45.5 252.0,44.0 257.0,45.5 262.0,49.9 267.0,56.3 272.0,64.0 277.0,71.7 282.0,78.1 287.0,82.5 292.0,84.0 297.0,82.5 302.0,78.1 307.0,71.7 312.0,64.0 317.0,56.3 322.0,49.9 327.0,45.5 332.0,44.0 337.0,45.5 342.0,49.9 347.0,56.3 352.0,64.0 357.0,71.7 362.0,78.1 367.0,82.5 372.0,84.0 377.0,82.5 382.0,78.1 387.0,71.7 392.0,64.0" fill="none" stroke="#f7cf46" strokeWidth="2.2" />
+          <polyline points="232.0,64.0 235.2,68.6 238.6,72.5 242.6,75.1 247.2,76.0 252.6,75.1 258.6,72.5 265.2,68.6 272.0,64.0 278.8,59.4 285.4,55.5 291.4,52.9 296.8,52.0 301.4,52.9 305.4,55.5 308.8,59.4 312.0,64.0 315.2,68.6 318.6,72.5 322.6,75.1 327.2,76.0 332.6,75.1 338.6,72.5 345.2,68.6 352.0,64.0 358.8,59.4 365.4,55.5 371.4,52.9 376.8,52.0 381.4,52.9 385.4,55.5 388.8,59.4 392.0,64.0" fill="none" stroke="#5e9eff" strokeWidth="1.8" strokeDasharray="3 2" />
+          {/* 波峰處 (252,64) 的 E、B 向量與三組直角記號（B 所在平面以斜投影平行四邊形記號表示） */}
+          <line x1="252" y1="64" x2="252" y2="47" stroke="#f7cf46" strokeWidth="2.4" />
+          <polygon points="252,41 247.5,50 256.5,50" fill="#f7cf46" />
+          <line x1="252" y1="64" x2="248.4" y2="73" stroke="#5e9eff" strokeWidth="2.4" />
+          <polygon points="247.2,76 253.8,68.9 247.3,66.3" fill="#5e9eff" />
+          <polyline points="260,64 260,56 252,56" fill="none" stroke="#EAECE4" strokeWidth="1.2" />
+          <polyline points="249.6,70 257.6,70 260,64" fill="none" stroke="#EAECE4" strokeWidth="1.2" />
+          <polyline points="252,57 249.6,63 249.6,70" fill="none" stroke="#EAECE4" strokeWidth="1.2" />
+          <text x="252" y="34" fill="#f7cf46" fontSize="10.5" fontWeight="700" textAnchor="middle">E（橫振）</text>
+          <text x="252" y="92" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="middle">B（橫振・斜投影）</text>
+          <text x="394" y="54" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="end">c</text>
+          <text x="340" y="98" fill="#EAECE4" fontSize="10" textAnchor="middle">E ⊥ B ⊥ c</text>
 
           {/* 下半全寬：電磁波譜 */}
           <rect x="16" y="108" width="388" height="24" rx="5" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.4" />
@@ -360,14 +372,14 @@ export function renderGrade10BlackboardSvg(
           <text x="38" y="78" fill="#f7cf46" fontSize="10.5" fontWeight="700" textAnchor="middle">最高點</text>
           <text x="38" y="114" fill="#EAECE4" fontSize="10" textAnchor="middle">U = mgh</text>
           {/* 最低點擺球 + 張力 T 與速度 v */}
-          <line x1="104" y1="30" x2="104" y2="110" stroke="#5e9eff" strokeWidth="2.2" />
+          <line x1="104" y1="30" x2="104" y2="110" stroke="#A8B5A4" strokeWidth="2.2" />
           <circle cx="104" cy="110" r="8" fill="#5e9eff" />
-          <line x1="104" y1="110" x2="104" y2="78" stroke="#6ee7b7" strokeWidth="2.2" />
-          <polygon points="104,72 100,81 108,81" fill="#6ee7b7" />
-          <text x="112" y="84" fill="#6ee7b7" fontSize="10.5">T</text>
-          <line x1="112" y1="110" x2="146" y2="110" stroke="#ffffff" strokeWidth="2.2" />
-          <polygon points="152,110 142,106 142,114" fill="#ffffff" />
-          <text x="155" y="114" fill="#ffffff" fontSize="10.5">v</text>
+          <line x1="104" y1="110" x2="104" y2="78" stroke="#2563eb" strokeWidth="2.2" />
+          <polygon points="104,72 100,81 108,81" fill="#2563eb" />
+          <text x="112" y="84" fill="#60a5fa" fontSize="10.5" fontWeight="700">T</text>
+          <line x1="112" y1="110" x2="146" y2="110" stroke="#5e9eff" strokeWidth="2.2" />
+          <polygon points="152,110 142,106 142,114" fill="#5e9eff" />
+          <text x="155" y="114" fill="#5e9eff" fontSize="10.5" fontWeight="700">v</text>
           <text x="104" y="138" fill="#5e9eff" fontSize="10.5" textAnchor="middle">
             T ⊥ v 恆不作功 ⇒ E_k = mgh
           </text>

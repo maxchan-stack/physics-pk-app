@@ -1,6 +1,6 @@
 /**
- * 近 6 年（110 ~ 115 學年度）學科能力測驗（學測）自然考科物理經典歷屆試題精選 (每年 10 題，共 60 題)
- * 依 108 課綱高一必修物理核心素養與歷屆大考高頻命題趨勢整理編寫，每題皆附秒殺詳解、核心公式與易錯陷阱。
+ * 依近 6 年（110 ~ 115 學年度）學測命題趨勢自編之仿學測題 (每年 10 題，共 60 題，非歷屆真題)
+ * 依 108 課綱高一必修物理核心素養與大考高頻命題趨勢整理編寫，每題皆附秒殺詳解、核心公式與易錯陷阱。
  */
 import { GradeLevel, PhysicsQuestion } from '../types/physics-types';
 
@@ -56,7 +56,7 @@ interface RawGsatQuestionInput {
 }
 
 /**
- * 將歷屆學測精簡資料統一映射為標準 PhysicsQuestion 格式
+ * 將仿學測題精簡資料統一映射為標準 PhysicsQuestion 格式
  */
 function buildGsatQuestions(items: RawGsatQuestionInput[]): PhysicsQuestion[] {
   return items.map((item, idx) => {
@@ -70,7 +70,7 @@ function buildGsatQuestions(items: RawGsatQuestionInput[]): PhysicsQuestion[] {
       difficulty: item.difficulty,
       gsatYear: item.year,
       isConceptual: item.isConceptual ?? false,
-      stem: `【${item.year}學測】${item.stem}`,
+      stem: `【仿${item.year}學測趨勢自編】${item.stem}`,
       options: item.options,
       correctIndex: item.correctIndex,
       shortExplanation: item.shortExplanation,

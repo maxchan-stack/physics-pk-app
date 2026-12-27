@@ -85,7 +85,8 @@ function drawArrow(
   y2: number,
   color: string,
   label?: string,
-  lineWidth = 2.2
+  lineWidth = 2.2,
+  dashed = false
 ) {
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -96,10 +97,12 @@ function drawArrow(
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
   ctx.lineWidth = lineWidth;
+  if (dashed) ctx.setLineDash([4, 3]);
   ctx.beginPath();
   ctx.moveTo(x1, y1);
   ctx.lineTo(x2, y2);
   ctx.stroke();
+  ctx.setLineDash([]);
 
   const head = 7;
   ctx.beginPath();
@@ -700,6 +703,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         const cosT = Math.cos(rad);
         const netAcc = Math.max(0, g * (sinT - mu * cosT));
         const sliding = netAcc > 0.01;
+        // 沿斜面向下單位向量 u、斜面外法線單位向量 n（螢幕座標 y 向下）
+        const ux = cosT;
+        const uy = sinT;
+        const nx = sinT;
+        const ny = -cosT;
 
         const baseX = cssW * 0.78;
         const baseY = 190;
@@ -718,11 +726,27 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.fill();
         ctx.stroke();
 
-        const maxDist = slopeLen - 44;
+        // 傾角 θ 弧（底角：地面與斜面之間）與楔形直角記號
+        ctx.strokeStyle = 'rgba(227,243,240,0.7)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(baseX, baseY, 34, Math.PI, Math.PI + rad);
+        ctx.stroke();
+        ctx.fillStyle = '#ECEEE6';
+        ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+        ctx.fillText('θ', baseX - 46, baseY - 6);
+        ctx.beginPath();
+        ctx.moveTo(topX, baseY - 10);
+        ctx.lineTo(topX + 10, baseY - 10);
+        ctx.lineTo(topX + 10, baseY);
+        ctx.stroke();
+
+        const maxDist = slopeLen - 64;
         const slideT = sliding ? t % (Math.sqrt((2 * maxDist) / (netAcc * 28)) + 0.9) : 0;
         const dist = sliding ? Math.min(maxDist, 0.5 * netAcc * 28 * slideT * slideT) : 28;
-        const cx = topX + (dist + 22) * cosT + 11 * sinT;
-        const cy = topY + (dist + 22) * sinT - 11 * cosT;
+        // 物塊高 20（半高 10）：中心沿法線離斜面恰 10px，底面貼合斜面（不懸空）
+        const cx = topX + (dist + 22) * ux + 10 * nx;
+        const cy = topY + (dist + 22) * uy + 10 * ny;
 
         ctx.save();
         ctx.translate(cx, cy);
@@ -731,12 +755,72 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         ctx.fillRect(-14, -10, 28, 20);
         ctx.restore();
 
-        const fScale = 48;
-        drawArrow(ctx, cx, cy, cx, cy + fScale, '#f5a97f', 'mg');
-        drawArrow(ctx, cx, cy, cx + fScale * sinT * cosT, cy + fScale * sinT * sinT, '#E8D9A8', 'mg sinθ', 2);
-        drawArrow(ctx, cx, cy, cx + fScale * cosT * sinT, cy - fScale * cosT * cosT, '#7dd3c8', 'N', 2);
+        // 力箭頭長度比例：mg 全長 fScale，分量依 sinθ / cosθ 縮放
+        const fScale = 40;
+        const mgTipX = cx;
+        const mgTipY = cy + fScale;
+        const sinTipX = cx + fScale * sinT * ux;
+        const sinTipY = cy + fScale * sinT * uy;
+        const cosTipX = cx - fScale * cosT * nx;
+        const cosTipY = cy - fScale * cosT * ny;
+
+        // 分量平行四邊形（矩形）：mg sinθ 尖端、mg cosθ 尖端各連到 mg 尖端
+        ctx.strokeStyle = 'rgba(192,132,252,0.65)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(sinTipX, sinTipY);
+        ctx.lineTo(mgTipX, mgTipY);
+        ctx.lineTo(cosTipX, cosTipY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // mg（紫，實線）與其兩分量（紫，虛線）：mg sinθ 沿斜面、mg cosθ 垂直壓入斜面
+        drawArrow(ctx, cx, cy, sinTipX, sinTipY, '#c084fc', undefined, 2, true);
+        drawArrow(ctx, cx, cy, cosTipX, cosTipY, '#c084fc', undefined, 2, true);
+        drawArrow(ctx, cx, cy, mgTipX, mgTipY, '#c084fc', 'mg', 2.4);
+        ctx.fillStyle = '#d8b4fe';
+        ctx.font = 'bold 10.5px "Noto Sans TC", sans-serif';
+        ctx.fillText('mg sinθ', sinTipX + 5, sinTipY + 12);
+        ctx.fillText('mg cosθ', cosTipX - 52, cosTipY + 4);
+
+        // 兩分量互相垂直的直角記號（質心處，u 與 −n 之間）
+        ctx.strokeStyle = 'rgba(216,180,254,0.8)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(cx + 8 * ux, cy + 8 * uy);
+        ctx.lineTo(cx + 8 * ux - 8 * nx, cy + 8 * uy - 8 * ny);
+        ctx.lineTo(cx - 8 * nx, cy - 8 * ny);
+        ctx.stroke();
+
+        // 接觸面中心；N 與 f 都作用在接觸面（非質心），且沿斜面錯開避免與分量共線重疊
+        const contactX = cx - 10 * nx;
+        const contactY = cy - 10 * ny;
+        // N：斜面施的正向力（大小恰 = mg cosθ，但不是重力分量），方向沿外法線 n
+        const nOx = contactX + 10 * ux;
+        const nOy = contactY + 10 * uy;
+        drawArrow(ctx, nOx, nOy, nOx + fScale * cosT * nx, nOy + fScale * cosT * ny, '#6ee7b7', 'N', 2.2);
+        // N⊥斜面直角記號（N 起點處，u 與 n 之間）
+        ctx.strokeStyle = 'rgba(110,231,183,0.85)';
+        ctx.beginPath();
+        ctx.moveTo(nOx + 8 * ux, nOy + 8 * uy);
+        ctx.lineTo(nOx + 8 * ux + 8 * nx, nOy + 8 * uy + 8 * ny);
+        ctx.lineTo(nOx + 8 * nx, nOy + 8 * ny);
+        ctx.stroke();
+
+        // 摩擦力 f：沿接觸面向上（靜止時 = mg sinθ，下滑時 = μmg cosθ）
         const fLen = Math.min(sinT, mu * cosT) * fScale;
-        drawArrow(ctx, cx, cy, cx - fLen * cosT, cy - fLen * sinT, '#a5f3fc', 'f', 2);
+        const fOx = contactX - 10 * ux + 2 * nx;
+        const fOy = contactY - 10 * uy + 2 * ny;
+        if (fLen > 3) drawArrow(ctx, fOx, fOy, fOx - fLen * ux, fOy - fLen * uy, '#f5a97f', 'f', 2);
+
+        // 加速度 a（紅）：下滑時沿斜面向下，長度 ∝ a/g；畫在物塊上方避免與力箭頭重疊
+        if (sliding) {
+          const aLen = (netAcc / g) * fScale;
+          const aOx = cx + 18 * nx - 12 * ux;
+          const aOy = cy + 18 * ny - 12 * uy;
+          drawArrow(ctx, aOx, aOy, aOx + aLen * ux, aOy + aLen * uy, '#ff8585', 'a', 2.2);
+        }
 
         ctx.fillStyle = '#ECEEE6';
         ctx.font = '11px "Noto Sans TC", sans-serif';
@@ -747,54 +831,109 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           14,
           18
         );
+        ctx.fillStyle = '#6ee7b7';
+        ctx.fillText('N 是斜面的正向力（非重力分量），大小 N = mg cosθ', 14, 36);
       } else if (simType === 'orbit') {
-        const a = Math.min(cssW * 0.34, 130);
+        // a 同時受寬度與高度限制，確保 b ≤ 80，橢圓不超出畫布上下緣
+        const a = Math.min(cssW * 0.34, 130, 80 / Math.sqrt(1 - ecc * ecc));
         const b = a * Math.sqrt(1 - ecc * ecc);
         const c = a * ecc;
         const centerX = cssW * 0.5;
-        const centerY = 118;
-        const sunX = centerX - c;
+        const centerY = 124;
+        // 太陽在右焦點 (+c)：近日點在右端 (E=0, r=a(1−e))、遠日點在左端 (E=π, r=a(1+e))，
+        // 與 r/a = 1 − e·cosE 及 M = E − e·sinE 的相位一致（舊版太陽在左焦點，近日/遠日顛倒）。
+        const sunX = centerX + c;
         const sunY = centerY;
 
+        const solveE = (meanAnomaly: number) => {
+          let eAnom = meanAnomaly;
+          for (let k = 0; k < 6; k++) {
+            eAnom = eAnom - (eAnom - ecc * Math.sin(eAnom) - meanAnomaly) / (1 - ecc * Math.cos(eAnom));
+          }
+          return eAnom;
+        };
+        const pointAt = (meanAnomaly: number) => {
+          const eAnom = solveE(meanAnomaly);
+          return { x: centerX + a * Math.cos(eAnom), y: centerY + b * Math.sin(eAnom), eAnom };
+        };
+
         const M = (t * 0.9) % (Math.PI * 2);
-        let E = M;
-        for (let k = 0; k < 5; k++) {
-          E = E - (E - ecc * Math.sin(E) - M) / (1 - ecc * Math.cos(E));
-        }
-        const px = centerX + a * Math.cos(E);
-        const py = centerY + b * Math.sin(E);
+        const planet = pointAt(M);
+        const px = planet.x;
+        const py = planet.y;
+        const rNorm = 1 - ecc * Math.cos(planet.eAnom);
 
-        const M0 = M - 0.45;
-        ctx.fillStyle = 'rgba(252,226,88,0.22)';
-        ctx.beginPath();
-        ctx.moveTo(sunX, sunY);
-        for (let i = 0; i <= 16; i++) {
-          const mi = M0 + (0.45 * i) / 16;
-          let ei = mi;
-          for (let k = 0; k < 4; k++) ei = ei - (ei - ecc * Math.sin(ei) - mi) / (1 - ecc * Math.cos(ei));
-          ctx.lineTo(centerX + a * Math.cos(ei), centerY + b * Math.sin(ei));
-        }
-        ctx.closePath();
-        ctx.fill();
+        // 等面積扇形：兩段相同 ΔM（等時間）→ 面積皆 = ½ab·ΔM，故 A₁ = A₂；
+        // 邊界點由橢圓參數式取樣，必落在橢圓上。一段跟隨行星，另一段在對側相位。
+        const dM = 0.45;
+        const drawSector = (mEnd: number, fill: string) => {
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.moveTo(sunX, sunY);
+          for (let i = 0; i <= 64; i++) {
+            const pt = pointAt(mEnd - dM + (dM * i) / 64);
+            ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.closePath();
+          ctx.fill();
+        };
+        drawSector(M, 'rgba(252,226,88,0.22)');
+        drawSector(M + Math.PI, 'rgba(94,158,255,0.20)');
 
-        ctx.strokeStyle = 'rgba(227,243,240,0.45)';
+        // 軌跡：灰色虛線
+        ctx.strokeStyle = '#9aa0a6';
         ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
         ctx.beginPath();
         ctx.ellipse(centerX, centerY, a, b, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 太陽—行星連線（r）
+        ctx.strokeStyle = 'rgba(227,243,240,0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sunX, sunY);
+        ctx.lineTo(px, py);
         ctx.stroke();
 
         ctx.fillStyle = '#E8D9A8';
         ctx.beginPath();
         ctx.arc(sunX, sunY, 9, 0, Math.PI * 2);
         ctx.fill();
+        ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+        ctx.fillText('太陽', sunX - 11, sunY - 14);
 
         ctx.fillStyle = '#7dd3c8';
         ctx.beginPath();
         ctx.arc(px, py, 6, 0, Math.PI * 2);
         ctx.fill();
 
-        const rNorm = 1 - ecc * Math.cos(E);
-        const vRatio = Math.sqrt((1 + ecc) / (1 - ecc));
+        // 速度 v（藍）：方向沿橢圓切線 d/dE (−a·sinE, b·cosE)，
+        // 長度 ∝ vis-viva 速率 √(2/(r/a) − 1)，近日快、遠日慢且比值正確。
+        const txv = -a * Math.sin(planet.eAnom);
+        const tyv = b * Math.cos(planet.eAnom);
+        const tLen = Math.hypot(txv, tyv) || 1;
+        const vLen = 18 * Math.sqrt(Math.max(0, 2 / rNorm - 1));
+        drawArrow(ctx, px, py, px + (txv / tLen) * vLen, py + (tyv / tLen) * vLen, '#5e9eff', 'v', 2.4);
+
+        // 加速度 a（紅）：指向太陽，長度 ∝ 1/r²（以近日點長度 30px 為基準）
+        const dxSun = sunX - px;
+        const dySun = sunY - py;
+        const rPx = Math.hypot(dxSun, dySun) || 1;
+        const aLen = 30 * Math.pow((1 - ecc) / rNorm, 2);
+        if (aLen > 4) {
+          drawArrow(ctx, px, py, px + (dxSun / rPx) * aLen, py + (dySun / rPx) * aLen, '#ff8585', 'a', 2.2);
+        }
+
+        // 近日 / 遠日標示（右端近日、左端遠日）
+        ctx.fillStyle = '#E8D9A8';
+        ctx.font = '10.5px "Noto Sans TC", sans-serif';
+        ctx.fillText('近日點', centerX + a - 38, centerY + 20);
+        ctx.fillStyle = '#9ec5ff';
+        ctx.fillText('遠日點', centerX - a + 4, centerY + 20);
+
+        const vRatio = ecc < 1 ? (1 + ecc) / (1 - ecc) : 0;
         ctx.fillStyle = '#ECEEE6';
         ctx.font = '11px "Noto Sans TC", sans-serif';
         ctx.fillText(
@@ -802,6 +941,8 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           14,
           18
         );
+        ctx.fillStyle = '#E8D9A8';
+        ctx.fillText('等時間掃過等面積：A₁ = A₂（兩扇形 ΔM 相同）', 14, 36);
       } else if (simType === 'collision') {
         // Block 1 moves right with u1, Block 2 initially at rest (u2 = 0)
         const v1Final = ((m1 - restitution * m2) * u1) / (m1 + m2);

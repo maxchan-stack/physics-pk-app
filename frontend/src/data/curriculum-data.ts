@@ -26,7 +26,7 @@ export const GRADE_CONFIG: Record<
   grade10: {
     label: '高一必修物理',
     shortLabel: '高一必修',
-    subtitle: '高中必修物理（學測自然科核心・含 40 題純觀念與 60 題近 6 年學測題）',
+    subtitle: '高中必修物理（學測自然科核心・含 40 題純觀念與 60 題近 6 年仿學測題）',
     badge: '學測核心・180 題',
   },
   grade11: {
@@ -43,7 +43,7 @@ export const GRADE_CONFIG: Record<
   },
 };
 
-/** 108 課綱三年段 16 章節清單（16 章基礎與純觀念題 480 題 + 近 6 年學測歷屆 60 題，全庫共 540 題） */
+/** 108 課綱三年段 16 章節清單（16 章基礎與純觀念題 480 題 + 近 6 年仿學測 60 題，全庫共 540 題） */
 export const CHAPTER_LIST: ChapterInfo[] = [
   // ================= 高二：選修物理 I & II (7 章，共 140 題) =================
   {
@@ -948,13 +948,57 @@ export const CONCEPT_LESSONS: ConceptLesson[] = [
   },
 ];
 
+
+/**
+ * 答案位置均衡（deterministic）：依「章節＋題型」分組（仿學測依年度），
+ * 以題目 id 的 FNV hash 固定排序，輪流指定正確答案位置 A/B/C/D，
+ * 只將正確選項與目標位置選項交換，不改題意與其他選項相對順序。
+ * 選項含位置參照（以上皆是、①②等）者跳過，避免交換後語意錯誤。
+ */
+function balanceAnswerPositions(questions: PhysicsQuestion[]): PhysicsQuestion[] {
+  const hash = (s: string): number => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  };
+  const positional = /以上皆|以上都|皆是|皆非|①|②|③|④|前者|後者/;
+  const groups = new Map<string, PhysicsQuestion[]>();
+  for (const q of questions) {
+    const key = q.gsatYear
+      ? `gsat-${q.gsatYear}`
+      : `${q.chapterId}-${q.isConceptual ? 'concept' : 'exam'}`;
+    const arr = groups.get(key) ?? [];
+    arr.push(q);
+    groups.set(key, arr);
+  }
+  const result = new Map<string, PhysicsQuestion>();
+  for (const [key, group] of groups) {
+    const offset = hash(key) % 4;
+    const sorted = [...group].sort((a, b) => hash(a.id) - hash(b.id));
+    sorted.forEach((q, i) => {
+      const target = (i + offset) % 4;
+      if (target === q.correctIndex || q.options.some((o) => positional.test(o))) {
+        result.set(q.id, q);
+        return;
+      }
+      const options = [...q.options] as PhysicsQuestion['options'];
+      [options[target], options[q.correctIndex]] = [options[q.correctIndex], options[target]];
+      result.set(q.id, { ...q, options, correctIndex: target });
+    });
+  }
+  return questions.map((q) => result.get(q.id) ?? q);
+}
+
 /**
  * 108 課綱高中三年段物理完整題庫 (共 540 題)
- * - 高一必修物理 (Ch1 ~ Ch4)：180 題（含 40 題純觀念題與 60 題近 6 年學測歷屆試題）
+ * - 高一必修物理 (Ch1 ~ Ch4)：180 題（含 40 題純觀念題與 60 題依近 6 年學測趨勢自編仿題）
  * - 高二選修物理 I & II (Ch1 ~ Ch7)：210 題（含 70 題純觀念題）
  * - 高三選修物理 III ~ V (Ch1 ~ Ch5)：150 題（含 50 題純觀念題）
  */
-export const QUESTION_BANK: PhysicsQuestion[] = [
+export const QUESTION_BANK: PhysicsQuestion[] = balanceAnswerPositions([
   ...QUESTIONS_GRADE_11_PART1,
   ...QUESTIONS_GRADE_11_PART2,
   ...QUESTIONS_GRADE_10,
@@ -964,9 +1008,9 @@ export const QUESTION_BANK: PhysicsQuestion[] = [
   ...CONCEPT_QUESTIONS_GRADE_10,
   ...CONCEPT_QUESTIONS_GRADE_11,
   ...CONCEPT_QUESTIONS_GRADE_12,
-  // 60 題近 6 年（110~115）學測物理歷屆精選
+  // 60 題依近 6 年（110~115）學測趨勢自編仿題（非歷屆真題）
   ...GSAT_PAST6YEARS_QUESTIONS,
-];
+]);
 
 export const GSAT_YEARS = [115, 114, 113, 112, 111, 110] as const;
 export type GsatFilterMode = 'all' | 'chapter' | 115 | 114 | 113 | 112 | 111 | 110;
@@ -985,7 +1029,7 @@ export function getQuestionsByChapter(chapterId: string, onlyConceptual = false)
 }
 
 /**
- * 取得近 6 年（110~115 學年度）歷屆學測物理測驗題組
+ * 取得依近 6 年（110~115 學年度）學測趨勢自編之仿學測題組
  * @param filter 篩選模式：'all'=近6年綜合、'chapter'=優先該章節學測題並補齊至10題、或指定學年度
  * @param chapterId 當 filter 為 'chapter' 時之目標章節代號
  */
@@ -993,26 +1037,28 @@ export function getGsatQuestions(
   filter: GsatFilterMode = 'all',
   chapterId?: string
 ): PhysicsQuestion[] {
+  // 一律取自已做答案位置均衡的 QUESTION_BANK，避免繞過均衡
+  const pool = QUESTION_BANK.filter((q) => q.gsatYear !== undefined);
   if (filter === 'all') {
-    return GSAT_PAST6YEARS_QUESTIONS;
+    return pool;
   }
 
   if (filter === 'chapter') {
     if (!chapterId) {
-      return GSAT_PAST6YEARS_QUESTIONS;
+      return pool;
     }
-    const matched = GSAT_PAST6YEARS_QUESTIONS.filter((q) => q.chapterId === chapterId);
+    const matched = pool.filter((q) => q.chapterId === chapterId);
     if (matched.length === 0) {
-      return GSAT_PAST6YEARS_QUESTIONS;
+      return pool;
     }
     if (matched.length >= 10) {
       return matched;
     }
-    const others = GSAT_PAST6YEARS_QUESTIONS.filter((q) => q.chapterId !== chapterId);
+    const others = pool.filter((q) => q.chapterId !== chapterId);
     return [...matched, ...others.slice(0, 10 - matched.length)];
   }
 
-  return GSAT_PAST6YEARS_QUESTIONS.filter((q) => q.gsatYear === filter);
+  return pool.filter((q) => q.gsatYear === filter);
 }
 
 /**

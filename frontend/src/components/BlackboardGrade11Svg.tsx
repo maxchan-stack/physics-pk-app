@@ -232,22 +232,30 @@ export function renderGrade11BlackboardSvg(
             鉛直上拋與自由落體時空對稱性
           </text>
           <line x1="28" y1="136" x2="218" y2="136" stroke="#A8B5A4" strokeWidth="2" />
-          {/* 對稱上升下落拋物線視覺展開 */}
-          <path d="M 62 136 Q 118 14 174 136" fill="none" stroke="#f7cf46" strokeWidth="2.6" strokeDasharray="5 3" />
-          <circle cx="118" cy="75" r="5" fill="#ffffff" />
-          <text x="118" y="62" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">最高點 v = 0</text>
-          <line x1="118" y1="75" x2="118" y2="104" stroke="#ff8585" strokeWidth="2.6" />
-          <polygon points="118,111 113,102 123,102" fill="#ff8585" />
-          <text x="126" y="100" fill="#ff9494" fontSize="11" fontWeight="700">a = g ↓</text>
+          {/* 鉛直上拋軌跡為同一條鉛直線 x=110（灰虛線）；上升／下降球左右錯開僅為示意 */}
+          <line x1="110" y1="136" x2="110" y2="48" stroke="#9ca3af" strokeWidth="2.4" strokeDasharray="5 3" />
+          <circle cx="110" cy="48" r="5" fill="#ffffff" />
+          <text x="110" y="38" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">最高點 v = 0</text>
+          <line x1="150" y1="52" x2="150" y2="80" stroke="#ff8585" strokeWidth="2.6" />
+          <polygon points="150,87 145,78 155,78" fill="#ff8585" />
+          <text x="158" y="74" fill="#ff9494" fontSize="11" fontWeight="700">a = g ↓</text>
 
-          {/* 同高度對稱虛線 */}
-          <line x1="76" y1="98" x2="160" y2="98" stroke="#5e9eff" strokeWidth="1.4" strokeDasharray="3 2" />
-          <circle cx="80" cy="98" r="4" fill="#6ee7b7" />
-          <circle cx="156" cy="98" r="4" fill="#5e9eff" />
-          <text x="58" y="96" fill="#6ee7b7" fontSize="10.5" textAnchor="end">v₀↑</text>
-          <text x="176" y="96" fill="#5e9eff" fontSize="10.5">v₀↓</text>
+          {/* 同高度 y=92：上升 v↑ 與下降 v↓ 等長（皆 28，含箭頭至尖端皆 35） */}
+          <line x1="70" y1="92" x2="150" y2="92" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="3 2" />
+          <circle cx="96" cy="92" r="4.5" fill="#f7cf46" />
+          <line x1="96" y1="92" x2="96" y2="64" stroke="#5e9eff" strokeWidth="2.6" />
+          <polygon points="96,57 91,66 101,66" fill="#5e9eff" />
+          <text x="88" y="72" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="end">v↑</text>
+          <circle cx="124" cy="92" r="4.5" fill="#f7cf46" />
+          <line x1="124" y1="92" x2="124" y2="120" stroke="#5e9eff" strokeWidth="2.6" />
+          <polygon points="124,127 119,118 129,118" fill="#5e9eff" />
+          <text x="132" y="116" fill="#5e9eff" fontSize="11" fontWeight="700">v↓</text>
+          <text x="62" y="72" fill="#EAECE4" fontSize="10" textAnchor="middle">上升</text>
+          <text x="160" y="116" fill="#EAECE4" fontSize="10" textAnchor="middle">下降</text>
+          <circle cx="110" cy="136" r="3.5" fill="#ffffff" />
+          <text x="58" y="128" fill="#A8B5A4" fontSize="9.5" textAnchor="middle">同一鉛直線（錯開示意）</text>
           <text x="118" y="152" fill="#d1fae5" fontSize="10.5" textAnchor="middle">
-            同高度速率等大：t_上 = t_下 = v₀/g
+            同高 |v↑| = |v↓|；t_上 = t_下 = v₀/g
           </text>
 
           {/* 右側秒殺關係式 */}
@@ -272,18 +280,37 @@ export function renderGrade11BlackboardSvg(
           <line x1="22" y1="134" x2="262" y2="134" stroke="#A8B5A4" strokeWidth="2" />
           <text x="52" y="92" fill="#EAECE4" fontSize="11" textAnchor="middle">H</text>
 
-          {/* 初速 v0 與拋物線 */}
-          <line x1="74" y1="42" x2="112" y2="42" stroke="#5e9eff" strokeWidth="2.8" />
-          <polygon points="118,42 109,38 109,46" fill="#5e9eff" />
+          {/* 初速 v₀（長 44）與真拋物線 y-42 = 92·((x-74)/144)²，座標逐點實算，灰虛線軌跡 */}
+          <line x1="74" y1="42" x2="118" y2="42" stroke="#5e9eff" strokeWidth="2.8" />
+          <polygon points="124,42 115,38 115,46" fill="#5e9eff" />
           <text x="98" y="34" fill="#5e9eff" fontSize="11" fontWeight="700" textAnchor="middle">v₀</text>
-          <path d="M 74 42 Q 164 44 218 134" fill="none" stroke="#f7cf46" strokeWidth="2.6" />
+          <polyline points="74,42.0 86,42.6 98,44.6 110,47.8 122,52.2 134,58.0 146,65.0 158,73.3 170,82.9 182,93.8 194,105.9 206,119.3 218,134.0" fill="none" stroke="#9ca3af" strokeWidth="2.4" strokeDasharray="5 3" />
 
-          {/* 位移正中點與切線反向延伸定理 */}
-          <line x1="146" y1="42" x2="218" y2="134" stroke="#ff8585" strokeWidth="1.6" strokeDasharray="4 3" />
-          <line x1="74" y1="42" x2="218" y2="134" stroke="#6ee7b7" strokeWidth="1.4" strokeDasharray="3 3" />
+          {/* 落點 (218,134) 切線斜率 dy/dx = 2·92/144 = 1.278；切線反向延伸交拋出高度於 x/2 點 (146,42) */}
+          <line x1="146" y1="42" x2="174" y2="77.8" stroke="#ff8585" strokeWidth="1.6" strokeDasharray="4 3" />
           <circle cx="146" cy="42" r="4" fill="#ff8585" />
           <text x="150" y="34" fill="#ff9494" fontSize="10.5" fontWeight="700">x / 2</text>
-          <text x="224" y="128" fill="#f7cf46" fontSize="10.5">θ</text>
+          {/* 位移線與位移角 α（tanα = 92/144） */}
+          <line x1="74" y1="42" x2="218" y2="134" stroke="#6ee7b7" strokeWidth="1.4" strokeDasharray="3 3" />
+          <path d="M 98 42 A 24 24 0 0 1 94.2 54.9" fill="none" stroke="#6ee7b7" strokeWidth="1.4" />
+          <text x="104" y="58" fill="#6ee7b7" fontSize="10.5" fontWeight="700">α</text>
+
+          {/* 落點速度分解（向量尾端 T=(174,77.8) 在切線上、尖端在落點，避免箭頭穿入地面）：
+              v_x = v₀（長 44，與初速箭頭等長），v_y = gt（長 56.2，v_y/v_x = 1.278 = 切線斜率） */}
+          <line x1="174" y1="77.8" x2="210" y2="77.8" stroke="#5e9eff" strokeWidth="2.4" strokeDasharray="4 2" />
+          <polygon points="218,77.8 209,73.8 209,81.8" fill="#5e9eff" />
+          <text x="196" y="70" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="middle">v_x = v₀</text>
+          <line x1="218" y1="77.8" x2="218" y2="126" stroke="#5e9eff" strokeWidth="2.4" strokeDasharray="4 2" />
+          <polygon points="218,134 214,125 222,125" fill="#5e9eff" />
+          <text x="224" y="110" fill="#5e9eff" fontSize="10" fontWeight="700">v_y=gt</text>
+          {/* v_x ⊥ v_y 直角記號於分量矩形角點 (218,77.8) */}
+          <polyline points="209,77.8 209,86.8 218,86.8" fill="none" stroke="#EAECE4" strokeWidth="1.2" />
+          {/* 合速度 v 沿落點切線，速度角 θ 弧（tanθ = v_y/v_x = 1.278，θ ≈ 52°） */}
+          <line x1="174" y1="77.8" x2="218" y2="134" stroke="#5e9eff" strokeWidth="2.8" />
+          <polygon points="218,134 206.5,129.2 213.2,123.9" fill="#5e9eff" />
+          <path d="M 194 77.8 A 20 20 0 0 1 186.3 93.5" fill="none" stroke="#f7cf46" strokeWidth="1.6" />
+          <text x="198" y="92" fill="#f7cf46" fontSize="11" fontWeight="700">θ</text>
+          <text x="186" y="114" fill="#5e9eff" fontSize="11" fontWeight="700">v</text>
           <text x="108" y="148" fill="#6ee7b7" fontSize="10.8" fontWeight="600" textAnchor="middle">
             速度角 tanθ = 2 × 位移角 tanα
           </text>
@@ -306,16 +333,16 @@ export function renderGrade11BlackboardSvg(
           <line x1="40" y1="132" x2="386" y2="132" stroke="#A8B5A4" strokeWidth="2" />
           <line x1="52" y1="20" x2="52" y2="136" stroke="#A8B5A4" strokeWidth="1.4" strokeDasharray="4 4" />
           {/* 互餘角軌道 (90°-θ，較高較窄但射程相同) */}
-          <path d="M 52 132 Q 205 -52 358 132" fill="none" stroke="#5e9eff" strokeWidth="1.7" strokeDasharray="4 3" opacity="0.7" />
+          <path d="M 52 132 Q 205 -52 358 132" fill="none" stroke="#9ca3af" strokeWidth="1.7" strokeDasharray="4 3" opacity="0.55" />
           <text x="160" y="34" fill="#5e9eff" fontSize="10.5" opacity="0.9">90°-θ（等射程）</text>
           {/* 主拋物線軌跡 */}
-          <path d="M 52 132 Q 205 -12 358 132" fill="none" stroke="#f7cf46" strokeWidth="2.8" />
+          <path d="M 52 132 Q 205 -12 358 132" fill="none" stroke="#9ca3af" strokeWidth="2.4" strokeDasharray="5 3" />
           {/* 初速度向量 */}
           <line x1="52" y1="132" x2="104" y2="76" stroke="#5e9eff" strokeWidth="3" />
           <polygon points="110,70 96,75 106,84" fill="#5e9eff" />
           <text x="102" y="64" fill="#5e9eff" fontSize="12.5" fontWeight="600">v₀ (仰角 θ)</text>
           {/* 最高點速度與重力 */}
-          <circle cx="205" cy="60" r="5" fill="#f7cf46" />
+          <circle cx="205" cy="60" r="5" fill="#ffffff" />
           <line x1="205" y1="60" x2="256" y2="60" stroke="#4f8df9" strokeWidth="2.8" />
           <polygon points="264,60 252,54 252,66" fill="#4f8df9" />
           <text x="275" y="48" fill="#5e9eff" fontSize="12" textAnchor="middle">
@@ -337,7 +364,7 @@ export function renderGrade11BlackboardSvg(
             簡諧運動 (SHM) 為等速率圓周在直徑上的投影
           </text>
           {/* 左側參考圓 */}
-          <circle cx="88" cy="82" r="46" fill="none" stroke="#5e9eff" strokeWidth="2" />
+          <circle cx="88" cy="82" r="46" fill="none" stroke="#9ca3af" strokeWidth="2" strokeDasharray="5 3" />
           <line x1="34" y1="82" x2="142" y2="82" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="3 3" />
           <line x1="88" y1="28" x2="88" y2="136" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="3 3" />
           {/* 30° 參考位置 */}
@@ -376,9 +403,9 @@ export function renderGrade11BlackboardSvg(
       return (
         <svg viewBox="0 0 420 165" className="w-full h-auto select-none">
           <line x1="35" y1="120" x2="385" y2="120" stroke="#A8B5A4" strokeWidth="2" />
-          <line x1="45" y1="82" x2="108" y2="82" stroke="#f7cf46" strokeWidth="3.5" />
-          <polygon points="118,82 104,74 104,90" fill="#f7cf46" />
-          <text x="76" y="68" fill="#f7cf46" fontSize="14" fontWeight="700" textAnchor="middle">
+          <line x1="45" y1="82" x2="108" y2="82" stroke="#ff8585" strokeWidth="3.5" />
+          <polygon points="118,82 104,74 104,90" fill="#ff8585" />
+          <text x="76" y="68" fill="#ff9494" fontSize="14" fontWeight="700" textAnchor="middle">
             外力 F
           </text>
           <rect x="120" y="52" width="76" height="68" rx="4" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="2" />
@@ -389,9 +416,9 @@ export function renderGrade11BlackboardSvg(
           <text x="247" y="84" fill="#ffffff" fontSize="15" fontWeight="700" textAnchor="middle">
             m₂
           </text>
-          <line x1="198" y1="82" x2="235" y2="82" stroke="#5e9eff" strokeWidth="3" />
-          <polygon points="244,82 232,75 232,89" fill="#5e9eff" />
-          <text x="354" y="65" fill="#5e9eff" fontSize="12.5" fontWeight="600" textAnchor="middle">
+          <line x1="198" y1="82" x2="235" y2="82" stroke="#f7cf46" strokeWidth="3" />
+          <polygon points="244,82 232,75 232,89" fill="#f7cf46" />
+          <text x="354" y="65" fill="#f7cf46" fontSize="12.5" fontWeight="600" textAnchor="middle">
             內力 N = [m₂/(m₁+m₂)] F
           </text>
           <text x="210" y="145" fill="#f7cf46" fontSize="13" textAnchor="middle">
@@ -458,7 +485,7 @@ export function renderGrade11BlackboardSvg(
           <circle cx="78" cy="78" r="3" fill="#ffffff" />
           <line x1="78" y1="78" x2="116" y2="78" stroke="#f7cf46" strokeWidth="1.8" />
           <text x="97" y="72" fill="#f7cf46" fontSize="10.5" textAnchor="middle">R</text>
-          <circle cx="78" cy="78" r="54" fill="none" stroke="#5e9eff" strokeWidth="1.5" strokeDasharray="4 3" />
+          <circle cx="78" cy="78" r="54" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
           <text x="78" y="102" fill="#d1fae5" fontSize="10" textAnchor="middle">地心 g=0</text>
           <text x="86" y="148" fill="#5e9eff" fontSize="10.5" textAnchor="middle">
             給密度 ρ 用 g = (4/3)πGρR ∝ ρR
@@ -491,8 +518,8 @@ export function renderGrade11BlackboardSvg(
           <text x="102" y="18" fill="#f7cf46" fontSize="11.5" fontWeight="700" textAnchor="middle">
             雙星系統（繞共同質心 O 同步）
           </text>
-          <circle cx="102" cy="76" r="24" fill="none" stroke="#f7cf46" strokeWidth="1.4" strokeDasharray="4 3" />
-          <circle cx="102" cy="76" r="46" fill="none" stroke="#5e9eff" strokeWidth="1.4" strokeDasharray="4 3" />
+          <circle cx="102" cy="76" r="24" fill="none" stroke="#9ca3af" strokeWidth="1.4" strokeDasharray="4 3" />
+          <circle cx="102" cy="76" r="46" fill="none" stroke="#9ca3af" strokeWidth="1.4" strokeDasharray="4 3" />
           <line x1="78" y1="76" x2="148" y2="76" stroke="#A8B5A4" strokeWidth="1.5" />
           <circle cx="102" cy="76" r="3" fill="#ffffff" />
           <text x="102" y="69" fill="#ffffff" fontSize="10" textAnchor="middle">O</text>
@@ -571,10 +598,10 @@ export function renderGrade11BlackboardSvg(
           {/* 人向右走、船向左退 */}
           <circle cx="332" cy="60" r="6" fill="#6ee7b7" />
           <line x1="332" y1="66" x2="332" y2="88" stroke="#6ee7b7" strokeWidth="3" />
-          <line x1="340" y1="74" x2="364" y2="74" stroke="#6ee7b7" strokeWidth="2.2" />
-          <polygon points="370,74 361,70 361,78" fill="#6ee7b7" />
-          <line x1="290" y1="97" x2="256" y2="97" stroke="#ff8585" strokeWidth="2.2" />
-          <polygon points="250,97 259,93 259,101" fill="#ff8585" />
+          <line x1="340" y1="74" x2="364" y2="74" stroke="#5e9eff" strokeWidth="2.2" />
+          <polygon points="370,74 361,70 361,78" fill="#5e9eff" />
+          <line x1="290" y1="97" x2="256" y2="97" stroke="#5e9eff" strokeWidth="2.2" />
+          <polygon points="250,97 259,93 259,101" fill="#5e9eff" />
           <text x="312" y="138" fill="#ffffff" fontSize="10.8" textAnchor="middle">
             Δx_船 = [ m_人 / (m_人 + M_船) ] L
           </text>
@@ -591,20 +618,20 @@ export function renderGrade11BlackboardSvg(
             鉛直圓周臨界條件與能量守恆
           </text>
           {/* 鉛直圓軌道 */}
-          <circle cx="106" cy="84" r="46" fill="none" stroke="#A8B5A4" strokeWidth="2.2" />
+          <circle cx="106" cy="84" r="46" fill="none" stroke="#9ca3af" strokeWidth="2.2" strokeDasharray="5 3" />
           <circle cx="106" cy="84" r="2.5" fill="#A8B5A4" />
           <line x1="106" y1="84" x2="140" y2="52" stroke="#A8B5A4" strokeWidth="1.2" strokeDasharray="3 2" />
           <text x="128" y="72" fill="#A8B5A4" fontSize="10.5">R</text>
           {/* 最高點球 */}
           <circle cx="106" cy="38" r="6" fill="#ff8585" />
-          <line x1="106" y1="38" x2="72" y2="38" stroke="#ff8585" strokeWidth="2.2" />
-          <polygon points="65,38 75,34 75,42" fill="#ff8585" />
-          <text x="58" y="34" fill="#ff9494" fontSize="10.5" fontWeight="700" textAnchor="end">v_頂=√(gR)</text>
+          <line x1="106" y1="38" x2="72" y2="38" stroke="#5e9eff" strokeWidth="2.2" />
+          <polygon points="65,38 75,34 75,42" fill="#5e9eff" />
+          <text x="58" y="34" fill="#5e9eff" fontSize="10.5" fontWeight="700" textAnchor="end">v_頂=√(gR)</text>
           {/* 最低點球 */}
           <circle cx="106" cy="130" r="6" fill="#f7cf46" />
-          <line x1="106" y1="130" x2="148" y2="130" stroke="#f7cf46" strokeWidth="2.5" />
-          <polygon points="155,130 145,126 145,134" fill="#f7cf46" />
-          <text x="160" y="134" fill="#f7cf46" fontSize="10.5" fontWeight="700">v_底=√(5gR)</text>
+          <line x1="106" y1="130" x2="148" y2="130" stroke="#5e9eff" strokeWidth="2.5" />
+          <polygon points="155,130 145,126 145,134" fill="#5e9eff" />
+          <text x="160" y="134" fill="#5e9eff" fontSize="10.5" fontWeight="700">v_底=√(5gR)</text>
 
           {/* 右側能量轉換箱 */}
           <rect x="218" y="28" width="190" height="122" rx="6" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="1.3" />
@@ -627,9 +654,9 @@ export function renderGrade11BlackboardSvg(
           <text x="32" y="34" fill="#A8B5A4" fontSize="11" fontWeight="700">撞前</text>
           <circle cx="115" cy="30" r="10" fill="#f7cf46" />
           <text x="115" y="34" fill="#3A4A3E" fontSize="10.5" fontWeight="700" textAnchor="middle">m₁</text>
-          <line x1="128" y1="30" x2="168" y2="30" stroke="#f7cf46" strokeWidth="2.4" />
-          <polygon points="174,30 165,26 165,34" fill="#f7cf46" />
-          <text x="148" y="24" fill="#f7cf46" fontSize="10">v₁</text>
+          <line x1="128" y1="30" x2="168" y2="30" stroke="#5e9eff" strokeWidth="2.4" />
+          <polygon points="174,30 165,26 165,34" fill="#5e9eff" />
+          <text x="148" y="24" fill="#5e9eff" fontSize="10">v₁</text>
           <circle cx="240" cy="30" r="11" fill="#5e9eff" />
           <text x="240" y="34" fill="#3A4A3E" fontSize="10.5" fontWeight="700" textAnchor="middle">m₂</text>
           <text x="262" y="34" fill="#EAECE4" fontSize="10.5">靜止 (v₂ = 0)</text>
@@ -651,9 +678,9 @@ export function renderGrade11BlackboardSvg(
           <text x="32" y="143" fill="#EAECE4" fontSize="10">動量守恆・黏合</text>
           <circle cx="150" cy="131" r="9" fill="#f7cf46" />
           <circle cx="168" cy="131" r="10" fill="#5e9eff" />
-          <line x1="182" y1="131" x2="212" y2="131" stroke="#ffffff" strokeWidth="2.2" />
-          <polygon points="218,131 209,127 209,135" fill="#ffffff" />
-          <text x="200" y="124" fill="#ffffff" fontSize="10">v_c</text>
+          <line x1="182" y1="131" x2="212" y2="131" stroke="#5e9eff" strokeWidth="2.2" />
+          <polygon points="218,131 209,127 209,135" fill="#5e9eff" />
+          <text x="200" y="124" fill="#5e9eff" fontSize="10">v_c</text>
           <text x="228" y="128" fill="#ff9494" fontSize="11" fontWeight="700">
             損失全部內動能！
           </text>
@@ -672,12 +699,12 @@ export function renderGrade11BlackboardSvg(
           </text>
           <rect x="30" y="32" width="136" height="84" rx="4" fill="#4A5D4E" stroke="#A8B5A4" strokeWidth="2" />
           <circle cx="62" cy="56" r="5" fill="#f7cf46" />
-          <line x1="62" y1="56" x2="92" y2="44" stroke="#f7cf46" strokeWidth="1.6" />
+          <line x1="62" y1="56" x2="92" y2="44" stroke="#5e9eff" strokeWidth="1.6" />
           <circle cx="136" cy="70" r="5" fill="#5e9eff" />
           <line x1="136" y1="70" x2="162" y2="58" stroke="#5e9eff" strokeWidth="1.6" />
-          <line x1="162" y1="58" x2="138" y2="46" stroke="#ff8585" strokeWidth="1.6" />
+          <line x1="162" y1="58" x2="138" y2="46" stroke="#5e9eff" strokeWidth="1.6" />
           <circle cx="88" cy="96" r="5" fill="#6ee7b7" />
-          <line x1="88" y1="96" x2="60" y2="108" stroke="#6ee7b7" strokeWidth="1.6" />
+          <line x1="88" y1="96" x2="60" y2="108" stroke="#5e9eff" strokeWidth="1.6" />
           <text x="98" y="135" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
             P = ⅓ ρ v_rms² ｜ PV = nRT
           </text>
