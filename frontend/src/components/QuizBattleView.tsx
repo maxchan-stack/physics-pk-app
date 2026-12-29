@@ -156,7 +156,7 @@ export function QuizBattleView({
               {playerNickname.trim() || '挑戰者'}
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-hand text-[44px] font-bold leading-none text-[#46594B] tabular-nums">
+              <span className="font-hand text-[clamp(34px,11vw,44px)] font-bold leading-none text-[#46594B] tabular-nums">
                 {playerScore}
               </span>
               {lastScoreDelta !== null && lastScoreDelta > 0 && (
@@ -189,7 +189,7 @@ export function QuizBattleView({
               {mode === 'room_pk' && !realOpponentName && (
                 <span className="text-[13px] font-medium text-neutral-400">等待同步</span>
               )}
-              <span className="font-hand text-[44px] font-bold leading-none text-[#A87C6B] tabular-nums">
+              <span className="font-hand text-[clamp(34px,11vw,44px)] font-bold leading-none text-[#A87C6B] tabular-nums">
                 {isSoloOrDrill ? `${currentIndex + 1}/${totalQuestions}` : botScore}
               </span>
             </div>
@@ -218,7 +218,7 @@ export function QuizBattleView({
       </div>
 
       {/* 題目主卡片 */}
-      <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-5 shadow-sm relative">
+      <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 min-[400px]:p-5 shadow-sm relative">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="text-[17px] text-neutral-600 font-medium flex items-center gap-1.5 flex-wrap">
             <span>
@@ -239,7 +239,7 @@ export function QuizBattleView({
             )}
           </div>
 
-          <span className="px-2.5 py-0.5 rounded-full bg-[#E8EAE3] border border-[#D8DCD0] text-[#46594B] text-[14.5px] font-bold">
+          <span className="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-[#E8EAE3] border border-[#D8DCD0] text-[#46594B] text-[14.5px] font-bold">
             {question.chapterCode} {question.chapterTitle}
           </span>
 

@@ -77,7 +77,7 @@ function formatScopeLabel(
   if (quizType === 'gsat') {
     if (typeof gsatFilter === 'number') return `🏆 仿${gsatFilter}學測`;
     if (gsatFilter === 'chapter') return `🏆 ${chTitle}・本章仿學測`;
-    return '🏆 仿學測近6年綜合';
+    return '<span className="block text-[19px] leading-none mb-1">🏆</span>仿學測近6年綜合';
   }
   if (quizType === 'conceptual') {
     return `💡 ${chTitle}・純觀念`;
@@ -101,7 +101,7 @@ function Pill({
     <button
       type="button"
       onClick={onClick}
-      className={`py-2.5 px-2 rounded-xl text-[15px] font-bold border transition-all flex flex-col items-center justify-center leading-tight ${
+      className={`py-2.5 px-1 rounded-xl text-[15px] whitespace-nowrap font-bold border transition-all flex flex-col items-center justify-center leading-tight ${
         active
           ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
           : 'bg-white text-neutral-700 border-[#DDD8CE] hover:bg-[#EFEDE6]'
@@ -497,7 +497,7 @@ export function HomeView({
         <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           QUICK QUIZ
         </div>
-        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[clamp(22px,6.9vw,29px)] font-bold text-[#2E2E2A] leading-tight">
           選擇模式與範圍
         </h1>
         <p className="text-[15px] text-neutral-500 mt-0.5">
@@ -527,13 +527,13 @@ export function HomeView({
           <h2 className="text-[15px] font-bold text-[#46594B] mb-1.5">① 遊玩模式</h2>
           <div className="grid grid-cols-3 gap-1.5">
             <Pill active={playMode === 'bot_pk'} onClick={() => setPlayMode('bot_pk')}>
-              🤖 挑戰電腦
+              <span className="block text-[19px] leading-none mb-1">🤖</span>挑戰電腦
             </Pill>
             <Pill active={playMode === 'solo_timer'} onClick={() => setPlayMode('solo_timer')}>
-              ⏱️ 單人計時
+              <span className="block text-[19px] leading-none mb-1">⏱️</span>單人計時
             </Pill>
             <Pill active={playMode === 'room_pk'} onClick={() => setPlayMode('room_pk')}>
-              🏠 好友對戰
+              <span className="block text-[19px] leading-none mb-1">🏠</span>好友對戰
             </Pill>
           </div>
         </section>
@@ -543,13 +543,13 @@ export function HomeView({
           <h2 className="text-[15px] font-bold text-[#46594B] mb-1.5">② 題目類型</h2>
           <div className="grid grid-cols-3 gap-1.5">
             <Pill active={quizType === 'conceptual'} onClick={() => setQuizType('conceptual')} sub="免計算">
-              💡 觀念
+              <span className="block text-[19px] leading-none mb-1">💡</span>觀念
             </Pill>
             <Pill active={quizType === 'standard'} onClick={() => setQuizType('standard')} sub="含計算">
-              🎯 段考
+              <span className="block text-[19px] leading-none mb-1">🎯</span>段考
             </Pill>
             <Pill active={quizType === 'gsat'} onClick={() => setQuizType('gsat')} sub="110~115">
-              🏆 仿學測
+              <span className="block text-[19px] leading-none mb-1">🏆</span>仿學測
             </Pill>
           </div>
         </section>
@@ -591,7 +591,7 @@ export function HomeView({
                     key={gradeKey}
                     type="button"
                     onClick={() => handleGradeSwitch(gradeKey)}
-                    className={`py-1.5 rounded-lg text-[14.5px] font-bold transition-all ${
+                    className={`py-1.5 px-0.5 whitespace-nowrap rounded-lg text-[14.5px] font-bold transition-all ${
                       selectedGrade === gradeKey
                         ? 'bg-[#46594B] text-white shadow-sm'
                         : 'text-neutral-700 hover:bg-white/70'

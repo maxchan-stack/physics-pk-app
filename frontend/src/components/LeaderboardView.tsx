@@ -54,7 +54,7 @@ export function LeaderboardView({
         <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           LEADERBOARD
         </div>
-        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[clamp(22px,6.9vw,29px)] font-bold text-[#2E2E2A] leading-tight">
           物理排行榜
         </h1>
       </header>
