@@ -261,14 +261,14 @@ export function App(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-grid-paper text-[#2E2E2A] flex flex-col font-sans">
+    <div className="min-h-[100dvh] bg-grid-paper text-[#2E2E2A] flex flex-col font-sans">
       {/* 頂部橫幅：站名與玩家暱稱 */}
       <header className="sticky top-0 z-30 bg-[#5B7263] text-white border-b border-[#37473B] shadow-sm">
-        <div className="max-w-[520px] mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div className="max-w-[520px] mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => handleSelectTab('lobby')}
-            className="text-[20px] font-bold tracking-wide text-white"
+            className="text-[20px] font-bold tracking-wide text-white whitespace-nowrap !min-h-[40px]"
           >
             物理試試看
           </button>
@@ -283,7 +283,7 @@ export function App(): React.ReactElement {
                 setIsNamePanelOpen(true);
               }
             }}
-            className={`px-3 py-1 rounded-full border text-[14.5px] font-bold transition-colors max-w-[165px] truncate ${
+            className={`px-3 py-1 !min-h-[40px] whitespace-nowrap rounded-full border text-[14.5px] font-bold transition-colors max-w-[165px] truncate ${
               quizSession.playerNickname.trim()
                 ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white'
                 : 'bg-amber-300 border-amber-200 text-[#3a2a00]'

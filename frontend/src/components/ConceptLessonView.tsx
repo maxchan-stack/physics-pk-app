@@ -139,7 +139,7 @@ export function ConceptLessonView({
         <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           CONCEPT BLACKBOARD
         </div>
-        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[clamp(22px,6.9vw,29px)] font-bold text-[#2E2E2A] leading-tight">
           {currentLesson.code} <MathText text={currentLesson.title} />
         </h1>
       </header>

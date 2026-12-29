@@ -1251,7 +1251,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         {simType === 'vernier' && (
           <label className="flex items-center justify-between gap-3">
             <span className="font-semibold text-[#37473B] whitespace-nowrap">待測物寬度：{vernierMm.toFixed(2)} mm</span>
-            <input type="range" min={0} max={28} step={0.05} value={vernierMm} onChange={(e) => setVernierMm(Number(e.target.value))} className="w-44 accent-[#46594B]" />
+            <input type="range" min={0} max={28} step={0.05} value={vernierMm} onChange={(e) => setVernierMm(Number(e.target.value))} className="w-44 min-w-0 flex-1 accent-[#46594B]" />
           </label>
         )}
 
@@ -1259,15 +1259,15 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">前車等速：{vFront} m/s</span>
-              <input type="range" min={4} max={24} step={1} value={vFront} onChange={(e) => setVFront(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={4} max={24} step={1} value={vFront} onChange={(e) => setVFront(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">後車加速度：{aRear} m/s²</span>
-              <input type="range" min={1} max={10} step={0.5} value={aRear} onChange={(e) => setARear(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={1} max={10} step={0.5} value={aRear} onChange={(e) => setARear(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">初始間距：{gap0} m</span>
-              <input type="range" min={5} max={60} step={5} value={gap0} onChange={(e) => setGap0(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={5} max={60} step={5} value={gap0} onChange={(e) => setGap0(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
           </>
         )}
@@ -1276,11 +1276,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">上拋初速 v₀：{vertV0} m/s</span>
-              <input type="range" min={10} max={40} step={1} value={vertV0} onChange={(e) => setVertV0(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={10} max={40} step={1} value={vertV0} onChange={(e) => setVertV0(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">重力加速度 g：{vertG.toFixed(1)} m/s²</span>
-              <input type="range" min={1.6} max={15} step={0.2} value={vertG} onChange={(e) => setVertG(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={1.6} max={15} step={0.2} value={vertG} onChange={(e) => setVertG(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
           </>
         )}
@@ -1289,15 +1289,15 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">靜水船速：{vBoat} m/s</span>
-              <input type="range" min={2} max={10} step={0.5} value={vBoat} onChange={(e) => setVBoat(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={2} max={10} step={0.5} value={vBoat} onChange={(e) => setVBoat(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">河流流速：{vRiver} m/s</span>
-              <input type="range" min={0} max={8} step={0.5} value={vRiver} onChange={(e) => setVRiver(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={0} max={8} step={0.5} value={vRiver} onChange={(e) => setVRiver(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">船頭偏上游角度：{boatAngle}°</span>
-              <input type="range" min={-45} max={60} step={5} value={boatAngle} onChange={(e) => setBoatAngle(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={-45} max={60} step={5} value={boatAngle} onChange={(e) => setBoatAngle(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
           </>
         )}
@@ -1306,11 +1306,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">拋射初速：{projV0} m/s</span>
-              <input type="range" min={14} max={42} step={2} value={projV0} onChange={(e) => setProjV0(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={14} max={42} step={2} value={projV0} onChange={(e) => setProjV0(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">拋射仰角：{projDeg}°</span>
-              <input type="range" min={15} max={75} step={5} value={projDeg} onChange={(e) => setProjDeg(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={15} max={75} step={5} value={projDeg} onChange={(e) => setProjDeg(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="inline-flex items-center gap-2 text-xs text-[#46594B] font-semibold cursor-pointer">
               <input type="checkbox" checked={showComplement} onChange={(e) => setShowComplement(e.target.checked)} className="accent-[#46594B]" />
@@ -1323,11 +1323,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">振幅 A：{(shmAmp / 10).toFixed(1)} cm</span>
-              <input type="range" min={20} max={62} step={2} value={shmAmp} onChange={(e) => setShmAmp(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={20} max={62} step={2} value={shmAmp} onChange={(e) => setShmAmp(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">角頻率 ω：{shmOmega.toFixed(1)} rad/s</span>
-              <input type="range" min={0.6} max={4.5} step={0.1} value={shmOmega} onChange={(e) => setShmOmega(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={0.6} max={4.5} step={0.1} value={shmOmega} onChange={(e) => setShmOmega(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
           </>
         )}
@@ -1336,11 +1336,11 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">斜面傾角 θ：{inclineDeg}°</span>
-              <input type="range" min={10} max={55} step={1} value={inclineDeg} onChange={(e) => setInclineDeg(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={10} max={55} step={1} value={inclineDeg} onChange={(e) => setInclineDeg(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">摩擦係數 μ：{mu.toFixed(2)}</span>
-              <input type="range" min={0} max={0.9} step={0.05} value={mu} onChange={(e) => setMu(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={0} max={0.9} step={0.05} value={mu} onChange={(e) => setMu(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
           </>
         )}
@@ -1348,7 +1348,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
         {simType === 'orbit' && (
           <label className="flex items-center justify-between gap-3">
             <span className="font-semibold text-[#37473B] whitespace-nowrap">軌道離心率 e：{ecc.toFixed(2)}</span>
-            <input type="range" min={0} max={0.8} step={0.05} value={ecc} onChange={(e) => setEcc(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+            <input type="range" min={0} max={0.8} step={0.05} value={ecc} onChange={(e) => setEcc(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
           </label>
         )}
 
@@ -1356,15 +1356,15 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">左球質量 m₁：{m1} kg</span>
-              <input type="range" min={1} max={8} step={1} value={m1} onChange={(e) => setM1(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={1} max={8} step={1} value={m1} onChange={(e) => setM1(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">右球質量 m₂：{m2} kg</span>
-              <input type="range" min={1} max={8} step={1} value={m2} onChange={(e) => setM2(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={1} max={8} step={1} value={m2} onChange={(e) => setM2(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">左球初速 u₁：{u1} m/s</span>
-              <input type="range" min={2} max={10} step={1} value={u1} onChange={(e) => setU1(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={2} max={10} step={1} value={u1} onChange={(e) => setU1(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">恢復係數 e：{restitution.toFixed(1)}（{restitution === 1 ? '彈性' : restitution === 0 ? '完全非彈性' : '部分非彈性'}）</span>
@@ -1377,7 +1377,7 @@ export function PhysicsSimCanvas({ simType }: PhysicsSimCanvasProps): React.Reac
           <>
             <label className="flex items-center justify-between gap-3">
               <span className="font-semibold text-[#37473B] whitespace-nowrap">諧音數 n：第 {harmonicN} 諧音</span>
-              <input type="range" min={1} max={6} step={1} value={harmonicN} onChange={(e) => setHarmonicN(Number(e.target.value))} className="w-40 accent-[#46594B]" />
+              <input type="range" min={1} max={6} step={1} value={harmonicN} onChange={(e) => setHarmonicN(Number(e.target.value))} className="w-40 min-w-0 flex-1 accent-[#46594B]" />
             </label>
             <label className="inline-flex items-center gap-2 text-xs text-[#46594B] font-semibold cursor-pointer">
               <input type="checkbox" checked={showComponents} onChange={(e) => setShowComponents(e.target.checked)} className="accent-[#46594B]" />

@@ -146,7 +146,7 @@ export function WeaknessMatrixView({
         <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           WEAKNESS & MISTAKES
         </div>
-        <h1 className="font-serif text-[29px] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[clamp(22px,6.9vw,29px)] font-bold text-[#2E2E2A] leading-tight">
           弱點分析與錯題本
         </h1>
         <p className="text-[15px] text-neutral-500 mt-0.5">
@@ -159,7 +159,7 @@ export function WeaknessMatrixView({
         <button
           type="button"
           onClick={() => setSubMode('matrix')}
-          className={`py-2.5 px-3 rounded-xl text-[15.5px] font-bold border transition-all ${
+          className={`py-2.5 px-1 whitespace-nowrap rounded-xl text-[clamp(13px,4.2vw,15.5px)] font-bold border transition-all ${
             subMode === 'matrix'
               ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
               : 'border-[#DDD8CE] bg-white text-neutral-600 hover:bg-[#EFEDE6]'
@@ -170,7 +170,7 @@ export function WeaknessMatrixView({
         <button
           type="button"
           onClick={() => setSubMode('mistakes')}
-          className={`py-2.5 px-3 rounded-xl text-[15.5px] font-bold border transition-all ${
+          className={`py-2.5 px-1 whitespace-nowrap rounded-xl text-[clamp(13px,4.2vw,15.5px)] font-bold border transition-all ${
             subMode === 'mistakes'
               ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
               : 'border-[#DDD8CE] bg-white text-neutral-600 hover:bg-[#EFEDE6]'
@@ -191,7 +191,7 @@ export function WeaknessMatrixView({
                   key={gKey}
                   type="button"
                   onClick={() => onSelectGrade(gKey)}
-                  className={`py-1.5 px-2 rounded-lg text-[14.5px] font-bold transition-all ${
+                  className={`py-1.5 px-0.5 whitespace-nowrap rounded-lg text-[14.5px] font-bold transition-all ${
                     isActive
                       ? 'bg-[#46594B] text-white shadow-sm'
                       : 'text-neutral-700 hover:bg-white/70'
@@ -212,7 +212,7 @@ export function WeaknessMatrixView({
           {/* 矩陣星級標頭：★ 基礎 | ★★ 段考 | ★★★ 挑戰 */}
           <div className="grid grid-cols-12 items-center mb-2">
             <div className="col-span-4 text-[13px] font-bold text-neutral-400">章節</div>
-            <div className="col-span-8 grid grid-cols-3 text-center text-[#9e6b1b] text-[14px] font-bold">
+            <div className="col-span-8 grid grid-cols-3 text-center text-[#9e6b1b] text-[clamp(12px,3.8vw,14px)] font-bold whitespace-nowrap">
               <div>★ 基礎</div>
               <div>★★ 段考</div>
               <div>★★★ 挑戰</div>
