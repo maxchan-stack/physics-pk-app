@@ -52,7 +52,7 @@ export function ResultExplanationView({
   };
 
   return (
-    <div className="pb-24 pt-5 px-4 max-w-[520px] mx-auto">
+    <div className="pb-24 pt-5 px-3 w-full max-w-none lg:max-w-[1100px] mx-auto">
       {/* 頂部結算標題 */}
       {isWaitingOpponent ? (
         <div className="text-center mb-4 animate-pop">

@@ -57,7 +57,7 @@ export function BottomNavBar({
       aria-label="行動端主導覽列"
       className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DDD8CE] shadow-[0_-4px_16px_rgba(36,85,79,0.06)] pb-safe"
     >
-      <div className="max-w-[520px] mx-auto grid grid-cols-4 px-1 py-1.5">
+      <div className="w-full max-w-none lg:max-w-[1100px] mx-auto grid grid-cols-4 px-1 py-1.5">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -80,7 +80,7 @@ export function BottomNavBar({
                   </span>
                 )}
               </div>
-              <span className="text-[13px] mt-0.5 tracking-tight">{item.label}</span>
+              <span className="text-[15px] mt-0.5 tracking-tight">{item.label}</span>
             </button>
           );
         })}

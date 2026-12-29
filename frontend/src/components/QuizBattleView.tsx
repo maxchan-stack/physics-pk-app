@@ -146,7 +146,7 @@ export function QuizBattleView({
     isTransitioning && selectedOption !== question.correctIndex;
 
   return (
-    <div className="pb-20 pt-3 px-4 max-w-[520px] mx-auto">
+    <div className="pb-20 pt-3 px-3 w-full max-w-none lg:max-w-[1100px] mx-auto">
       {/* 頂部對戰比分與題數進度條（左右統一採用題數進度基準） */}
       <div className="mb-3">
         <div className="grid grid-cols-11 items-end">
