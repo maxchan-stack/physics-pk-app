@@ -264,11 +264,11 @@ export function App(): React.ReactElement {
     <div className="min-h-[100dvh] bg-grid-paper text-[#2E2E2A] flex flex-col font-sans">
       {/* 頂部橫幅：站名與玩家暱稱 */}
       <header className="sticky top-0 z-30 bg-[#5B7263] text-white border-b border-[#37473B] shadow-sm">
-        <div className="max-w-[520px] mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <div className="w-full max-w-none lg:max-w-[1100px] mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => handleSelectTab('lobby')}
-            className="text-[20px] font-bold tracking-wide text-white whitespace-nowrap !min-h-[40px]"
+            className="text-[24px] font-bold tracking-wide text-white whitespace-nowrap !min-h-[40px]"
           >
             物理試試看
           </button>
@@ -296,7 +296,7 @@ export function App(): React.ReactElement {
         </div>
 
         {isNamePanelOpen && (
-          <div className="max-w-[520px] mx-auto px-4 pb-3 animate-pop">
+          <div className="w-full max-w-none lg:max-w-[1100px] mx-auto px-3 pb-3 animate-pop">
             <div className="bg-white rounded-xl p-2.5 flex items-center gap-2 shadow-md">
               <input
                 autoFocus

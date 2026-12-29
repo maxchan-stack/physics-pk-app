@@ -142,10 +142,10 @@ button:active:not(:disabled) {
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 大字模式（比照接機通 UI/UX：大字、少字、一眼看懂） */
-html{font-size:18px}
-body{font-size:17px;line-height:1.65}
+html{font-size:20px}
+body{font-size:19px;line-height:1.65}
 button{min-height:48px}
-input,select,textarea{font-size:17px}
+input,select,textarea{font-size:19px}
 
 /* 手機自動適應：防橫向溢出、iOS 字體自動放大、媒體不超寬 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -155,3 +155,6 @@ input[type="range"]{min-width:0}
 @media (max-width:360px){
   .px-4{padding-left:.75rem;padding-right:.75rem}
 }
+
+/* 滿版寬度：手機/平板內容貼齊螢幕，僅小邊距 */
+@media (max-width:1023px){body{width:100%}}

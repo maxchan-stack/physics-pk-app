@@ -49,12 +49,12 @@ export function LeaderboardView({
   );
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
+    <div className="pb-24 pt-4 px-3 w-full max-w-none lg:max-w-[1100px] mx-auto">
       <header className="mb-3 animate-pop">
         <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           LEADERBOARD
         </div>
-        <h1 className="font-serif text-[clamp(22px,6.9vw,29px)] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[clamp(30px,7.5vw,42px)] font-bold text-[#2E2E2A] leading-tight">
           物理排行榜
         </h1>
       </header>

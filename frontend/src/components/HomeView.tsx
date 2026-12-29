@@ -101,7 +101,7 @@ function Pill({
     <button
       type="button"
       onClick={onClick}
-      className={`py-2.5 px-1 rounded-xl text-[15px] whitespace-nowrap font-bold border transition-all flex flex-col items-center justify-center leading-tight ${
+      className={`py-3 px-1 rounded-xl text-[18px] whitespace-nowrap font-bold border transition-all flex flex-col items-center justify-center leading-tight ${
         active
           ? 'bg-[#46594B] text-white border-[#46594B] shadow-sm'
           : 'bg-white text-neutral-700 border-[#DDD8CE] hover:bg-[#EFEDE6]'
@@ -492,15 +492,15 @@ export function HomeView({
       : '開始段考練習（10 題）';
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-[520px] mx-auto">
+    <div className="pb-24 pt-4 px-3 w-full max-w-none lg:max-w-[1100px] mx-auto">
       <header className="mb-3 animate-pop">
         <div className="text-[13px] font-bold tracking-[0.15em] text-[#A87C6B] uppercase mb-0.5">
           QUICK QUIZ
         </div>
-        <h1 className="font-serif text-[clamp(22px,6.9vw,29px)] font-bold text-[#2E2E2A] leading-tight">
+        <h1 className="font-serif text-[clamp(30px,7.5vw,42px)] font-bold text-[#2E2E2A] leading-tight">
           選擇模式與範圍
         </h1>
-        <p className="text-[15px] text-neutral-500 mt-0.5">
+        <p className="text-[17px] text-neutral-500 mt-0.5">
           全庫 {QUESTION_BANK.length} 題・每題 2 分鐘作答時間
         </p>
       </header>
@@ -524,7 +524,7 @@ export function HomeView({
       <div className="rounded-2xl border border-[#DDD8CE] border-t-[3.5px] border-t-[#46594B] bg-white p-4 shadow-sm space-y-4">
         {/* 步驟 1：遊玩模式 */}
         <section>
-          <h2 className="text-[15px] font-bold text-[#46594B] mb-1.5">① 遊玩模式</h2>
+          <h2 className="text-[18px] font-bold text-[#46594B] mb-1.5">① 遊玩模式</h2>
           <div className="grid grid-cols-3 gap-1.5">
             <Pill active={playMode === 'bot_pk'} onClick={() => setPlayMode('bot_pk')}>
               <span className="block text-[19px] leading-none mb-1">🤖</span>挑戰電腦
@@ -540,7 +540,7 @@ export function HomeView({
 
         {/* 步驟 2：題目類型（觀念／段考／學測） */}
         <section>
-          <h2 className="text-[15px] font-bold text-[#46594B] mb-1.5">② 題目類型</h2>
+          <h2 className="text-[18px] font-bold text-[#46594B] mb-1.5">② 題目類型</h2>
           <div className="grid grid-cols-3 gap-1.5">
             <Pill active={quizType === 'conceptual'} onClick={() => setQuizType('conceptual')} sub="免計算">
               <span className="block text-[19px] leading-none mb-1">💡</span>觀念
@@ -556,7 +556,7 @@ export function HomeView({
 
         {/* 步驟 3：範圍（依題型智慧顯示） */}
         <section className="space-y-3">
-          <h2 className="text-[15px] font-bold text-[#46594B]">③ 範圍</h2>
+          <h2 className="text-[18px] font-bold text-[#46594B]">③ 範圍</h2>
 
           {quizType === 'gsat' && (
             <div className="flex flex-wrap gap-1.5">
@@ -591,7 +591,7 @@ export function HomeView({
                     key={gradeKey}
                     type="button"
                     onClick={() => handleGradeSwitch(gradeKey)}
-                    className={`py-1.5 px-0.5 whitespace-nowrap rounded-lg text-[14.5px] font-bold transition-all ${
+                    className={`py-1.5 px-0.5 whitespace-nowrap rounded-lg text-[17px] font-bold transition-all ${
                       selectedGrade === gradeKey
                         ? 'bg-[#46594B] text-white shadow-sm'
                         : 'text-neutral-700 hover:bg-white/70'
@@ -622,7 +622,7 @@ export function HomeView({
                         }`}
                       />
                       <span
-                        className={`text-[16.5px] ${
+                        className={`text-[19px] ${
                           isSelected ? 'font-bold text-[#46594B]' : 'text-neutral-700'
                         }`}
                       >
@@ -704,7 +704,7 @@ export function HomeView({
           <button
             type="button"
             onClick={handleStart}
-            className="w-full py-4 rounded-xl bg-[#46594B] hover:bg-[#37473B] active:scale-[0.99] text-white font-bold text-[19px] tracking-wide shadow-sm transition-all"
+            className="w-full py-4 rounded-xl bg-[#46594B] hover:bg-[#37473B] active:scale-[0.99] text-white font-bold text-[22px] tracking-wide shadow-sm transition-all"
           >
             🚀 {startLabel}
           </button>
